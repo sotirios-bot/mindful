@@ -1,0 +1,16 @@
+---
+import Simple from '../layouts/Simple.astro';
+import { pages } from '../data/site';
+const links = [
+  { label: 'Holiday camps', href: pages.holidayCamps },
+  { label: 'Parent info', href: pages.parentInfo },
+  { label: 'Contact us', href: pages.contact },
+];
+---
+<Simple title="Page not found | The Mindful Camp" description="This page could not be found." heading="Oops! This page went on a field trip." noindex>
+  <p>We couldn't find the page you were looking for. Try one of these instead:</p>
+  <ul class="flex flex-wrap gap-3 pt-2">
+    <li><a href="/" class="btn btn-primary">Home</a></li>
+    {links.map((l) => <li><a href={l.href} class="btn btn-outline text-blue">{l.label}</a></li>)}
+  </ul>
+</Simple>

@@ -1,0 +1,17 @@
+---
+import Img from './Img.astro';
+import Button from './Button.astro';
+import { locations, type LocationId } from '../data/site';
+interface Props { id: LocationId; title: string; image: string; imageAlt: string; button: string; headingLevel?: 'h2' | 'h3' }
+const { id, title, image, imageAlt, button, headingLevel: H = 'h3' } = Astro.props;
+const loc = locations[id];
+---
+<article class="flex flex-col" data-reveal>
+  <div class="torn-frame">
+    <Img src={image} alt={imageAlt} widths={[400, 800]} sizes="(min-width: 768px) 500px, 100vw" class="aspect-[4/3] w-full object-cover" />
+  </div>
+  <H class="h3 mt-7">{title}</H>
+  <p class="mt-2 text-ink/85">{loc.blurb}</p>
+  <address class="mt-2 text-sm text-muted not-italic">{loc.street}, Singapore {loc.postalCode}</address>
+  <div class="mt-5"><Button href={loc.page} variant="secondary" size="sm">{button}</Button></div>
+</article>

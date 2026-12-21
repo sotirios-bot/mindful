@@ -1,0 +1,23 @@
+---
+import Img from './Img.astro';
+interface Item { author: string; avatar?: string; body: string; role?: string }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<ul class="grid gap-6 md:grid-cols-2">
+  {items.map((t, i) => (
+    <li data-reveal style={`--reveal-delay:${(i % 2) * 90}ms`}>
+      <figure class="flex h-full flex-col rounded-[22px] bg-white p-6 text-ink shadow-[0_14px_30px_-20px_rgb(0_0_0/0.5)] md:p-7">
+        <svg aria-hidden="true" viewBox="0 0 32 24" class="h-6 w-8 text-orange-dark" fill="currentColor"><path d="M0 24V14C0 6 4 1.3 12 0l1.4 3.2C8.6 4.6 6.4 7.4 6.2 11H12v13H0Zm19 0V14c0-8 4-12.7 12-14l1.4 3.2c-4.8 1.4-7 4.2-7.2 7.8H31v13H19Z"/></svg>
+        <blockquote class="mt-4 flex-1 text-[0.9875rem] leading-relaxed"><p>{t.body}</p></blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          {t.avatar && <Img src={t.avatar} alt="" widths={[96]} sizes="48px" class="size-12 rounded-full object-cover" />}
+          <span>
+            <span class="block font-heading font-bold">{t.author}</span>
+            {t.role && <span class="text-sm text-muted">{t.role}</span>}
+          </span>
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>

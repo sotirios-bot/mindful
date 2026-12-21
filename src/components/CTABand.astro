@@ -1,0 +1,31 @@
+---
+import Img from './Img.astro';
+import Button from './Button.astro';
+import { BOOKING_URL, site } from '../data/site';
+interface Props { title?: string; lang?: string; registerLabel?: string; whatsappLabel?: string }
+const {
+  title = 'The Mindful Camp is ready to welcome you.',
+  registerLabel = 'Register today',
+  whatsappLabel = 'WhatsApp us',
+  lang,
+} = Astro.props;
+---
+<section class="relative overflow-hidden bg-green-dark text-white" aria-labelledby="cta-band-title" lang={lang}>
+  <div class="container-content relative grid items-end gap-8 pt-14 md:grid-cols-[1fr_1.1fr] md:pt-16">
+    <div class="pb-14 md:pb-20" data-reveal>
+      <h2 id="cta-band-title" class="h2 max-w-[16ch]">{title}</h2>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href={BOOKING_URL}>{registerLabel}</Button>
+        <Button href={site.whatsappUrl} variant="white">{whatsappLabel}</Button>
+      </div>
+    </div>
+    <Img
+      src="holiday-camps-singapore/oct-dec-camps_54.png"
+      alt=""
+      widths={[600, 1000, 1200]}
+      sizes="(min-width: 768px) 560px, 100vw"
+      class="h-auto w-full"
+      pictureClass="block self-end"
+    />
+  </div>
+</section>

@@ -1,0 +1,11 @@
+---
+import { lineIcons, brandIcons } from '../data/icons';
+---
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  {Object.entries(lineIcons).map(([n, inner]) => (
+    <symbol id={`i-${n}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={inner} />
+  ))}
+  {Object.entries(brandIcons).map(([n, d]) => (
+    <symbol id={`b-${n}`} viewBox="0 0 24 24" fill="currentColor"><path d={d} /></symbol>
+  ))}
+</svg>

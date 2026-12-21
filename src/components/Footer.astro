@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+import { footerColumns } from '../data/nav';
+import { site, locations, pages } from '../data/site';
+import { getImage } from '../lib/images';
+const logo = await getImage('homepage/homepage_1.png');
+const year = new Date().getFullYear();
+const awards = [
+  { src: 'homepage/homepage_4.png', alt: 'Sassy Mama Reader Awards 2024 winner' },
+  { src: 'homepage/homepage_5.png', alt: "Readers' Choice Awards 2024 finalist, Best Kids' Holiday Camp" },
+  { src: 'homepage/homepage_6.png', alt: 'American Camp Association member' },
+  { src: 'homepage/homepage_7.jpg', alt: 'Childsafeguarding.com recognized company' },
+];
+---
+<footer class="bg-blue text-white">
+  <div class="container-content py-14 md:py-16">
+    <nav aria-label="Footer" class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.1fr_1fr] lg:gap-8">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <a href="/" class="inline-block rounded-lg bg-white p-3" aria-label={`${site.name} home`}>
+          <Image src={logo} alt={site.name} width={96} height={Math.round((96 * logo.height) / logo.width)} widths={[96, 192]} sizes="96px" class="h-auto w-24" />
+        </a>
+        <p class="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-white/85">{site.tagline}</p>
+        <ul class="mt-5 flex gap-2" aria-label="Social media">
+          {site.social.map((s) => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener me" class="grid size-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-yellow hover:text-ink">
+                <Icon name={s.icon} brand size={20} />
+                <span class="sr-only">{site.name} on {s.name} (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <ul class="mt-6 grid max-w-[18rem] grid-cols-4 gap-1.5" aria-label="Awards and accreditation">
+          {awards.map((a) => (
+            <li class="grid h-12 place-items-center rounded-md bg-white p-1">
+              <Img src={a.src} alt={a.alt} widths={[120, 240]} sizes="72px" class="max-h-9 w-auto object-contain" />
+            </li>
+          ))}
+        </ul>
+      </div>
+      {footerColumns.map((col) => (
+        <div>
+          <h2 class="font-heading text-base font-bold text-yellow">{col.title}</h2>
+          <ul class="mt-4 space-y-1">
+            {col.links.map((l) => (
+              <li><a href={l.href} lang={l.lang} class="inline-block py-1.5 text-[0.9375rem] text-white/90 transition-colors hover:text-yellow hover:underline">{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <div class="mt-12 grid gap-6 border-t border-white/15 pt-8 text-[0.9375rem] md:grid-cols-2 lg:grid-cols-4">
+      <a href={`mailto:${site.email}`} class="flex items-start gap-3 hover:text-yellow">
+        <Icon name="mail" size={20} class="mt-0.5 shrink-0 text-yellow" />{site.email}
+      </a>
+      <a href={site.whatsappUrl} target="_blank" rel="noopener" class="flex items-start gap-3 hover:text-yellow">
+        <Icon name="whatsapp" brand size={20} class="mt-0.5 shrink-0 text-yellow" />{site.phoneDisplay} (WhatsApp)<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      {Object.values(locations).map((loc) => (
+        <address class="not-italic">
+          <a href={loc.mapsUrl} target="_blank" rel="noopener" class="flex items-start gap-3 hover:text-yellow">
+            <Icon name="map-pin" size={20} class="mt-0.5 shrink-0 text-yellow" />
+            <span><strong class="block font-heading text-sm">{loc.name}</strong>{loc.street}, Singapore {loc.postalCode}<span class="sr-only"> (map, opens in a new tab)</span></span>
+          </a>
+        </address>
+      ))}
+    </div>
+  </div>
+  <div class="bg-blue-dark">
+    <div class="container-content flex flex-col gap-3 py-5 text-sm text-white/80 md:flex-row md:items-center md:justify-between">
+      <p>© {year} {site.name}</p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-1">
+        <li><a href={pages.privacy} class="hover:text-yellow hover:underline">Privacy Policy</a></li>
+        <li><a href={pages.terms} class="hover:text-yellow hover:underline">Terms</a></li>
+        <li><a href="/sitemap-index.xml" class="hover:text-yellow hover:underline">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

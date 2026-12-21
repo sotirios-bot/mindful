@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
+# Generated from /images by `npm run prepare:images` (runs before every build)
+src/assets/images/

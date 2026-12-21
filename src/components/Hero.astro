@@ -1,0 +1,42 @@
+---
+import Img from './Img.astro';
+import Button from './Button.astro';
+interface Props {
+  image: string;
+  imageAlt: string;
+  title: string;
+  text?: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  lang?: string;
+}
+const { image, imageAlt, title, text, primary, secondary } = Astro.props;
+---
+<section class="relative isolate overflow-hidden bg-blue text-white" aria-labelledby="page-title">
+  <div class="md:absolute md:inset-0 md:-z-10">
+    <Img
+      src={image}
+      alt={imageAlt}
+      priority
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      class="aspect-[16/10] h-full w-full object-cover md:aspect-auto"
+      pictureClass="block h-full"
+    />
+    <div class="absolute inset-0 hidden bg-gradient-to-r from-[#062a73]/95 via-[#0a3b9d]/70 to-transparent md:block" aria-hidden="true"></div>
+  </div>
+  <div class="container-content py-10 md:flex md:min-h-[560px] md:items-center md:py-20 lg:min-h-[620px]">
+    <div class="max-w-[34rem]">
+      <slot name="eyebrow" />
+      <h1 id="page-title" class="h1 text-white">{title}</h1>
+      {text && <p class="lead mt-5 text-white/90">{text}</p>}
+      <slot />
+      {(primary || secondary) && (
+        <div class="mt-8 flex flex-wrap gap-3">
+          {primary && <Button href={primary.href}>{primary.label}</Button>}
+          {secondary && <Button href={secondary.href} variant="secondary">{secondary.label}</Button>}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

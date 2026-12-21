@@ -1,0 +1,14 @@
+---
+import Img from './Img.astro';
+interface Props { logos: { src: string; alt: string }[]; label: string }
+const { logos, label } = Astro.props;
+---
+<section class="border-y border-line bg-white" aria-label={label}>
+  <ul class="container-content flex flex-wrap items-center justify-center gap-x-10 gap-y-6 py-8 md:justify-between">
+    {logos.map((l) => (
+      <li class="flex h-20 items-center">
+        <Img src={l.src} alt={l.alt} widths={[160, 320]} sizes="160px" class="h-auto max-h-20 w-auto max-w-[160px] object-contain" />
+      </li>
+    ))}
+  </ul>
+</section>

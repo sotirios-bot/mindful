@@ -1,0 +1,10 @@
+---
+import Simple from '../layouts/Simple.astro';
+import { site } from '../data/site';
+---
+<Simple title="Privacy Policy | The Mindful Camp" description="How The Mindful Camp handles personal information shared through this website." heading="Privacy Policy" noindex>
+  <!-- PLACEHOLDER: replace with the client's approved privacy policy (see CHANGES.md). -->
+  <p>This page is a placeholder. Our full privacy policy is being prepared.</p>
+  <p>When you contact us through this website we use your details only to reply to your enquiry. We do not use tracking or advertising cookies.</p>
+  <p>Questions? Email <a class="link text-blue" href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</Simple>
