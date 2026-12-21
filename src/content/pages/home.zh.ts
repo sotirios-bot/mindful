@@ -13,7 +13,7 @@ export const homeZh: HomeContent = {
     ...home.hero,
     imageAlt: '穿着 Mindful Camp T恤的孩子们在新加坡假期营玩水上游戏',
     title: '新加坡最值得信赖、最受喜爱的儿童假期营！',
-    text: '为**4至14岁**孩子开设的**假期营、夏令营和春假营**！',
+    text: '**为4至14岁孩子**开设的假期营、夏令营和春假营！',
     primary: { label: '立即报名', href: BOOKING_URL },
     secondary: { label: '查看我们的营地', href: '#camps' },
   },

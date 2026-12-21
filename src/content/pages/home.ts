@@ -13,7 +13,7 @@ export const home = {
     image: 'homepage/homepage_2.jpg',
     imageAlt: 'Children in Mindful Camp T-shirts playing a water game at a Singapore holiday camp',
     title: 'The most trusted, well loved holiday camps for kids in Singapore!',
-    text: '**Holiday Camps, Summer and Spring Break Camps** for kids **ages 4 to 14**!',
+    text: 'Holiday Camps, Summer and Spring Break Camps **for kids ages 4 to 14!**',
     primary: { label: 'Register now', href: BOOKING_URL },
     secondary: { label: 'View our camps', href: '#camps' },
   },

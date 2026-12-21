@@ -78,8 +78,6 @@ export const contact = {
   location: {
     title: 'Campsite Location',
     mapTitle: (name: string) => `Map of ${name}`,
-    showMap: 'Show map',
-    mapNote: 'Loads Google Maps, which may set cookies.',
     directions: 'Get directions',
     directionsLabel: (name: string) => `Get directions: ${name}`,
     campsHere: 'Camps here',

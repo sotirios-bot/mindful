@@ -89,8 +89,6 @@ export const contactZh: ContactContent = {
   location: {
     title: '营地地点',
     mapTitle: (name: string) => `${name}地图`,
-    showMap: '显示地图',
-    mapNote: '将加载 Google 地图，可能会设置 Cookie。',
     directions: '获取路线',
     directionsLabel: (name: string) => `获取路线：${name}`,
     campsHere: '这里的营地',

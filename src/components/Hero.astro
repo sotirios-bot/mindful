@@ -33,7 +33,7 @@ const parts = (text ?? '').split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((p) => (
       <h1 id="page-title" class="h1 text-white md:text-balance">{title}</h1>
       {text && (
         <p class="mt-5 text-[1.125rem] leading-relaxed text-white md:mx-auto md:mt-6 md:max-w-[44rem] md:text-[1.5rem]">
-          {parts.map((p) => (p.b ? <strong class="font-bold text-yellow">{p.t}</strong> : p.t))}
+          {parts.map((p) => (p.b ? <strong class="font-bold whitespace-nowrap text-yellow">{p.t}</strong> : p.t))}
         </p>
       )}
       <slot />
