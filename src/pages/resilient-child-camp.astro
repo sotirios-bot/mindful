@@ -1,0 +1,153 @@
+---
+// The Resilient Child Camp (ages 7–12). Body copy word for word from content/page_03_resilient-child-camp.md.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import TileGrid from '../components/TileGrid.astro';
+import EnrolmentBand from '../components/EnrolmentBand.astro';
+import { selTiles } from '../content/shared';
+import { campById } from '../data/camps';
+import { pages } from '../data/site';
+import { breadcrumbs, campCourse, webPage } from '../lib/schema';
+
+const REGISTER = 'https://themindfulcamp-1.classcard.app/en/course/30297';
+const I = 'resilient-child-camp/';
+// NEW
+const meta = {
+  title: 'Resilient Child Camp Singapore: SEL Camp, Ages 7–12',
+  description:
+    'A 5-day social-emotional learning (SEL) holiday camp at Swiss Club for ages 7–12: flexible thinking, problem-solving and mindfulness, $750.',
+};
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Holiday Camps', path: pages.holidayCamps },
+  { name: 'Resilient Child Camp', path: pages.resilientChildCamp },
+];
+// NEW
+const answer = {
+  text: 'The Resilient Child Camp is a 5-day social-emotional learning (SEL) holiday camp in Singapore for children aged 7–12. Mornings are guided SEL sessions; afternoons put the skills into practice through outdoor games and mindfulness. It runs 9:00 am – 4:30 pm at Swiss Club, and costs $750 for the week.',
+  facts: [
+    { label: 'Ages', value: '7 - 12' },
+    { label: 'Time', value: '9.00 am - 4.30 pm' },
+    { label: 'Location', value: '36 Swiss Club Road, Singapore' },
+    { label: 'Next camps', value: 'November / December' },
+    { label: 'Nov/Dec skills', value: 'Flexible Thinking and Social Problem-Solving' },
+    { label: 'Fee', value: '$750 for 5 days' },
+  ],
+};
+const tiles = [selTiles.socialAwareness, selTiles.selfManagement, selTiles.relationshipSkills, selTiles.decisionMaking, selTiles.selfAwareness, selTiles.campActivities];
+const camp = campById('resilient-child-camp')!;
+const schema = [webPage({ path: pages.resilientChildCamp, name: meta.title, description: meta.description }), breadcrumbs(crumbs), campCourse(camp)];
+---
+<Base title={meta.title} description={meta.description} ogImage={`${I}resilient-child-camp_8.jpg`} ogImageAlt="Two girls dancing together at the Resilient Child Camp" schema={schema}>
+  <PageHero
+    variant="split"
+    frame={false}
+    breadcrumbs={crumbs}
+    image={`${I}resilient-child-camp_1.png`}
+    imageAlt="Three Resilient Child campers laughing together"
+    title="The Resilient Child"
+    titleLine2="Camp"
+    lead={['Ages: 7 - 12', 'Time: 9.00 am - 4.30 pm', 'Location: 36 Swiss Club, Singapore', 'Next Camps: November / December']}
+    primary={{ label: 'Register now', href: REGISTER }}
+  />
+
+  <AnswerBlock text={answer.text} facts={answer.facts} />
+
+  <Section tone="white" id="what-is-sel" labelledby="sel-title">
+    <div class="grid items-center gap-10 md:grid-cols-[2fr_3fr]">
+      <Img src={`${I}resilient-child-camp_2.png`} alt="Campers in matching T-shirts sitting together in the camp studio" widths={[400, 780]} sizes="(min-width: 768px) 400px, 90vw" class="mx-auto h-auto w-full max-w-sm" />
+      <div data-reveal>
+        <h2 id="sel-title" class="h2">What is Social-Emotional Learning?</h2>
+        <div class="prose-body mt-6">
+          <p>Think of a young person you care about.</p>
+          <p class="font-bold">What qualities will help them grow into their best self and build a meaningful, capable life?</p>
+          <p>Most likely, you’re thinking of skills like managing emotions, staying motivated, communicating effectively, forming strong, healthy relationships and solving problems with others.</p>
+          <p>These are the heart of Social and Emotional Learning (SEL) - the everyday skills that shape how we think, act, show up and relate to others.</p>
+          <p>There isn’t a one-size-fits-all approach or a quick fix.</p>
+          <p>SEL works best when schools, families, and communities work together.</p>
+          <p>At The Mindful Camp, we don’t just talk about SEL - <strong>we live it.</strong> Children explore these skills through play, teamwork, and real-life experiences.</p>
+        </div>
+        <div class="mt-8"><Button href={REGISTER}>Register here</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="sand" id="sel-skills" labelledby="skills-title">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 id="skills-title" class="h2">Nov/Dec SEL Skills</h2>
+      <p class="lead mt-4">This term, our Resilient Child Camp dives into 2 skills every child needs:<br />how to think on your feet, and how to work things out with others.</p>
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
+      <article class="rounded-[24px] bg-white p-8 shadow-panel" data-reveal>
+        <Img src={`${I}resilient-child-camp_3.png`} alt="" widths={[121, 242]} sizes="96px" class="size-24" />
+        <h3 class="h3 mt-4">Flexible Thinking</h3>
+        <div class="prose-body mt-3">
+          <p>Plans change. Rules shift. The first idea doesn't always work.</p>
+          <p>We help campers move from a "stuck brain" to a "flexible brain" - learning to pause, spot other options, and try a new approach instead of giving up or melting down.</p>
+          <p>Through games, challenges and real in-the-moment problem-solving, campers build the mental agility to handle better whatever camp - and life - throws at them.</p>
+        </div>
+      </article>
+      <article class="rounded-[24px] bg-white p-8 shadow-panel" data-reveal style="--reveal-delay:80ms">
+        <Img src={`${I}resilient-child-camp_4.png`} alt="" widths={[134, 268]} sizes="96px" class="size-24" />
+        <h3 class="h3 mt-4">Social Problem-Solving</h3>
+        <div class="prose-body mt-3">
+          <p>Friendships get messy. Disagreements happen. What matters is what children do next. This week takes everything from flexible thinking and applies it to the trickiest terrain of all - other people.</p>
+          <p>Campers learn to read a situation, see it from someone else's side, say what they need, find a way through, and repair things when they go sideways.</p>
+        </div>
+      </article>
+    </div>
+    <div class="mt-10 text-center">
+      <Button href="/files/resilient-child-camp-nov-dec-curriculum.pdf" variant="secondary" external>Download Nov/Dec Curriculum (PDF)</Button>
+    </div>
+  </Section>
+
+  <Section tone="white" id="about-the-camp" labelledby="about-title">
+    <div class="grid items-center gap-10 md:grid-cols-[3fr_2fr]">
+      <div data-reveal>
+        <h2 id="about-title" class="h2">What is The Resilient Child Camp?</h2>
+        <div class="prose-body mt-6">
+          <p>The Resilient Child Camp is a camp for kids aged 7–12.</p>
+          <p>Each season at The Resilient Child Camp, we focus on one core competencies of Social-Emotional Learning (SEL).</p>
+          <p>Mornings are centered around guided group sessions and hands-on SEL activities. Campers will learn about emotions (Self-Awareness), how to manage challenges calmly and confidently (Self-Management), and develop empathy and respect for others (Social Awareness).</p>
+        </div>
+        <h3 class="h3 mt-8">Key Learning Objectives</h3>
+        <ul class="mt-4 space-y-2">
+          {['Understand emotions and self-awareness', 'Build empathy and social connections', 'Make responsible and confident decisions'].map((t) => (
+            <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-orange" aria-hidden="true"></span>{t}</li>
+          ))}
+        </ul>
+        <div class="mt-8"><Button href={REGISTER}>Register here</Button></div>
+      </div>
+      <Img src={`${I}resilient-child-camp_5.jpg`} alt="Social and Emotional Learning wheel: Self-Management, Self-Awareness, Responsible Decision-Making, Relationship Skills and Social Awareness" widths={[461, 922]} sizes="(min-width: 768px) 420px, 90vw" class="mx-auto h-auto w-full max-w-md" />
+    </div>
+  </Section>
+
+  <Section tone="blue" id="mindfulness" labelledby="mindful-title">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div class="relative mx-auto w-full max-w-md">
+        <div class="torn-frame"><Img src={`${I}resilient-child-camp_6.jpg`} alt="Campers walking together under a long stretch of fabric in a teamwork game" widths={[400, 772]} sizes="(min-width: 768px) 420px, 90vw" class="aspect-[386/395] w-full object-cover" /></div>
+        <Img src={`${I}resilient-child-camp_7.png`} alt="" widths={[200, 310]} sizes="160px" class="absolute -right-4 -bottom-10 h-auto w-36 md:-right-10 md:w-44" />
+      </div>
+      <div data-reveal>
+        <h2 id="mindful-title" class="h2">Fun and mindfulness practices</h2>
+        <div class="prose-body mt-6 text-white">
+          <p>In the afternoons, we bring these SEL lessons to life through outdoor activities and games. Campers will practice the skills they've learned in real-life situations - whether it's teamwork, communication, problem-solving, or responsible decision-making - while helping campers appreciate the importance of an active, healthy lifestyle for both body and mind.</p>
+          <p>Our signature approach also weaves mindfulness practices, building calm confidence that supports emotional growth and wellbeing long after camp ends.</p>
+        </div>
+        <div class="mt-8"><Button href={REGISTER}>Register now</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="light" id="what-makes-it-different" labelledby="diff-title">
+    <h2 id="diff-title" class="h2 text-center">What makes the Resilient Child Camp different?</h2>
+    <div class="mt-12"><TileGrid tiles={tiles} /></div>
+    <p class="mt-10 text-center">Looking for SEL support during term time? See our <a href={pages.resilientChild} class="link font-bold text-blue">Resilient Child Program</a>.</p>
+  </Section>
+
+  <EnrolmentBand decoration={`${I}resilient-child-camp_14.png`} />
+</Base>

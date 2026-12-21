@@ -1,8 +1,10 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site';
+/** Set when the page language differs from this (English) component. */
+const { lang: chromeLang } = Astro.props as { lang?: string };
 ---
-<a
+<a lang={chromeLang}
   href={site.whatsappUrl}
   target="_blank"
   rel="noopener"

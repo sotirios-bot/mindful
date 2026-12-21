@@ -1,0 +1,233 @@
+---
+// 夏令营 (Chinese summer camp page). Body copy word for word from content/page_07_chinese-summer-camp.md.
+// The page is zh-Hans-SG; the shared header, footer and WhatsApp button stay English and are marked lang="en-SG".
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Img from '../components/Img.astro';
+import CampDetail from '../components/CampDetail.astro';
+import ScheduleTable from '../components/ScheduleTable.astro';
+import PillarGrid from '../components/PillarGrid.astro';
+import ThemeCards from '../components/ThemeCards.astro';
+import EnrolmentBand from '../components/EnrolmentBand.astro';
+import { pillars, pillarNote, scheduleZh, type CampBlock } from '../content/shared';
+import { camps } from '../data/camps';
+import { BOOKING_URL, locations, pages } from '../data/site';
+import { breadcrumbs, campCourse, webPage } from '../lib/schema';
+
+const Z = 'chinese-summer-camp/';
+const BOTH = '瑞士俱乐部 & 德威国际新加坡';
+const DW = '德威国际新加坡';
+const SW = '瑞士俱乐部';
+// NEW
+const meta = {
+  title: '新加坡儿童夏令营 7-8月（4-14岁）| The Mindful Camp',
+  description:
+    'The Mindful Camp 新加坡夏令营（7-8月），适合4-14岁孩子：河流营、高山营、猎鹰营、英语提高营、成长突破营和奥林匹克营，地点在瑞士俱乐部和德威国际，$750起。',
+};
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: '夏令营', path: pages.chinese },
+];
+// NEW
+const answer = {
+  text: 'The Mindful Camp 在新加坡瑞士俱乐部和德威国际学校（新加坡）举办7-8月夏令营，适合4-14岁的孩子。每期五天，周一至周五上午9:00至下午4:30，含午餐和点心，费用750新元起。中文工作人员可通过微信协助报名。',
+  facts: [
+    { label: '时间', value: '7-8月，周一至周五 9:00 - 16:30' },
+    { label: '年龄', value: '4-6岁 河流营 · 7-9岁 高山营 · 10-14岁 猎鹰营' },
+    { label: '地点', value: '瑞士俱乐部；德威国际（新加坡）' },
+    { label: '费用', value: '五天课程 $750 起' },
+    { label: '咨询', value: '微信中文工作人员；WhatsApp +65 9797 0091' },
+  ],
+};
+const zhCamps: CampBlock[] = [
+  {
+    id: 'camp-river',
+    title: '河流营',
+    ages: '4 - 6岁',
+    image: `${Z}chinese-summer-camp_3.png`,
+    imageAlt: '河流营的三个小女孩穿着公主裙合影',
+    body: ['河流营是一个温和并充满魔力的夏令营。', '在这个夏天, 我们邀请可爱的小宝宝们走进一个充满奇思妙想的一周夏令营，灵感来自苏斯博士。在我们的奇妙实验室中，通过动手科学实验，激发孩子们的好奇心与探索精神。'],
+    locationText: BOTH,
+    locationIds: ['swiss-club', 'dulwich'],
+    fee: '$750.00',
+    bookUrl: 'https://themindfulcamp-1.classcard.app/en/course/15741',
+    packs: [
+      { label: '夏令营简介 (瑞士俱乐部)', href: 'https://drive.google.com/file/d/1FwxkABSC4sTsinD332PQlMeqfaK0U6rv/view?usp=share_link' },
+      { label: '夏令营简介 (德威国际)', href: 'https://drive.google.com/file/d/1J_mtJCGSOYQVENTF_cvKkNWJ-IIZhbG8/view?usp=share_link' },
+    ],
+  },
+  {
+    id: 'camp-mountain',
+    title: '高山营 & 猎鹰营',
+    ages: '高山营 (7-9岁) · 猎鹰营 (10-14岁)',
+    tagline: '最受欢迎的假期营– 高山营 & 猎鹰营，在这里孩子的好奇心得以成长，自信心逐渐建立。',
+    image: `${Z}chinese-summer-camp_4.png`,
+    imageAlt: '营员在树林里搭帐篷',
+    body: ['在这个夏天,我们推出 走进自然生活技能主题，以及宠物疗愈连接主题。', '课程特别设计了更具结构性的挑战，让孩子们参与与符合年龄的探险活动，提升团队合作与问题解决能力，同时建立更深层的人际链接 —— 在这个过程中，逐步发现自己的潜能与能力。'],
+    locationText: BOTH,
+    locationIds: ['swiss-club', 'dulwich'],
+    fee: '$750.00',
+    bookUrl: 'https://themindfulcamp-1.classcard.app/en/course/30297',
+    packs: [
+      { label: '夏令营简介（瑞士俱乐部）', href: 'https://drive.google.com/drive/folders/1hZU1OT_hBxVQi5QT_8w2wM8ozFjfuSPd?usp=share_link' },
+      { label: '夏令营简介（德威国际）', href: 'https://drive.google.com/drive/folders/1GWhZ67ENWRghM7nXPJBpso1-qS1sdz-8?usp=share_link' },
+    ],
+  },
+  {
+    id: 'english',
+    title: '英语提高营',
+    ages: '7-14岁',
+    tagline: '🌍 让非英文母语孩子准备好去学，去探索 并 自信大方的说出来。',
+    image: `${Z}chinese-summer-camp_5.jpg`,
+    imageAlt: '营员在草地上玩团队游戏',
+    body: [
+      '进入到一个不是仅仅学习英语 更是 把实践英语的夏令营。每天早上，通过高参与感，分英语等级和实践来让孩子打下扎实的英语基础。',
+      '下午, 课堂将变得鲜活起来。孩子们将走进现实生活来实践 — 通过餐桌礼仪学习来练习英语对话，参观博物馆，采访陌生人等······',
+    ],
+    list: ['✨ 自信的说出来', '✨ 自然的使用英语来思考与对话', '✨ 跟不同国家的孩子交朋友'],
+    after: ['这不仅仅是英语夏令营 — 是一个让孩子变得自信的地方，自由的表达他们自己， 并发现使用英语交流的乐趣。'],
+    locationText: DW,
+    locationIds: ['dulwich'],
+    fee: '$950.00',
+    bookUrl: 'https://themindfulcamp-1.classcard.app/en/course/30297',
+    packs: [{ label: '夏令营简介（德威国际）', href: 'https://drive.google.com/file/d/1TbqEPFgCxL06Fe_Fw8zZYYsv7t1V5N2A/view?usp=share_link' }],
+  },
+  {
+    id: 'breakthrough',
+    title: '成长突破营',
+    ages: '8-14岁',
+    image: 'homepage/homepage_13.png',
+    imageAlt: '营员们在户外开心合影',
+    body: ['这是一个沉浸式的夏令营，有一天需要在校园过夜。5天1夜的设计，是为了让准备好的大孩子迎接更大的自主独立性 并 合理的使用 （SEL）自我情绪管理在这种情况下。', '基于心理学家的理念，这不仅仅是普通学习的夏令营，更是让孩子懂的如何来实践。'],
+    table: {
+      caption: '成长突破营：支柱与孩子所练习的能力',
+      head: ['支柱', '孩子所练习的能力'],
+      rows: [
+        ['身体健康', '在过夜体验中照顾好自己的身体与精力'],
+        ['自我觉察', '觉察当下的情绪、想法与需求'],
+        ['灵活性与调节能力', '在面对挑战时保持稳定，并灵活应对'],
+        ['乐观心态', '重新看待挫折，并持续尝试'],
+        ['连结能力', '建立信任、解决冲突，并进行团队合作'],
+      ],
+    },
+    locationText: DW,
+    locationIds: ['dulwich'],
+    fee: '$950.00',
+    bookUrl: 'https://themindfulcamp-1.classcard.app/en/course/30297',
+    packs: [{ label: '夏令营简介（瑞士俱乐部）', href: 'https://drive.google.com/file/d/1p4LX59hliAbquxcSUcr6l-_lkv2sz70y/view?usp=share_link' }],
+  },
+  {
+    id: 'olympia',
+    title: '奥林匹克营',
+    ages: '5-12岁',
+    tagline: '⚽🌿 这是一个跟多个体校联合的多种运动夏令营。',
+    image: `${Z}chinese-summer-camp_7.png`,
+    imageAlt: '奥林匹克营：游泳、足球和网球',
+    body: ['上午可以选择2个运动。（游泳，网球，足球）', '下午将放松下来，做一些有趣的手工与活动，用于放松思想与身体的疲惫。', '高能量. 深层专注.', '运动 与 正念 - 集中在一天'],
+    locationText: SW,
+    locationIds: ['swiss-club'],
+    fee: '$960.00',
+    bookUrl: 'https://themindfulcamp-1.classcard.app/en/course/30297',
+    packs: [{ label: '夏令营简介（瑞士俱乐部）', href: 'https://drive.google.com/drive/folders/1fM9IMPHZ86ZXjP15GwNI1xDq4n3elnfz?usp=share_link' }],
+  },
+];
+const themes = [
+  {
+    title: '主题教学',
+    text: '在有趣的活动中增加想象力和创造力，在实践中学习。每周都会有一个全新主题：宇宙，动物，世界板块等，融合进我们有趣的活动中。以一个很好的方式来让孩子的思维活跃起来，参与到并且感觉有趣。',
+    images: [{ src: 'swiss-club-holiday-camps/swiss-club_8.png', alt: '戴护目镜做科学实验的营员' }],
+    link: { label: 'Sample schedule', href: '/files/thematic-learning-sample-schedule.pdf' },
+  },
+  {
+    title: '连接',
+    text: '这个主题我们注重在有意义的关系 和 归属感 这两个板块。通过一些团体合作活动，同理心活动，来让孩子们探索连接的不同方式，他人，自然与自己。',
+    images: [{ src: 'swiss-club-holiday-camps/swiss-club_9.jpg', alt: '两个营员在户外跳舞' }],
+    link: { label: 'Sample schedule', href: 'https://drive.google.com/drive/folders/1jKTw4Bhev5RlasA6lBlcLW-_jh3S9UJp?usp=sharing' },
+  },
+  {
+    title: '生活技巧',
+    text: '学习生活技巧是通过有趣 和 实践性的实验来教学。比如：团队合作，户外冒险，每日的职责，孩子们会增强自信心，增加独立感，还有学习到许多实践性的生活技巧。',
+    images: [{ src: 'swiss-club-holiday-camps/swiss-club_10.jpg', alt: '营员从充气滑水道上滑下' }],
+    link: { label: 'Sample schedule', href: 'https://drive.google.com/drive/folders/1jKTw4Bhev5RlasA6lBlcLW-_jh3S9UJp?usp=sharing' },
+  },
+];
+const venues = [
+  { id: 'swiss-club' as const, title: '夏令营 @ 瑞士俱乐部', text: '被绿色环绕的开放式教室，创造力和活力拉满的夏令营。', image: 'homepage/homepage_8.jpg', alt: '瑞士俱乐部营地被绿树环绕' },
+  { id: 'dulwich' as const, title: '夏令营 @ 德威国际（新加坡）', text: '现代化的营地和顶尖的设施，高精力和动手能力的营。', image: 'homepage/homepage_9.jpg', alt: '德威国际学校（新加坡）的营地设施' },
+];
+const schema = [
+  webPage({ path: pages.chinese, name: meta.title, description: meta.description, lang: 'zh-Hans-SG' }),
+  breadcrumbs(crumbs),
+  ...['camp-river', 'camp-mountain', 'camp-falcon', 'olympia'].map((id) => campCourse(camps.find((c) => c.id === id)!)),
+];
+---
+<Base
+  title={meta.title}
+  description={meta.description}
+  lang="zh-Hans-SG"
+  ogImage={`${Z}chinese-summer-camp_2.jpg`}
+  ogImageAlt="The Mindful Camp 夏令营营员拼贴照片"
+  schema={schema}
+  ctaProps={{ title: 'The Mindful Camp 准备好啦，随时欢迎您的加入', registerLabel: 'Register today', whatsappLabel: '通过 WhatsApp 联系我们' }}
+  helpProps={{ text: '还有疑问？', parentLabel: '家长须知：费用、交通、午餐（英文）', contactLabel: '联系我们（英文）', lang: 'zh-Hans-SG' }}
+>
+  <PageHero
+    variant="split"
+    breadcrumbs={crumbs}
+    image={`${Z}chinese-summer-camp_2.jpg`}
+    imageAlt="营员们在户外探险、做手工和玩耍的照片拼贴"
+    title="夏令营"
+    titleLine2="（7-8月）"
+    lead={['从走进自然探索开始，通过培养自我领导能力建立自信，开启一场苏斯博士启发的奇趣一周，来融合多元文化，体验沉浸式英语和多种运动的夏令营。', '让这个夏天从这里开始吧！']}
+    primary={{ label: 'Register now', href: BOOKING_URL }}
+  >
+    <div class="mt-8 flex items-center gap-4 rounded-2xl bg-white/10 p-4">
+      <Img src={`${Z}chinese-summer-camp_1.jpg`} alt="The Mindful Camp 中文工作人员微信二维码" widths={[119, 238]} sizes="96px" class="h-auto w-24 shrink-0 rounded-lg bg-white" />
+      <p class="text-[0.9375rem]">如果没办法登入我们的网页，或者在报名时有任何的疑问，可以联系通过微信我们的中文工作人员。</p>
+    </div>
+  </PageHero>
+
+  <AnswerBlock title="一览" text={answer.text} facts={answer.facts} />
+
+  <Section tone="sand" id="locations" labelledby="venues-title">
+    <SectionHeading id="venues-title" title="营地地点" />
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      {venues.map((v) => (
+        <article class="rounded-[24px] bg-white p-5 shadow-panel" data-reveal>
+          <div class="torn-frame torn-frame-thin"><Img src={v.image} alt={v.alt} widths={[400, 766]} sizes="(min-width: 768px) 480px, 100vw" class="aspect-[4/3] w-full object-cover" /></div>
+          <h3 class="h3 mt-5">{v.title}</h3>
+          <p class="mt-2 text-ink/85">{v.text}</p>
+          <p class="mt-3 text-sm text-ink/70" lang="en-SG">{locations[v.id].street}, Singapore {locations[v.id].postalCode}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="light" id="camps" labelledby="camps-title">
+    <SectionHeading id="camps-title" title="假期营" intro="新加坡最有趣最有参与感的假期营！" />
+    <div class="mt-12 space-y-10">
+      {zhCamps.map((c, i) => <CampDetail camp={c} reverse={i % 2 === 1} locationLabel="地点" feeLabel="费用" />)}
+    </div>
+  </Section>
+
+  <Section tone="white" id="schedule" labelledby="schedule-title">
+    <SectionHeading id="schedule-title" title="示例课程表" />
+    <div class="mt-10"><ScheduleTable schedule={scheduleZh} caption="示例课程表（一周）" /></div>
+  </Section>
+
+  <EnrolmentBand decoration="swiss-club-holiday-camps/swiss-club_12.png" title="报名日期" datesLink="查看所有假期营日期（英文）" lang="zh-Hans-SG" />
+
+  <Section tone="sand" id="core-pillars" labelledby="pillars-title">
+    <SectionHeading id="pillars-title" title="这里可以一直成长，链接 & 玩耍！" />
+    <h3 class="eyebrow mt-8 text-center text-orange-dark">核心理念</h3>
+    <div class="mt-10"><PillarGrid pillars={pillars('zh')} note={pillarNote} /></div>
+  </Section>
+
+  <Section tone="light" id="themes" labelledby="themes-title">
+    <SectionHeading id="themes-title" title="我们营地主题" />
+    <div class="mt-10"><ThemeCards themes={themes} /></div>
+  </Section>
+</Base>

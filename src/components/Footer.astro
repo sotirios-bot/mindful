@@ -13,8 +13,10 @@ const awards = [
   { src: 'homepage/homepage_6.png', alt: 'American Camp Association member' },
   { src: 'homepage/homepage_7.jpg', alt: 'Childsafeguarding.com recognized company' },
 ];
+/** Set when the page language differs from this (English) component. */
+const { lang: chromeLang } = Astro.props as { lang?: string };
 ---
-<footer class="bg-blue text-white">
+<footer class="bg-blue text-white" lang={chromeLang}>
   <div class="container-content py-14 md:py-16">
     <nav aria-label="Footer" class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.1fr_1fr] lg:gap-8">
       <div class="sm:col-span-2 lg:col-span-1">

@@ -11,8 +11,10 @@ const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => decodeURI(href.split('#')[0]) === decodeURI(current);
 // Panels near the left edge open to the right, later ones open leftwards so they stay on screen.
 const align: Record<string, string> = { camps: 'left-0', locations: 'left-0', sel: '-left-24', parents: '-left-40', about: 'right-0' };
+/** Set when the page language differs from this (English) component. */
+const { lang: chromeLang } = Astro.props as { lang?: string };
 ---
-<header id="site-header" class="sticky top-0 z-50 bg-white transition-shadow duration-200" data-header>
+<header id="site-header" lang={chromeLang} class="sticky top-0 z-50 bg-white transition-shadow duration-200" data-header>
   <div class="container-content flex h-[72px] items-center gap-4 lg:h-[84px]">
     <a href="/" class="shrink-0 rounded-md" aria-label={`${site.name} home`}>
       <Image src={logo} alt={site.name} width={92} height={Math.round((92 * logo.height) / logo.width)} widths={[92, 184]} sizes="92px" loading="eager" class="h-auto w-[78px] lg:w-[92px]" />

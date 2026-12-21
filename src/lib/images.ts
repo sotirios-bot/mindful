@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
 // Lazy glob: only images a page actually renders are processed and emitted.
-const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/**/*.{jpg,jpeg,png,webp,gif}');
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/**/*.{jpg,jpeg,png,webp}');
 
 /** Resolve an image key such as "homepage/homepage_10.jpg" (folder/file under src/assets/images). */
 export async function getImage(key: string): Promise<ImageMetadata> {

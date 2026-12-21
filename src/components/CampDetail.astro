@@ -29,6 +29,14 @@ const { camp, reverse = false, bookLabel = 'Book now', locationLabel = 'Location
       </ul>
     )}
     {camp.after && <div class="prose-body mt-4 text-ink/85">{camp.after.map((p) => <p>{p}</p>)}</div>}
+    {camp.table && (
+      <table class="mt-5 w-full border-collapse text-left text-[0.9375rem]">
+        <caption class="sr-only">{camp.table.caption}</caption>
+        <thead><tr class="border-b-2 border-line">{camp.table.head.map((h) => <th scope="col" class="py-2 pr-4 font-heading">{h}</th>)}</tr></thead>
+        <tbody>{camp.table.rows.map(([a, b]) => <tr class="border-b border-line"><th scope="row" class="py-2 pr-4 font-heading font-bold">{a}</th><td class="py-2">{b}</td></tr>)}</tbody>
+      </table>
+    )}
+    {camp.zh && <div class="mt-3 space-y-0.5 text-[0.9375rem] text-ink/75" lang="zh-Hans">{camp.zh.map((p) => <p>{p}</p>)}</div>}
     <dl class="mt-6 grid gap-2 rounded-xl bg-sand p-4 text-[0.9375rem] sm:grid-cols-[auto_1fr] sm:gap-x-4">
       {camp.locationIds && (
         <>
@@ -44,6 +52,7 @@ const { camp, reverse = false, bookLabel = 'Book now', locationLabel = 'Location
       {camp.extra?.map((e) => <><dt class="font-heading font-bold">{e.label}</dt><dd>{e.value}</dd></>)}
     </dl>
     <div class="mt-6 flex flex-wrap gap-3">
+      {camp.status && <span class="btn btn-sm cursor-default border-2 border-line bg-sand text-ink">{camp.status}</span>}
       {camp.bookUrl && <Button href={camp.bookUrl} ariaLabel={`${bookLabel}: ${camp.title}`}>{camp.bookLabel ?? bookLabel}</Button>}
       {camp.packs?.map((p) => <Button href={p.href} variant="outline" size="sm" class="text-blue" ariaLabel={`${p.label}: ${camp.title}`}>{p.label}</Button>)}
     </div>

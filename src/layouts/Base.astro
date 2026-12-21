@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { getImage as getOptimized } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import HelpLinks from '../components/HelpLinks.astro';
 import CTABand from '../components/CTABand.astro';
 import WhatsAppFab from '../components/WhatsAppFab.astro';
 import IconSprite from '../components/IconSprite.astro';
@@ -24,6 +25,11 @@ interface Props {
   schema?: unknown[];
   /** Show the green "ready to welcome you" band above the footer. */
   ctaBand?: boolean;
+  /** Parent Info / Contact strip above the CTA band. */
+  helpLinks?: boolean;
+  /** Props for the closing CTA band and the help strip (e.g. Chinese wording). */
+  ctaProps?: Record<string, string>;
+  helpProps?: Record<string, string>;
   noindex?: boolean;
 }
 
@@ -35,6 +41,9 @@ const {
   ogImageAlt = 'Children at The Mindful Camp holiday camp in Singapore',
   schema = [],
   ctaBand = true,
+  helpLinks = true,
+  ctaProps = {},
+  helpProps = {},
   noindex = false,
 } = Astro.props;
 
@@ -42,6 +51,8 @@ const path = decodeURI(Astro.url.pathname).replace(/\/$/, '') || '/';
 const canonical = new URL(path === '/' ? '/' : encodeURI(path), SITE_URL).href;
 
 // hreflang: the English Home page and the Chinese summer-camp page are a language pair.
+// The header, footer and WhatsApp button are English; mark them when the page is not.
+const chromeLang = lang === 'en-SG' ? undefined : 'en-SG';
 const hreflangPair = path === '/' || path === pages.chinese;
 const alternates = hreflangPair
   ? [
@@ -96,14 +107,15 @@ const jsonLd = graph([organization(logoUrl), website(), ...schema]);
   </head>
   <body>
     <IconSprite />
-    <a href="#main" class="skip-link">Skip to content</a>
-    <Header />
+    <a href="#main" class="skip-link">{lang === 'zh-Hans-SG' ? '跳到主要内容' : 'Skip to content'}</a>
+    <Header lang={chromeLang} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {ctaBand && <CTABand />}
-    <Footer />
-    <WhatsAppFab />
+    {helpLinks && <HelpLinks {...helpProps} />}
+    {ctaBand && <CTABand {...ctaProps} />}
+    <Footer lang={chromeLang} />
+    <WhatsAppFab lang={chromeLang} />
     <script>
       // Fade-and-rise sections into view. Content is visible without JS (see global.css).
       const els = document.querySelectorAll<HTMLElement>('[data-reveal]');

@@ -8,7 +8,7 @@ const SRC = new URL('../images/', import.meta.url).pathname;
 const OUT = new URL('../src/assets/images/', import.meta.url).pathname;
 const MAX = 2560;
 // Logos exported with large transparent margins: trim them so they display at a sensible size.
-const TRIM = new Set(['homepage_5.png']);
+const TRIM = new Set(['homepage_5.png', 'resilient-child-camp_1.png', 'resilient-child-camp_2.png']);
 let resized = 0, copied = 0, skipped = 0;
 
 for (const folder of readdirSync(SRC)) {

@@ -12,6 +12,12 @@ export interface CampBlock {
   body: string[];
   list?: string[];
   after?: string[];
+  /** Chinese lines shown under the English copy (marked lang="zh-Hans"). */
+  zh?: string[];
+  /** Two-column table shown after the body (e.g. skills table). */
+  table?: { caption: string; head: [string, string]; rows: [string, string][] };
+  /** Non-link label shown in place of a booking button, e.g. "Coming soon". */
+  status?: string;
   locationIds?: LocationId[];
   /** Overrides the location line text (e.g. Chinese wording). */
   locationText?: string;
