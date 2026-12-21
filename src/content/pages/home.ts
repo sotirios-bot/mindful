@@ -151,7 +151,6 @@ export const home = {
     exploreSports: 'Explore our multi-sports camps',
     compareCaption: 'Camps compared by age, focus, price and location',
     compareNote: { before: 'Fees, transport and lunch details are on', parentInfo: 'Parent Info', middle: '. Not sure which camp fits?', contact: 'Contact us', after: '.' },
-    seeDates: 'See all holiday camp dates',
     reviewsNote: '',
   },
 };

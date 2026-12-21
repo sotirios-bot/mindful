@@ -10,7 +10,6 @@ import CampDetail from '../components/CampDetail.astro';
 import ScheduleTable from '../components/ScheduleTable.astro';
 import PillarGrid from '../components/PillarGrid.astro';
 import ThemeCards from '../components/ThemeCards.astro';
-import EnrolmentBand from '../components/EnrolmentBand.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
 import { pillars, scheduleEn, scheduleZh } from '../content/shared';
 import * as sharedEn from '../content/shared';
@@ -99,7 +98,6 @@ const schema = [
     <div class="mt-10"><ThemeCards themes={shared.swissThemes} /></div>
   </Section>
 
-  <EnrolmentBand decoration={`${S}swiss-club_12.png`} />
 
   <Section tone="white" id="gallery" labelledby="gallery-title">
     <h2 id="gallery-title" class="sr-only">{c.gallery.heading}</h2>

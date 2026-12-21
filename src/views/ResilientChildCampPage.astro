@@ -8,7 +8,6 @@ import Section from '../components/Section.astro';
 import Img from '../components/Img.astro';
 import Button from '../components/Button.astro';
 import TileGrid from '../components/TileGrid.astro';
-import EnrolmentBand from '../components/EnrolmentBand.astro';
 import * as sharedEn from '../content/shared';
 import * as sharedZh from '../content/shared.zh';
 import { resilientChildCamp as en } from '../content/pages/resilient-child-camp';
@@ -137,5 +136,4 @@ const schema = [
     <p class="mt-10 text-center">{c.different.note.before}<a href={L(pages.resilientChild)} class="link font-bold text-blue">{c.different.note.link}</a>{c.different.note.after}</p>
   </Section>
 
-  <EnrolmentBand decoration={`${I}resilient-child-camp_14.png`} />
 </Base>

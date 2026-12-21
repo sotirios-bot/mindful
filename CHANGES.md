@@ -185,6 +185,7 @@ Wording to check in particular:
 - **Home hero (desktop):** headline and subheading are centred and wider. The subheading shows the key facts in bold yellow: "**Holiday Camps, Summer and Spring Break Camps** for kids **ages 4 to 14**!" (same words; Chinese: 为**4至14岁**孩子开设的**假期营、夏令营和春假营**！). Mobile keeps the left-aligned layout, with the same bold words.
 
 ### Round 3 (21 Dec 2026)
+- **"Enrolment dates" section removed from every page** (Holiday Camps, Swiss Club, Dulwich, Multi-Sports, Resilient Child, Resilient Child Camp), in English and Chinese. The camp-dates colour-key poster went with it. Booking stays available from the floating "Book a camp" button, the camp cards and the header.
 - **Home hero subheading:** only "for kids ages 4 to 14!" is bold yellow; "Holiday Camps, Summer and Spring Break Camps" is regular white (Chinese: 为4至14岁孩子 highlighted).
 - **Contact, Campsite Location:** the Google Maps for Swiss Club and Dulwich now show straight away (lazy-loaded when scrolled to), instead of behind a "Show map" button. Note: Google Maps can set cookies; mention it in the privacy policy.
 - **Floating buttons (tablet/desktop):** "Book a camp" and "WhatsApp" are now the same width.

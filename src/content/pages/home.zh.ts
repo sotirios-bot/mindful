@@ -141,7 +141,6 @@ export const homeZh: HomeContent = {
     exploreSports: '探索我们的多项运动营',
     compareCaption: '按年龄、重点、费用和地点比较营地',
     compareNote: { before: '费用、交通和午餐详情请见', parentInfo: '家长须知', middle: '。不确定哪个营地适合？', contact: '联系我们', after: '。' },
-    seeDates: '查看所有假期营日期',
     reviewsNote: '以上评价原文为英文，由我们翻译成中文。',
   },
 };

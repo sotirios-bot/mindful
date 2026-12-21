@@ -38,12 +38,7 @@ const en = {
   ctaTitle: 'The Mindful Camp is ready to welcome you.',
   ctaRegister: 'Register today',
   ctaWhatsapp: 'WhatsApp us',
-  // Enrolment band
-  enrolTitle: 'Enrolment dates',
   bookNow: 'Book now',
-  seeDates: 'See all holiday camp dates',
-  posterAlt:
-    'Camp dates colour key: Camp River, Camp Mountain, Falcon Camp, English & Drama, Swimming at Dulwich, Girls Camp, Resilient Child Camp, Football at Swiss Club, Olympia, Academy',
   // Misc components
   atAGlance: 'Quick facts',
   lastUpdated: 'Last updated',
@@ -121,11 +116,7 @@ const zh: UI = {
   ctaTitle: 'The Mindful Camp 期待与您相见。',
   ctaRegister: '立即报名',
   ctaWhatsapp: 'WhatsApp 联系我们',
-  enrolTitle: '报名日期',
   bookNow: '立即预订',
-  seeDates: '查看所有假期营日期',
-  posterAlt:
-    '营期日期颜色说明：河流营、高山营、猎鹰营、英语与戏剧营、德威游泳营、女孩营、成长营、瑞士俱乐部足球营、奥林匹克营、学术营',
   atAGlance: '快速了解',
   lastUpdated: '最后更新',
   dateLocale: 'zh-CN',
