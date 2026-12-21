@@ -1,0 +1,22 @@
+---
+import Img from './Img.astro';
+import Button from './Button.astro';
+interface Theme { title: string; label?: string; text: string; images: { src: string; alt: string }[]; link?: { label: string; href: string } }
+interface Props { themes: Theme[] }
+const { themes } = Astro.props;
+---
+<ul class="grid gap-8 md:grid-cols-3">
+  {themes.map((t, i) => (
+    <li class="flex flex-col rounded-[22px] bg-white p-5 text-ink shadow-[0_14px_30px_-22px_rgb(0_0_0/0.5)]" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+      {t.images.length > 0 && (
+        <div class="torn-frame torn-frame-thin">
+          <Img src={t.images[0].src} alt={t.images[0].alt} widths={[360, 700]} sizes="(min-width: 768px) 320px, 100vw" class="aspect-[3/2] w-full object-cover" />
+        </div>
+      )}
+      {t.label && <p class="eyebrow mt-6 text-orange-dark">{t.label}</p>}
+      <h3 class:list={['h3', t.label ? 'mt-1' : 'mt-6']}>{t.title}</h3>
+      <p class="mt-3 flex-1 text-ink/85">{t.text}</p>
+      {t.link && <div class="mt-5"><Button href={t.link.href} variant="secondary" size="sm" ariaLabel={`${t.link.label}: ${t.title}`}>{t.link.label}</Button></div>}
+    </li>
+  ))}
+</ul>

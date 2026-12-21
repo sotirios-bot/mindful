@@ -1,0 +1,39 @@
+---
+// Native <details> accordion: keyboard-operable and fully readable without JavaScript.
+// Answers support paragraphs and bullet lists ("- " prefix) and bare URLs.
+interface Props { faqs: { q: string; a: string }[]; idPrefix?: string; numbered?: boolean }
+const { faqs, idPrefix = 'faq', numbered = false } = Astro.props;
+const blocks = (a: string) => {
+  const out: ({ type: 'p'; text: string } | { type: 'ul' | 'ol'; items: string[] })[] = [];
+  for (const line of a.split('\n').map((l) => l.trim()).filter(Boolean)) {
+    const kind = line.startsWith('- ') ? 'ul' : /^\d+\.\s/.test(line) ? 'ol' : 'p';
+    const text = kind === 'ul' ? line.slice(2) : kind === 'ol' ? line.replace(/^\d+\.\s/, '') : line;
+    const last = out[out.length - 1];
+    if (kind !== 'p' && last && last.type === kind) last.items.push(text);
+    else if (kind === 'p') out.push({ type: 'p', text });
+    else out.push({ type: kind, items: [text] });
+  }
+  return out;
+};
+const linkify = (t: string) =>
+  t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" class="link text-blue" target="_blank" rel="noopener">$1</a>');
+---
+<div class="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
+  {faqs.map((f, i) => (
+    <details class="faq group" id={`${idPrefix}-${i + 1}`}>
+      <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-heading font-bold text-ink hover:bg-sand md:px-6 [&::-webkit-details-marker]:hidden">
+        <span class="flex gap-3">{numbered && <span class="text-orange-dark">{String(i + 1).padStart(2, '0')}</span>}<span>{f.q}</span></span>
+        <span class="grid size-8 shrink-0 place-items-center rounded-full bg-orange-tint text-orange-dark transition-transform group-open:rotate-45" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+        </span>
+      </summary>
+      <div class="space-y-3 px-5 pb-5 text-ink/85 md:px-6 md:pl-6">
+        {blocks(f.a).map((b) =>
+          b.type === 'p' ? <p set:html={linkify(b.text)} /> :
+          b.type === 'ul' ? <ul class="list-disc space-y-1 pl-5">{b.items.map((it) => <li set:html={linkify(it)} />)}</ul> :
+          <ol class="list-decimal space-y-1 pl-5">{b.items.map((it) => <li set:html={linkify(it)} />)}</ol>
+        )}
+      </div>
+    </details>
+  ))}
+</div>

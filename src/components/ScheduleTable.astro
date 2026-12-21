@@ -1,0 +1,32 @@
+---
+import Img from './Img.astro';
+import type { Schedule } from '../content/shared';
+interface Props { schedule: Schedule; caption: string }
+const { schedule, caption } = Astro.props;
+---
+<div class="overflow-x-auto rounded-2xl border border-line bg-white" role="region" aria-label={caption} tabindex="0">
+  <table class="w-full min-w-[680px] border-collapse text-center text-[0.9375rem]">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr class="bg-blue font-heading text-white">
+        <td class="w-20 p-2"><Img src="swiss-club-holiday-camps/swiss-club_7.png" alt="" widths={[96]} sizes="48px" class="mx-auto size-12 rounded-full bg-white object-contain p-1" /></td>
+        {schedule.days.map((d) => <th scope="col" class="px-3 py-3">{d}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {schedule.rows.map((r) =>
+        r.span ? (
+          <tr class="border-t border-line bg-yellow/60">
+            <th scope="row" class="px-3 py-3 font-heading">{r.label}</th>
+            <td colspan={schedule.days.length} class="px-3 py-3 font-heading font-bold">{r.span}</td>
+          </tr>
+        ) : (
+          <tr class="border-t border-line even:bg-sand/60">
+            <th scope="row" class="px-3 py-3 font-heading text-blue">{r.label}</th>
+            {r.cells!.map((c) => <td class="px-3 py-3">{c}</td>)}
+          </tr>
+        ),
+      )}
+    </tbody>
+  </table>
+</div>

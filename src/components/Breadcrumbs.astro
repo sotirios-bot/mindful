@@ -1,0 +1,18 @@
+---
+interface Props { items: { name: string; path: string }[]; tone?: 'light' | 'dark' }
+const { items, tone = 'light' } = Astro.props;
+---
+<nav aria-label="Breadcrumb" class:list={['text-sm', tone === 'dark' ? 'text-white/85' : 'text-muted']}>
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+    {items.map((it, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {i < items.length - 1 ? (
+          <a href={it.path} class="underline-offset-2 hover:underline">{it.name}</a>
+        ) : (
+          <span aria-current="page" class="font-bold">{it.name}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

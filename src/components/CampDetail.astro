@@ -1,0 +1,51 @@
+---
+// Long-form camp card used on the Holiday Camps, Swiss Club, Dulwich and Chinese pages.
+import Img from './Img.astro';
+import Button from './Button.astro';
+import type { CampBlock } from '../content/shared';
+import { locations } from '../data/site';
+interface Props { camp: CampBlock; reverse?: boolean; bookLabel?: string; locationLabel?: string; feeLabel?: string }
+const { camp, reverse = false, bookLabel = 'Book now', locationLabel = 'Location', feeLabel = 'Fee' } = Astro.props;
+---
+<article id={camp.id} class="scroll-mt-28 grid items-start gap-8 rounded-[28px] bg-white p-5 shadow-[0_18px_40px_-28px_rgb(0_0_0/0.45)] sm:p-8 md:grid-cols-2 md:gap-12 md:p-10" data-reveal>
+  <div class:list={['relative', reverse && 'md:order-2']}>
+    <div class="torn-frame">
+      <Img src={camp.image} alt={camp.imageAlt} widths={[420, 720, 960]} sizes="(min-width: 768px) 460px, 100vw" class="aspect-[4/3] w-full object-cover" />
+    </div>
+    {camp.sticker && (
+      <Img src={camp.sticker} alt="" widths={[200, 300]} sizes="140px" class:list={['absolute -bottom-8 h-auto w-28 rotate-3 drop-shadow-lg md:w-36', reverse ? '-left-4' : '-right-4']} />
+    )}
+  </div>
+  <div>
+    <h3 class="h2 !text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)]">{camp.title}</h3>
+    {camp.ages && <p class="mt-2 font-heading font-bold text-orange-dark">{camp.ages}</p>}
+    {camp.tagline && <p class="lead mt-3 font-heading font-bold text-blue">{camp.tagline}</p>}
+    <div class="prose-body mt-4 text-ink/85">
+      {camp.body.map((p) => <p>{p}</p>)}
+    </div>
+    {camp.list && (
+      <ul class="mt-4 space-y-1.5">
+        {camp.list.map((li) => <li class="flex gap-2"><span class="mt-2.5 size-2 shrink-0 rounded-full bg-orange" aria-hidden="true"></span><span>{li}</span></li>)}
+      </ul>
+    )}
+    {camp.after && <div class="prose-body mt-4 text-ink/85">{camp.after.map((p) => <p>{p}</p>)}</div>}
+    <dl class="mt-6 grid gap-2 rounded-xl bg-sand p-4 text-[0.9375rem] sm:grid-cols-[auto_1fr] sm:gap-x-4">
+      {camp.locationIds && (
+        <>
+          <dt class="font-heading font-bold">{locationLabel}</dt>
+          <dd>
+            {camp.locationText ?? camp.locationIds.map((l, i) => (
+              <>{i > 0 && ' & '}<a href={locations[l].page} class="link">{locations[l].name}</a></>
+            ))}
+          </dd>
+        </>
+      )}
+      {camp.fee && (<><dt class="font-heading font-bold">{feeLabel}</dt><dd class="font-heading font-bold">{camp.fee}</dd></>)}
+      {camp.extra?.map((e) => <><dt class="font-heading font-bold">{e.label}</dt><dd>{e.value}</dd></>)}
+    </dl>
+    <div class="mt-6 flex flex-wrap gap-3">
+      {camp.bookUrl && <Button href={camp.bookUrl} ariaLabel={`${bookLabel}: ${camp.title}`}>{camp.bookLabel ?? bookLabel}</Button>}
+      {camp.packs?.map((p) => <Button href={p.href} variant="outline" size="sm" class="text-blue" ariaLabel={`${p.label}: ${camp.title}`}>{p.label}</Button>)}
+    </div>
+  </div>
+</article>

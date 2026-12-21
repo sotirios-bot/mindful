@@ -155,3 +155,17 @@ export function reviews(list: { author: string; body: string }[]) {
 export function graph(nodes: unknown[]) {
   return { '@context': 'https://schema.org', '@graph': nodes };
 }
+
+export function webPage(opts: { path: string; name: string; description: string; dateModified?: string; lang?: string }) {
+  return {
+    '@type': 'WebPage',
+    '@id': `${abs(opts.path)}#webpage`,
+    url: abs(opts.path),
+    name: opts.name,
+    description: opts.description,
+    inLanguage: opts.lang ?? 'en-SG',
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': ORG_ID },
+    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+  };
+}

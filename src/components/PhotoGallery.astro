@@ -1,0 +1,61 @@
+---
+// Masonry photo gallery with a keyboard-accessible lightbox (<dialog>). Thumbnails are real links to the
+// full-size image, so the gallery works without JavaScript.
+import { getImage as optimise } from 'astro:assets';
+import { getImage } from '../lib/images';
+import Img from './Img.astro';
+interface Props { images: { src: string; alt: string }[]; title: string; id?: string; square?: boolean }
+const { images, title, id = 'gallery', square = false } = Astro.props;
+const full = await Promise.all(images.map(async (im) => (await optimise({ src: await getImage(im.src), width: 1600, format: 'webp', quality: 80 })).src));
+---
+<div data-gallery class:list={[square ? 'grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5' : 'columns-2 gap-3 md:columns-3 lg:columns-4']}>
+  {images.map((im, i) => (
+    <a href={full[i]} data-index={i} class:list={['group block overflow-hidden rounded-xl focus-visible:outline-offset-2', square ? '' : 'mb-3 break-inside-avoid']} aria-label={`Open photo ${i + 1} of ${images.length}: ${im.alt}`}>
+      <Img src={im.src} alt={im.alt} widths={[300, 600]} sizes="(min-width: 1024px) 270px, (min-width: 768px) 33vw, 50vw" class:list={['w-full transition-transform duration-300 group-hover:scale-[1.03]', square ? 'aspect-square object-cover' : 'h-auto']} />
+    </a>
+  ))}
+</div>
+<dialog id={`${id}-lightbox`} class="lightbox m-auto max-h-[100dvh] max-w-[100vw] bg-transparent p-0 backdrop:bg-black/85" aria-label={title}>
+  <figure class="relative flex flex-col items-center px-14 py-4">
+    <img alt="" class="max-h-[82dvh] w-auto max-w-[min(92vw,1400px)] rounded-lg object-contain" data-lb-img />
+    <figcaption class="mt-3 max-w-2xl text-center text-sm text-white" data-lb-cap></figcaption>
+  </figure>
+  <button type="button" class="lb-btn fixed top-4 right-4" data-lb-close aria-label="Close photo">✕</button>
+  <button type="button" class="lb-btn fixed top-1/2 left-3 -translate-y-1/2" data-lb-prev aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-btn fixed top-1/2 right-3 -translate-y-1/2" data-lb-next aria-label="Next photo">›</button>
+</dialog>
+<script type="application/json" data-lb-data set:html={JSON.stringify(images.map((im, i) => ({ src: full[i], alt: im.alt })))} />
+
+<style>
+  .lb-btn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; background: rgb(255 255 255 / 0.15); color: #fff; font-size: 1.75rem; line-height: 1; }
+  .lb-btn:hover { background: rgb(255 255 255 / 0.3); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((grid) => {
+    const dialog = grid.nextElementSibling as HTMLDialogElement;
+    const data: { src: string; alt: string }[] = JSON.parse(dialog.nextElementSibling!.textContent!);
+    const img = dialog.querySelector<HTMLImageElement>('[data-lb-img]')!;
+    const cap = dialog.querySelector<HTMLElement>('[data-lb-cap]')!;
+    let index = 0, opener: HTMLElement | null = null;
+    const show = (i: number) => {
+      index = (i + data.length) % data.length;
+      img.src = data[index].src; img.alt = data[index].alt;
+      cap.textContent = `${data[index].alt} (${index + 1} / ${data.length})`;
+    };
+    grid.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-index]');
+      if (!a || typeof dialog.showModal !== 'function') return;
+      e.preventDefault(); opener = a; show(Number(a.dataset.index)); dialog.showModal();
+    });
+    dialog.querySelector('[data-lb-close]')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-lb-next]')!.addEventListener('click', () => show(index + 1));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => opener?.focus());
+  });
+</script>
