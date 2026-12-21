@@ -45,7 +45,7 @@ const en = {
   posterAlt:
     'Camp dates colour key: Camp River, Camp Mountain, Falcon Camp, English & Drama, Swimming at Dulwich, Girls Camp, Resilient Child Camp, Football at Swiss Club, Olympia, Academy',
   // Misc components
-  atAGlance: 'At a glance',
+  atAGlance: 'Quick facts',
   lastUpdated: 'Last updated',
   dateLocale: 'en-SG',
   timeOfDay: 'Time of day',
@@ -126,7 +126,7 @@ const zh: UI = {
   seeDates: '查看所有假期营日期',
   posterAlt:
     '营期日期颜色说明：河流营、高山营、猎鹰营、英语与戏剧营、德威游泳营、女孩营、成长营、瑞士俱乐部足球营、奥林匹克营、学术营',
-  atAGlance: '概览',
+  atAGlance: '快速了解',
   lastUpdated: '最后更新',
   dateLocale: 'zh-CN',
   timeOfDay: '时间段',

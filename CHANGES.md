@@ -185,6 +185,7 @@ Wording to check in particular:
 - **Home hero (desktop):** headline and subheading are centred and wider. The subheading shows the key facts in bold yellow: "**Holiday Camps, Summer and Spring Break Camps** for kids **ages 4 to 14**!" (same words; Chinese: 为**4至14岁**孩子开设的**假期营、夏令营和春假营**！). Mobile keeps the left-aligned layout, with the same bold words.
 
 ### Round 3 (21 Dec 2026)
+- **"At a glance" renamed "Quick facts"** (Chinese: 快速了解) on every page. **Home:** the awards / trust logos (Readers' Choice, Sassy Mama, ACA, Child Safeguarding) now sit directly under Quick facts.
 - **Phones:** "Book a camp" and "WhatsApp" sit side by side in a bar fixed to the bottom of the screen. Tablet/desktop keep the two floating pills.
 - **Home, camp sections:** "Our Multi Activity Camps" is renamed **"Our Holiday Camps"**, subtitle NEW: "Multi-activity camps for ages 4 to 14: the most fun and engaging holiday camps in Singapore!". Multi Sports subtitle NEW: "Sport in the morning with expert coaches – football, swimming or tennis – and camp fun in the afternoon. For ages 5 to 14." (Chinese versions too.)
 - **Camp cards:** only "Book now" and "WhatsApp" (opens WhatsApp with "Hi! I'd like to know more about <camp>." typed in). The Swiss Club / Dulwich buttons are gone; the locations are still listed on the card, and the camp name links to its full description.
