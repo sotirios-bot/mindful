@@ -11,7 +11,9 @@
     "prepare:images": "node scripts/prepare-images.mjs",
     "check": "astro check",
     "prebuild": "node scripts/prepare-images.mjs",
-    "predev": "node scripts/prepare-images.mjs"
+    "predev": "node scripts/prepare-images.mjs",
+    "names": "rm -f .astro/image-alts.json && IMG_MANIFEST=1 astro build && node scripts/image-names.mjs && rm -rf src/assets/images && node scripts/prepare-images.mjs",
+    "postbuild": "node scripts/llms-full.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

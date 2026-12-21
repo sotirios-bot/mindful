@@ -32,7 +32,10 @@ To try the contact form locally, copy `.env.example` to `.env` and set `ZAPIER_W
 | `src/data/site.ts` | Business facts: name, phone, email, WhatsApp, addresses, opening hours, social links, booking URL. Header, footer, Contact page and schema all read from here |
 | `src/data/camps.ts` | **Every camp**: name, ages, price, locations, booking link, images, menu text, dates |
 | `src/data/nav.ts` | Mega menu, mobile menu and footer link lists |
-| `src/content/pages/*.ts` | Page copy, one file per page |
+| `src/content/pages/*.ts`, `src/pages/*.astro` | Page copy. Home and Holiday Camps keep it in `src/content/pages/`; the other pages keep it at the top of their `.astro` file (`meta`, `answer`, camp blocks) |
+| `src/content/shared.ts` | Copy used on several pages: FAQs, core pillars, schedules, SEL tiles, galleries |
+| `src/data/image-names.json` | Descriptive file names for images (generated from alt text, see `npm run names`) |
+| `public/files/`, `public/media/` | Camp PDFs, and the sports video |
 | `src/components/` | Header (mega menu + mobile drawer), Footer, CampCard, Hero, etc. |
 | `src/lib/schema.ts` | JSON-LD (Organization, campuses, Course/Offer, Event, FAQ, Breadcrumbs) |
 | `images/` | Original photos. Never served directly and never edited |
@@ -46,6 +49,8 @@ Everything about a camp is in `src/data/camps.ts`. Change it there and the mega 
 - **Price:** change `price` (lowest 5-day fee, used in tables and schema) and `priceLines` (the lines shown on cards).
 - **Ages:** change `ages` (`{ min, max }`) and `ageLabel`.
 - **Booking link:** change `bookingUrl`. The general ClassCard link is `BOOKING_URL` in `site.ts`.
+- **Holiday Camps page** (Oct–Dec camps, lunch, FAQs): `src/content/pages/holiday-camps.ts`. Update `lastUpdated` when you change it; the page shows the date and passes it to search engines.
+- **FAQs:** `src/content/shared.ts` (`holidayFaqs`, `parentFaqs`, `extraFaqs`). The FAQ schema updates with them.
 - **Camp weeks with dates:** add entries to `sessions`. Each one also becomes an `Event` in Google's structured data:
 
 ```ts
@@ -58,7 +63,7 @@ sessions: [
 
 1. Import the repository in Vercel. The framework preset is detected as **Astro**; leave the build command (`npm run build`) and output settings as they are.
 2. In **Project → Settings → Environment Variables**, add `ZAPIER_WEBHOOK_URL` with the URL of your Zapier "Catch Hook" trigger (Webhooks by Zapier → Catch Hook). Add it for Production and Preview. It is read only on the server and never reaches the browser.
-3. Deploy. Then check one old URL (e.g. `/team`) redirects to `/about-us#team`.
+3. Deploy. Then check one old URL (e.g. `/team`) redirects to `/about-us#team`, and send a test message from `/contact` to confirm it reaches Zapier.
 4. Point the `www.themindfulcamp.com` domain at the project in **Project → Settings → Domains**.
 
 ### Contact form → Zapier
@@ -77,6 +82,10 @@ In Zapier, use these fields in the next step (e.g. send an email or add a Google
 | `npm run dev` | Local dev server |
 | `npm run build` | Production build |
 | `npm run check:images` | Confirms every image in the brief's image map exists |
-| `npm run prepare:images` | Copies/resizes `/images` into `src/assets/images/` |
+| `npm run prepare:images` | Copies/resizes `/images` into `src/assets/images/` under their descriptive names |
+| `npm run names` | After adding images or changing alt text: rebuilds once to collect alt text, rewrites `src/data/image-names.json`, re-prepares images. Commit the JSON |
+| `npm run check` | Type-checks the project (`astro check`) |
+
+`npm run build` also writes `/llms-full.txt` (the text of every page, for AI assistants) after the build. `/llms.txt` is generated from `camps.ts`.
 | `node scripts/build-icons.mjs` | Regenerates `src/data/icons.ts` after adding an icon name |
 | `node scripts/torn-frame.mjs > src/assets/torn-frame.svg` | Regenerates the hand-drawn frame |

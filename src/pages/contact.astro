@@ -144,8 +144,8 @@ const sites = [
             <h3 class="h3">{s.name}</h3>
             <address class="mt-2 not-italic">{s.lines.map((l) => <span class="block">{l}</span>)}</address>
             <div class="mt-4 flex flex-wrap gap-3">
-              <Button href={locations[s.id].mapsUrl} variant="outline" size="sm" class="text-blue" ariaLabel={`Get directions to ${s.name}`}>Get directions</Button>
-              <Button href={locations[s.id].page} variant="outline" size="sm" class="text-blue" ariaLabel={`Camps at ${s.name}`}>Camps here</Button>
+              <Button href={locations[s.id].mapsUrl} variant="outline" size="sm" class="text-blue" ariaLabel={`Get directions: ${s.name}`}>Get directions</Button>
+              <Button href={locations[s.id].page} variant="outline" size="sm" class="text-blue" ariaLabel={`Camps here: ${s.name}`}>Camps here</Button>
             </div>
           </div>
         </article>

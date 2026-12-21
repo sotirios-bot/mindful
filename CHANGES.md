@@ -1,7 +1,7 @@
 # CHANGES
 
 Everything that differs from the live Wix site, plus open questions for the client.
-Status: **Steps 1–3 done** (scaffold, header + mega menu, footer, Home page). The other 10 pages, the SEO/AI layer and QA are still to come.
+Status: **all 11 pages built**, SEO/AI layer in place, QA run (see section 7). Nothing here is live until the client approves the items in sections 3 and 5.
 
 ---
 
@@ -14,6 +14,19 @@ Status: **Steps 1–3 done** (scaffold, header + mega menu, footer, Home page). 
 | Home, Summer panel | Earthopia (Dr.Suess) | Earthopia (Dr. Seuss) |
 | Home, all camp cards | `5 days:  $750` (double space, stray zero-width characters) | `5 days: $750` |
 | Contact / footer address | 36 Swiss Club, Singapore 288139 | 36 Swiss Club Road, Singapore 288139 |
+| Holiday Camps, Lunch FAQ | complementary | complimentary |
+| Holiday Camps, FAQ | beforeyou | before you |
+| Holiday Camps, Camp Mountain | Camp mountain is design | Camp Mountain is designed |
+| Holiday Camps, Camp Falcon | Camp Falcon designed for… | Camp Falcon is designed for… |
+| Parent Info, shuttle points | Habourfront | Harbourfront |
+| Dulwich, themes | hrough teamwork | Through teamwork |
+| Swiss Club, Dulwich, Camp River | Each week revolves around a new theme -such as | … theme - such as |
+| Resilient Child Camp | What matters is what children do next.This week | … next. This week |
+| About Us, CSR | As a organisation | As an organisation |
+| Parent Info, rates | Snacks are provided twice a day.​ (zero-width space) | removed |
+| Chinese page, Camp Mountain | 提升团队合租 | 提升团队合作 |
+| Chinese page, 成长突破营 | 自助独立性 | 自主独立性 |
+| Chinese page, 生活技巧 | …实践性的生活技巧。i | …实践性的生活技巧。 |
 
 ## 2. Structure and link changes
 
@@ -22,6 +35,14 @@ Status: **Steps 1–3 done** (scaffold, header + mega menu, footer, Home page). 
 - **Home Summer panel "Learn More"** linked to the Home page itself. It now goes to `/holiday-camps-singapore`.
 - **Home camp cards** now show a **Book now** button (each camp's ClassCard link) alongside the location buttons, so every card links to both its location page and booking.
 - **Google Reviews button** label: "Read More: Google Review" → "Read more Google reviews".
+- **One H1 per page.** About Us had three H1s ("The Mindful Camp began…", "Our "Why"", "Our CSR"); only the first is H1 now. Wix H5/H6 labels (opening hours, testimonial names, schedule days) are plain text or table headers. On Multi-sports, the Senior Camp themes and prices were H2s; they are a list and plain text now.
+- **Removed stale heading.** Resilient Child Camp: the empty "Focused Attention Camp" H2 (Sep/Oct theme) sat above the "Nov/Dec SEL Skills" section and contradicted it. Removed; please confirm.
+- **"Chinese SEL skills" screenshot** (`chinese-summer-camp_6`, a table image) is now a real HTML table with the same text, so it is readable by screen readers and search.
+- **Sports GIF** (`multi-sports_2.gif`, 22.9 MB) is now a 0.6 MB MP4 (`/media/multi-sports-camp-kids-playing.mp4`) with a poster and a Play/Pause button. It only plays on screen and never for visitors who ask for reduced motion.
+- **Wix PDFs** are now served from `/files/`: `resilient-child-camp-nov-dec-curriculum.pdf`, `english-thru-drama-camp-pack.pdf`, `thematic-learning-sample-schedule.pdf`, `football-adventure-camp-sample-pack.pdf`. Google Drive links are unchanged.
+- **Empty or broken links on the live site:** Multi-sports "SCHEDULE" buttons (Olympia, Swim) and Swim "REGISTER HERE" had no URL. The schedule buttons are left out; Swim registration goes to the general ClassCard page. Dulwich Swim Camp "COMING SOON" is shown as a label, not a button.
+- **Contact:** maps load only when the visitor presses "Show map" (no Google requests or cookies before that). Each campus has a Get directions link.
+- **Every page** ends with a "Still have questions?" strip linking Parent Info, Contact and WhatsApp (the Contact page itself excepted).
 - **Brand colours and contrast (WCAG AA).** Brand orange `#D04C00` measures 4.45:1 with white text, and brand green `#0A9562` 3.8:1. Both are slightly under AA for normal-size text. Text-bearing uses (orange buttons, badges, small orange headings, green section backgrounds) use the slightly deeper `#B34200` and `#08855A`. Icons, borders and tints keep the exact brand values.
 
 ## 3. New copy for client approval
@@ -40,6 +61,18 @@ Status: **Steps 1–3 done** (scaffold, header + mega menu, footer, Home page). 
 | Image alt text | All Home alt text is new; the Wix alts were file names (e.g. "Falcon.heic", "5.png"). See `src/content/pages/home.ts` and `src/data/camps.ts`. Award logos: "Sassy Mama Reader Awards 2024 winner", "Readers' Choice Awards 2024 finalist, Best Kids' Holiday Camp", "American Camp Association member", "Childsafeguarding.com recognized company" |
 | Privacy Policy, Terms | **Placeholder pages** (`/privacy-policy`, `/terms`, set to `noindex`). Replace with the client's real text |
 | 404 page | "Oops! This page went on a field trip." + links |
+| `<title>` and meta description, every page | In each page file: `src/content/pages/holiday-camps.ts` and the `meta` object at the top of each file in `src/pages/` |
+| "At a glance" answer block + fact table, every page | Same places (`answer` object). The Chinese page's block is new Chinese copy and needs a native-speaker check |
+| Holiday Camps "Which camp is right for my child?" | Reuses the Home comparison table |
+| FAQ "More questions from parents" (Holiday Camps, Parent Info) | Six new Q&As on hours, lunch, allergies, transport, siblings and refunds, in `src/content/shared.ts` (`extraFaqs`). **Please check the refund and allergy answers against your terms** |
+| Resilient Child Program, intake note | "These dates have passed. For the next intake, WhatsApp us or send us a message." (the March–June 2026 dates are kept as on the live site) |
+| Link lines | "See dates and fees for every camp on our Holiday Camps page", "Looking for SEL support during term time? See our Resilient Child Program", "Prefer a holiday option? Try the 5-day Resilient Child Camp", "Full details on fees, transport and dietary needs are on Parent Info", "Read more reviews on Google" |
+| Help strip | "Still have questions? Read Parent Info: rates, transport, lunch and FAQs · Contact us · +65 9797 0091 (WhatsApp)". Chinese: "还有疑问？家长须知：费用、交通、午餐（英文）· 联系我们（英文）" |
+| Contact form | Labels, hints ("Include the country code…"), errors, "Thank you! Your message has been sent. We will get back to you soon.", "Sorry, your message could not be sent. Please try again, or WhatsApp us…" |
+| Chinese page extras | CTA "The Mindful Camp 准备好啦，随时欢迎您的加入" (the two source lines joined), "通过 WhatsApp 联系我们", "报名日期", "查看所有假期营日期（英文）", skip link "跳到主要内容" |
+| Image alt text | All pages. Team photos use "Name, Role at The Mindful Camp". Gallery alts are in `src/content/shared.ts` and `src/pages/parent-info.astro` |
+| Image file names | Generated from the alt text (`src/data/image-names.json`), e.g. `young-campers-aged-4-to-6-playing-together-at-camp.jpg` |
+| `/llms.txt`, `/llms-full.txt` | Site summary for AI assistants (generated from `camps.ts` and the built pages) |
 
 ## 4. Redirects (301, in `vercel.json`)
 
@@ -61,7 +94,7 @@ All 11 page slugs are unchanged, including `/新加坡儿童夏令营-7月至8�
 
 1. ~~Social profile URLs~~: resolved. Instagram, Facebook, LinkedIn and YouTube URLs are taken from the live site footer (`src/data/site.ts`).
 2. **Enrolment dates poster** (`homepage_27`, `oct-dec-camps_27`). The image file only contains the "Camp Dates" colour key; there are no dates in it. The Home page shows the key and links to the holiday camps page. Please send the dates (or the full poster). With dates in `camps.ts`, each camp week also gets `Event` schema.
-3. **FAQ answers.** The content files list the FAQ questions (Holiday Camps, Parent Info) but not the answers. They are needed for those pages and for the `FAQPage` schema.
+3. ~~FAQ answers~~: resolved. The answers were taken word for word from the live Holiday Camps and Parent Info pages.
 4. **Conflicting camp facts on the live site.** The Home page values are used for now:
    - Camp Falcon: ages 10–14 (Home, Swiss Club, Dulwich) vs 10–12 (Holiday Camps page)
    - Camp Olympia: ages 10–12 (Home) vs 6–12 (Multi-sports page). Location assumed Swiss Club
@@ -71,10 +104,50 @@ All 11 page slugs are unchanged, including `/新加坡儿童夏令营-7月至8�
    - Mindful Academy: ages 8–12 (Home) vs 7–12 (Swiss Club page)
    - Resilient Child Camp: ages 7–12 (Home) vs 7–14 (Summer panel)
 5. **Campus coordinates.** Not in the content, so `LocalBusiness` schema has no `geo` yet. Add verified lat/lng in `site.ts` if wanted.
+6. **Parent Info testimonials.** The roles under the three names ("Social Media", "Founder, KNJ Label", "President, The Plew") look like Wix template placeholders, so they are not shown, and these three are **not** marked up as `Review` schema. Please confirm the names are real parents. "What Our Campers Say" was empty on the live site and is left out.
+7. **Shuttle prices are ambiguous.** Five shuttle points (Sixth Avenue, Newton, Great World City, Harbourfront, others) but four prices ($60–$80, $80, $80, $120/week). Shown as two lists, as on the live site. Please say which price goes with which point.
+8. **Resilient Child Program dates** (March–June 2026) have passed. A note points parents to WhatsApp. Please send the next intake.
+9. **Booking links that look wrong on the live site** (kept as they are; please check):
+   - Chinese page: 高山营, 英语提高营, 成长突破营 and 奥林匹克营 all "BOOK NOW" to course **30297** (the Resilient Child Camp).
+   - Chinese page: 成长突破营 is at 德威国际 but its camp pack button says 瑞士俱乐部.
+   - Dulwich page: the Chinese lines under English Thru Drama and Football say "高山营 7至9岁" / "高山营 7至12岁" (copied from Camp Mountain).
+   - Dulwich uses different ClassCard courses from Swiss Club for River (30947), Mountain (28714) and Falcon (15746). Kept per page.
+10. **More conflicting facts:** ASCENT is $950 at "Ages 8 - 12" on Holiday Camps but "8 to 14 years old" in the at-a-glance table; English Thru Drama $780 (Dulwich) vs 英语提高营 $950 (Chinese page); Swiss Club hero says ages 4 to 12 while Camp Falcon there is 10-14.
+11. **Privacy Policy and Terms** text is needed (placeholders today). The contact form sends personal data to Zapier, so the privacy policy should mention it.
 
 ## 6. Assumptions and technical notes
 
 - **Campus schema type:** each campus is a `ChildCare` (a `LocalBusiness` subtype) named "The Mindful Camp at Swiss Club" / "… at Dulwich College", linked to the `Organization`.
 - **Reviews schema:** only the four real Home testimonials are marked up as `Review`. There is no `AggregateRating`.
 - **Images:** `/images` is never modified. `npm run prepare:images` (runs automatically before `dev` and `build`) copies it to `src/assets/images/`, shrinking anything over 2560px (JPEG q85, PNG lossless). One exception: `homepage_5.png` (award logo) is trimmed of its large transparent margin. `src/assets/images/` is git-ignored because it is generated.
-- **Still to do in step 4:** SEO-friendly output image file names, `multi-sports_2.gif` → MP4/WebM, downloading the Wix PDFs to `/public/files/`, `llms.txt` / `llms-full.txt`, the remaining 10 pages.
+- **More trimmed images:** `resilient-child-camp_1/_2`, `contact_2`, partner logos `about-us_30–33` and team cut-outs `about-us_7–25` have their transparent margins trimmed so they display at a consistent size.
+- **Image output format:** every image is served as AVIF with a WebP fallback at the size it is shown. No full-size PNG/JPEG copies are built (they had pushed the build to 750 MB).
+- **`FAQPage` schema** is on Holiday Camps and Parent Info only (questions + answers exactly as shown). Holiday Camps and Parent Info carry a visible "Last updated" date and `dateModified`.
+- **Hreflang:** Home (en-SG) ↔ Chinese page (zh-Hans-SG), plus x-default. The Chinese page's header, footer and WhatsApp button are English and marked `lang="en-SG"`.
+- **Contact form:** posts to `/api/contact` (the only serverless function). Honeypot field + at least 3 s to fill in; bots get a normal "sent" reply and nothing is forwarded. The form needs JavaScript; without it a message shows the WhatsApp number and email instead.
+
+## 7. QA results (local production build, 21 Dec 2026)
+
+Lighthouse 12, mobile, served with gzip from `dist/client`. Performance / Accessibility / Best Practices / SEO:
+
+| Page | Scores | LCP | CLS |
+|---|---|---|---|
+| Home | 99 / 100 / 100 / 100 | 2.11 s | 0 |
+| Holiday Camps | 99 / 100 / 100 / 100 | 1.95 s | 0 |
+| Resilient Child Camp | 100 / 100 / 100 / 100 | 1.65 s | 0 |
+| Swiss Club | 97 / 100 / 100 / 100 | 2.48 s | 0 |
+| Dulwich | 99 / 100 / 100 / 100 | 1.96 s | 0 |
+| Sports Camp | 98 / 100 / 100 / 100 | 2.26 s | 0 |
+| 夏令营 (Chinese) | 99 / 100 / 100 / 100 | 2.18 s | 0 |
+| Resilient Child Program | 100 / 100 / 100 / 100 | 1.66 s | 0 |
+| Parent Info | 100 / 100 / 100 / 100 | 1.66 s | 0.008 |
+| About Us | 99 / 100 / 100 / 100 | 1.96 s | 0 |
+| Contact | 100 / 100 / 100 / 100 | 1.66 s | 0 |
+
+- **LCP target (< 2.0 s) is met on 7 of 11 pages.** Swiss Club, Sports, Chinese and Home are 2.1–2.5 s in the lab. Most of it is "render delay" (decoding the hero photo on a throttled phone CPU), and the local server adds ~450 ms of simulated server time. Re-measure on the Vercel preview; if still over, the next step is a smaller, more compressed hero crop for mobile.
+- **Schema:** JSON-LD parses on every page. Types per page: Organization + EducationalOrganization, WebSite, WebPage/AboutPage/ContactPage, BreadcrumbList, ChildCare per campus, Course + Offer (SGD) per camp, FAQPage (Holiday Camps, Parent Info), Review (Home only). No AggregateRating. `Event` is ready but empty until camp dates are added to `camps.ts`. Not yet run through Google's Rich Results Test (needs the public URL).
+- **SEO checks:** unique titles (≤ 60 chars) and descriptions (≤ 155 chars), exactly one H1, canonical URL, OG/Twitter tags on every page; hreflang on Home ↔ Chinese page; no duplicate `id`s; every image has alt text (decorative ones `alt=""`); every page links to Parent Info and Contact.
+- **Sitemap** lists the 11 indexable pages (404, Privacy and Terms excluded). `robots.txt` allows search and AI crawlers and blocks `/api/`.
+- **Layout:** no horizontal scrolling at 375 and 768 px on any page; pages were reviewed in screenshots at 375 and 1280 px.
+- **Contact form:** tested end to end against a mock Zapier hook: empty and invalid fields show inline errors and move focus, a valid message reaches the hook with the expected JSON, and a failed send shows the error with the WhatsApp link. The webhook URL does not appear anywhere in the built site.
+- **Still to check on the Vercel preview:** redirects in `vercel.json`, the live Zapier hook, and Lighthouse on the real CDN.

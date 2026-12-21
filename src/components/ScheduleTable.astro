@@ -9,7 +9,7 @@ const { schedule, caption } = Astro.props;
     <caption class="sr-only">{caption}</caption>
     <thead>
       <tr class="bg-blue font-heading text-white">
-        <td class="w-20 p-2"><Img src="swiss-club-holiday-camps/swiss-club_7.png" alt="" widths={[96]} sizes="48px" class="mx-auto size-12 rounded-full bg-white object-contain p-1" /></td>
+        <th scope="col" class="w-20 p-2"><span class="sr-only">Time of day</span><Img src="swiss-club-holiday-camps/swiss-club_7.png" alt="" widths={[96]} sizes="48px" class="mx-auto size-12 rounded-full bg-white object-contain p-1" /></th>
         {schedule.days.map((d) => <th scope="col" class="px-3 py-3">{d}</th>)}
       </tr>
     </thead>

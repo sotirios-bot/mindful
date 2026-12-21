@@ -1,7 +1,7 @@
 ---
 // Responsive <picture> (AVIF + WebP + fallback) for an image key under src/assets/images.
 import { Picture } from 'astro:assets';
-import { getImage } from '../lib/images';
+import { getImage, recordAlt } from '../lib/images';
 
 interface Props {
   src: string;
@@ -17,6 +17,9 @@ interface Props {
 }
 const { src, alt, widths = [400, 800, 1200], sizes = '(min-width: 1100px) 550px, 100vw', priority = false, class: cls, pictureClass, width, height } = Astro.props;
 const image = await getImage(src);
+// `npm run names` builds once with IMG_MANIFEST=1 to record each image's alt text, which becomes its
+// descriptive file name (see scripts/image-names.mjs).
+if (process.env.IMG_MANIFEST && alt) recordAlt(src, alt);
 const usable = widths.filter((w) => w <= image.width);
 const finalWidths = usable.length ? usable : [image.width];
 // The fallback <img> is WebP at the largest needed width: every current browser decodes WebP (with alpha),
