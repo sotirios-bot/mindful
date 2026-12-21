@@ -143,24 +143,4 @@ const schema = [
     {home.ui.reviewsNote && <p class="mt-6 text-sm text-white">{home.ui.reviewsNote}</p>}
   </Section>
 
-  <!-- Enrolment dates -->
-  <Section tone="light" id="enrolment" labelledby="enrolment-title">
-    <div class="grid items-center gap-10 md:grid-cols-[1.15fr_1fr]">
-      <div data-reveal>
-        <h2 id="enrolment-title" class="h2">{home.enrolment.title}</h2>
-        <div class="torn-frame mt-8 bg-white">
-          <div class="aspect-[1545/330] overflow-hidden">
-            <Img src={home.enrolment.poster} alt={home.enrolment.posterAlt} widths={[700, 1400]} sizes="(min-width: 768px) 560px, 100vw" class="w-full object-cover object-top" />
-          </div>
-        </div>
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <Button href={home.enrolment.button.href}>{home.enrolment.button.label}</Button>
-          <a href={L('/holiday-camps-singapore')} class="inline-flex items-center gap-1.5 font-heading font-bold text-blue hover:underline">
-            {home.ui.seeDates} <Icon name="arrow-right" size={18} />
-          </a>
-        </div>
-      </div>
-      <Img src={home.enrolment.decoration} alt="" widths={[480, 900]} sizes="(min-width: 768px) 460px, 90vw" class="mx-auto h-auto w-full max-w-md" />
-    </div>
-  </Section>
 </Base>

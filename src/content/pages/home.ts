@@ -72,13 +72,15 @@ export const home = {
     ],
   },
   multiActivity: {
-    title: 'Our Multi Activity Camps',
-    subtitle: 'The most fun and engaging holiday camps in Singapore!',
+    // Renamed at the client's request (was "Our Multi Activity Camps").
+    title: 'Our Holiday Camps',
+    subtitle: 'Multi-activity camps for ages 4 to 14: the most fun and engaging holiday camps in Singapore!',
     ids: ['camp-river', 'camp-mountain', 'camp-falcon', 'resilient-child-camp', 'adventure-overnight', 'mindful-academy'],
   },
   sports: {
     title: 'Our Multi Sports Camps',
-    subtitle: 'The most fun and engaging holiday camps in Singapore!',
+    // NEW subtitle (was the same line as the holiday camps above).
+    subtitle: 'Sport in the morning with expert coaches – football, swimming or tennis – and camp fun in the afternoon. For ages 5 to 14.',
     ids: ['football', 'olympia', 'swim'],
   },
   // NEW: comparison table intro
@@ -141,14 +143,6 @@ export const home = {
         body: 'My son loved this camp and has repeatedly told me "this is the best camp I\'ve ever been to." The food provided was also great for a picky eater like my son. He said "It\'s like they just know me!" If I had any questions or concerns, they were addressed promptly. Overall a happy Mum and a happy son!',
       },
     ],
-  },
-  enrolment: {
-    // NEW: heading (the live section had none, only the poster)
-    title: 'Enrolment dates',
-    poster: 'homepage/homepage_27.png',
-    posterAlt: 'Camp dates colour key: Camp River, Camp Mountain, Falcon Camp, English Camp, Swimming at Dulwich, Girls Camp, Resilient Child Camp, Olympia, ASCENT Sleepover, Football at Swiss Club',
-    decoration: 'homepage/homepage_28.png',
-    button: { label: 'Book now', href: BOOKING_URL },
   },
   // Small interface lines in the page markup (NEW unless they were on the live site).
   ui: {

@@ -86,7 +86,7 @@ export const campsZh: Record<string, CampText> = {
   },
   olympia: {
     name: '奥林匹克营',
-    cardTitle: '奥林匹克营 Olympia',
+    cardTitle: '奥林匹克营 Camp Olympia',
     cardSubtitle: '（游泳 + 网球）x The Mindful Camp',
     menuBlurb: '游泳 + 网球，10–12岁',
     menuMeta: '$960',

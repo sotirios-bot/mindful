@@ -5,12 +5,16 @@ import type { Camp } from '../data/camps';
 import { locationsFor } from '../i18n/data';
 import { getLang } from '../i18n';
 import { ui } from '../i18n/ui';
+import { lp } from '../i18n';
+import { site } from '../data/site';
 interface Props { camp: Camp; delay?: number }
 const { camp, delay = 0 } = Astro.props;
 const split = camp.images.length > 1;
 const lang = getLang(Astro.url);
 const t = ui[lang];
 const locations = locationsFor(lang);
+// WhatsApp opens with the camp name already typed in.
+const waHref = `${site.whatsappUrl}?text=${encodeURIComponent(t.waAboutCamp(camp.name))}`;
 ---
 <article class="flex h-full flex-col rounded-[22px] bg-blue p-4 text-white shadow-[0_16px_32px_-20px_rgb(10_59_157/0.7)] sm:p-5" data-reveal style={`--reveal-delay:${delay}ms`}>
   <div class="torn-frame torn-frame-thin overflow-visible">
@@ -25,7 +29,7 @@ const locations = locationsFor(lang);
   </div>
   <div class="mt-6 flex flex-1 flex-col px-1">
     <h3 class="font-heading text-[1.25rem] leading-tight md:text-[1.4rem]">
-      {camp.cardTitle}
+      <a href={lp(camp.href, lang)} class="underline-offset-4 hover:underline">{camp.cardTitle}</a>
       {camp.badge && <span class="ml-1 inline-block translate-y-[-2px] rounded-full bg-orange-dark px-2 py-0.5 align-middle text-[0.625rem] tracking-wider uppercase">{camp.badge}</span>}
     </h3>
     {camp.cardSubtitle && <p class="mt-1 font-heading text-sm text-white/85">{camp.cardSubtitle}</p>}
@@ -36,10 +40,8 @@ const locations = locationsFor(lang);
       <div><dt class="sr-only">{t.location}</dt><dd class="text-white/80">{camp.locations.map((l) => locations[l].shortName).join(' · ')}</dd></div>
     </dl>
     <div class="mt-auto flex flex-wrap gap-2 pt-6">
-      <Button href={camp.bookingUrl} size="sm" ariaLabel={t.bookCamp(camp.name)}>{t.bookNow}</Button>
-      {camp.cardLinks.map((l) => (
-        <Button href={l.href} variant="white" size="sm" ariaLabel={t.campAt(camp.name, l.label)}>{l.label}</Button>
-      ))}
+      <Button href={camp.bookingUrl} size="sm" ariaLabel={`${t.bookNow}: ${camp.name}`}>{t.bookNow}</Button>
+      <Button href={waHref} variant="white" size="sm" ariaLabel={`${t.whatsapp}: ${camp.name}`}>{t.whatsapp}</Button>
     </div>
   </div>
 </article>

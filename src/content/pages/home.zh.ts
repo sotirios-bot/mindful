@@ -71,13 +71,13 @@ export const homeZh: HomeContent = {
   },
   multiActivity: {
     ...home.multiActivity,
-    title: '我们的综合活动营',
-    subtitle: '新加坡最有趣、最吸引孩子的假期营！',
+    title: '我们的假期营',
+    subtitle: '为4至14岁孩子设计的综合活动营，新加坡最有趣、最吸引孩子的假期营！',
   },
   sports: {
     ...home.sports,
     title: '我们的多项运动营',
-    subtitle: '新加坡最有趣、最吸引孩子的假期营！',
+    subtitle: '上午由专业教练带领足球、游泳或网球训练，下午享受营地乐趣。适合5至14岁。',
   },
   compare: {
     title: '哪个营地适合我的孩子？',
@@ -134,12 +134,6 @@ export const homeZh: HomeContent = {
         body: '我儿子非常喜欢这个营地，一再跟我说“这是我参加过最好的营地”。提供的餐食也很适合像我儿子这样挑食的孩子。他说：“他们好像就是懂我！”我有任何问题或疑虑，都能很快得到回复。总之，妈妈开心，儿子也开心！',
       },
     ],
-  },
-  enrolment: {
-    ...home.enrolment,
-    title: '报名日期',
-    posterAlt: '营期日期颜色说明：河流营、高山营、猎鹰营、英语营、德威游泳营、女孩营、成长营、奥林匹克营、ASCENT 过夜营、瑞士俱乐部足球营',
-    button: { label: '立即预订', href: BOOKING_URL },
   },
   ui: {
     learnMoreSr: '我们的假期营',

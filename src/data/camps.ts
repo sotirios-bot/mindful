@@ -237,7 +237,7 @@ export const camps: Camp[] = [
   {
     id: 'olympia',
     name: 'Camp Olympia',
-    cardTitle: 'Olympia',
+    cardTitle: 'Camp Olympia',
     cardSubtitle: '(Swimming + Tennis) x The Mindful Camp',
     group: 'sports',
     menuGroup: 'programme',

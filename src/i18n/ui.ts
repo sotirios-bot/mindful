@@ -58,6 +58,7 @@ const en = {
   nextPhoto: 'Next photo',
   bookCamp: (name: string) => `Book ${name}`,
   campAt: (name: string, place: string) => `${name} at ${place}`,
+  waAboutCamp: (name: string) => `Hi! I'd like to know more about ${name}.`,
   compare: { camp: 'Camp', ages: 'Ages', focus: 'Focus', price: 'Price (5 days)', location: 'Location', from: 'From ' },
   and: ' & ',
   // Camp finder (Home)
@@ -135,6 +136,7 @@ const zh: UI = {
   nextPhoto: '下一张',
   bookCamp: (name: string) => `预订${name}`,
   campAt: (name: string, place: string) => `${name}（${place}）`,
+  waAboutCamp: (name: string) => `您好！我想了解更多关于${name}的信息。`,
   compare: { camp: '营地', ages: '年龄', focus: '重点', price: '费用（5天）', location: '地点', from: '起价 ' },
   and: '、',
   finder: {

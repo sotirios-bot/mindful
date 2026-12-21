@@ -183,3 +183,11 @@ Wording to check in particular:
 - Privacy Policy and Terms are still placeholders, in both languages.
 - Swiss Club / Dulwich: new Chinese names 多元运动营 (Multi Sports Camp), 女孩营, 高山过夜营 (Sleepover Camp Mountain), 戏剧英语营 English Thru Drama, 足球营; hero titles "瑞士俱乐部假期营" / "德威国际学校（新加坡）假期营". The images with English text baked in (fun facts, date poster) are unchanged; only their alt text is translated.
 - **Home hero (desktop):** headline and subheading are centred and wider. The subheading shows the key facts in bold yellow: "**Holiday Camps, Summer and Spring Break Camps** for kids **ages 4 to 14**!" (same words; Chinese: 为**4至14岁**孩子开设的**假期营、夏令营和春假营**！). Mobile keeps the left-aligned layout, with the same bold words.
+
+### Round 3 (21 Dec 2026)
+- **Phones:** "Book a camp" and "WhatsApp" sit side by side in a bar fixed to the bottom of the screen. Tablet/desktop keep the two floating pills.
+- **Home, camp sections:** "Our Multi Activity Camps" is renamed **"Our Holiday Camps"**, subtitle NEW: "Multi-activity camps for ages 4 to 14: the most fun and engaging holiday camps in Singapore!". Multi Sports subtitle NEW: "Sport in the morning with expert coaches – football, swimming or tennis – and camp fun in the afternoon. For ages 5 to 14." (Chinese versions too.)
+- **Camp cards:** only "Book now" and "WhatsApp" (opens WhatsApp with "Hi! I'd like to know more about <camp>." typed in). The Swiss Club / Dulwich buttons are gone; the locations are still listed on the card, and the camp name links to its full description.
+- **"Olympia" → "Camp Olympia"** on its Home card.
+- **Home "Enrolment dates" section removed.** The same band is still on Holiday Camps, Swiss Club and Dulwich.
+- **Mega menu icons** are blue instead of orange on beige.
