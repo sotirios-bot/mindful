@@ -1,0 +1,231 @@
+---
+// Parents' Information. Body copy word for word from content/page_09_parent-info.md; FAQ answers from the live page.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import LocationCard from '../components/LocationCard.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import LastUpdated from '../components/LastUpdated.astro';
+import { parentFaqs, extraFaqs } from '../content/shared';
+import { BOOKING_URL, pages, site } from '../data/site';
+import { breadcrumbs, faqPage, webPage } from '../lib/schema';
+
+const P = 'parent-info/';
+const LAST_UPDATED = '2026-12-21';
+// NEW
+const meta = {
+  title: 'Parent Info: Camp Fees, Transport, Lunch & FAQs | TMC',
+  description:
+    'Everything parents need: camp fees from $750, Maxicab shuttle and home pickup, daily lunch and dietary options, registration help and FAQs.',
+};
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Parent Info', path: pages.parentInfo },
+];
+// NEW
+const answer = {
+  text: '5-day camps at The Mindful Camp cost from $750 a week (multi-sport camps from $880) and run 9:00 am – 4:30 pm. Lunch and two snacks a day are included, with vegetarian, gluten-free, egg & dairy-free and seafood-free options. Transport is booked separately with MaxiCab Ride: shuttle points from $60 a week, or home pickup from $250 a week.',
+  facts: [
+    { label: 'Signature camps', value: 'River, Mountain, Falcon, Resilient Child Camp: from $750' },
+    { label: 'Multi-sport camps', value: 'From $880 per week' },
+    { label: 'Hours', value: 'Monday to Friday, 9:00 am – 4:30 pm' },
+    { label: 'Lunch', value: 'Lunch and two snacks daily, dietary options available' },
+    { label: 'Transport', value: 'MaxiCab Ride: shuttle $60–$120/week, home pickup $250–$350/week' },
+    { label: 'Questions', value: `WhatsApp ${site.phoneDisplay}` },
+  ],
+};
+const testimonials = [
+  { author: 'Riccardo Tan', body: 'My daughter had so much to share with us everyday when we pick her from the camp. The overnight Glamping experience on the last evening to her was super memorable.\nMost importantly, I felt she came out of the camp a much more Mindful individual!' },
+  { author: 'Itsuki Takahashi', body: 'My child has been to a few famous camps in SG, and she definitely says this is the best one. She had fun every day.\nThank you to the staff, Hairul & Dinah. They are so attentive, kind, and well-cared for children. I will surely send my little one next time.' },
+  { author: 'Vanna Trinh', body: "There's a wide range of fun and educational activities, both indoors and outdoors, including exciting field trips, and the camp leaders are very friendly and professional.\nOver the past 2 years, our son has attended 4 times and he will definitely go again. Highly recommend!" },
+];
+// NEW alt text (the Wix grid had none)
+const gallery = [
+  [`${P}parent-info_9.jpg`, 'Campers playing a game on coloured dots with a facilitator'],
+  ['resilient-child-camp/resilient-child-camp_9.jpg', 'Campers presenting a model house they built together'],
+  [`${P}parent-info_10.jpg`, 'Two girls in goggles laughing in the pool'],
+  [`${P}parent-info_11.jpg`, 'Group of campers in camp T-shirts on the field'],
+  [`${P}parent-info_12.jpg`, 'A young camper hopping in a sack race'],
+  [`${P}parent-info_13.jpg`, 'Campers waving with a donut costume mascot'],
+  [`${P}parent-info_14.jpg`, 'Campers giving a thumbs up in the studio'],
+  ['dulwich-holiday-camps/dulwich_12.png', 'Campers with a Spider-Man mascot on the Dulwich College field'],
+  [`${P}parent-info_15.jpg`, 'Two girls smiling together indoors'],
+  ['homepage/homepage_15.jpg', 'Campers concentrating on a lesson'],
+  [`${P}parent-info_16.jpg`, 'Campers splashing water in the garden'],
+  [`${P}parent-info_17.png`, 'Campers baking muffins together'],
+  [`${P}parent-info_18.jpg`, 'Campers in a water fight outdoors'],
+  [`${P}parent-info_19.jpg`, 'A camper throwing a ball at a can-knockdown game'],
+  ['dulwich-holiday-camps/dulwich_9.jpg', 'Campers with pom-poms rehearsing a performance'],
+  [`${P}parent-info_20.jpg`, 'Campers in bunny ears dancing at a party'],
+  [`${P}parent-info_21.jpg`, 'A big group of campers cheering in front of the clubhouse'],
+  [`${P}parent-info_22.png`, 'Campers grilling food at a glamping tent'],
+  [`${P}parent-info_23.png`, 'Two girls rolling dough in a cooking class'],
+  [`${P}parent-info_24.png`, 'Campers in costumes, one in a rainbow wig'],
+  [`${P}parent-info_25.png`, 'Campers at a barbecue table outdoors'],
+  ['dulwich-holiday-camps/dulwich_17.png', 'Two campers in a woven garden pod'],
+  [`${P}parent-info_26.png`, 'Large group of campers on carnival day'],
+  ['dulwich-holiday-camps/dulwich_28.png', 'A camper sitting in a paddling pool on the field'],
+  [`${P}parent-info_27.jpg`, 'All the campers together for a group photo'],
+].map(([src, alt]) => ({ src, alt }));
+const schema = [
+  webPage({ path: pages.parentInfo, name: meta.title, description: meta.description, dateModified: LAST_UPDATED }),
+  breadcrumbs(crumbs),
+  faqPage([...parentFaqs, ...extraFaqs]),
+];
+---
+<Base title={meta.title} description={meta.description} ogImage={`${P}parent-info_1.jpg`} ogImageAlt="A camper in an astronaut helmet on a facilitator's shoulders" schema={schema}>
+  <PageHero
+    breadcrumbs={crumbs}
+    image={`${P}parent-info_1.jpg`}
+    imageAlt="A camper in an astronaut helmet riding on a facilitator's shoulders"
+    title="Parents' Information"
+    lead={['Our commitment to you -', '"Passionate about fun, wholehearted in care. Because every connection shapes childhood"']}
+    primary={{ label: 'Register now', href: BOOKING_URL }}
+    secondary={{ label: 'Read the FAQs', href: '#faq' }}
+  />
+
+  <AnswerBlock text={answer.text} facts={answer.facts} />
+  <div class="container-content -mt-6 pb-4"><LastUpdated date={LAST_UPDATED} /></div>
+
+  <nav aria-label="On this page" class="container-content pb-6">
+    <ul class="flex flex-wrap gap-2">
+      {[['#locations', 'Locations'], ['#rates', 'Rates'], ['#transport', 'Transport'], ['#lunch', 'Lunch'], ['#reviews', 'Reviews'], ['#faq', 'FAQ']].map(([h, l]) => (
+        <li><a href={h} class="inline-block rounded-full border-2 border-blue px-4 py-1.5 font-heading text-sm font-bold text-blue hover:bg-blue hover:text-white">{l}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <Section tone="sand" id="locations" labelledby="loc-title">
+    <SectionHeading id="loc-title" title="Our Camp Locations" />
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      <LocationCard id="swiss-club" title="Camps @ Swiss Club" image="homepage/homepage_8.jpg" imageAlt="Open-air camp studio surrounded by greenery at Swiss Club" button="Camps" />
+      <LocationCard id="dulwich" title="Camps @ Dulwich College (Singapore)" image="homepage/homepage_9.jpg" imageAlt="Campers at the Dulwich College (Singapore) campus" button="Camps" />
+    </div>
+  </Section>
+
+  <Section tone="white" id="rates" labelledby="rates-title">
+    <SectionHeading id="rates-title" title="Rates" />
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      <article class="rounded-[24px] bg-sand p-7" data-reveal>
+        <div class="flex items-center gap-4">
+          <Img src={`${P}parent-info_2.png`} alt="" widths={[145]} sizes="64px" class="size-16" />
+          <h3 class="h3">5-Day Signature Camp</h3>
+        </div>
+        <table class="mt-6 w-full text-left">
+          <caption class="sr-only">5-Day Signature Camp rates</caption>
+          <tbody>
+            {[['River', '/holiday-camps-singapore#camp-river'], ['Mountain', '/holiday-camps-singapore#camp-mountain'], ['Falcon', '/holiday-camps-singapore#camp-falcon'], ['Resilient Child Camp', pages.resilientChildCamp]].map(([n, h]) => (
+              <tr class="border-b border-line last:border-0"><th scope="row" class="py-2.5 font-heading"><a href={h} class="link">{n}</a></th><td class="py-2.5 text-right font-heading font-bold">from $750</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="mt-6"><Button href={BOOKING_URL}>Register now</Button></div>
+      </article>
+      <article class="rounded-[24px] bg-sand p-7" data-reveal style="--reveal-delay:80ms">
+        <div class="flex items-center gap-4">
+          <Img src={`${P}parent-info_3.png`} alt="" widths={[145]} sizes="64px" class="size-16" />
+          <h3 class="h3"><a href={pages.multiSports} class="link">Multi-Sport Camps</a></h3>
+        </div>
+        <p class="mt-6">From $880 per week. Please contact us via <a href={site.whatsappUrl} target="_blank" rel="noopener" class="link font-bold text-blue">WhatsApp<span class="sr-only"> (opens in a new tab)</span></a> before booking.</p>
+        <div class="mt-6"><Button href={BOOKING_URL}>Register now</Button></div>
+      </article>
+    </div>
+  </Section>
+
+  <Section tone="blue" id="transport" labelledby="transport-title">
+    <h2 id="transport-title" class="h2 text-center">Transportation Option</h2>
+    <div class="mt-10 grid items-start gap-8 lg:grid-cols-[2fr_3fr]">
+      <article class="rounded-[24px] bg-white p-7 text-ink">
+        <Img src={`${P}parent-info_4.png`} alt="MaxiCab Ride logo" widths={[385, 770]} sizes="260px" class="h-auto w-56" />
+        <h3 class="h3 mt-5">Transportation Service Partner</h3>
+        <div class="torn-frame torn-frame-thin mt-5"><Img src={`${P}parent-info_5.jpg`} alt="Campers sitting in a MaxiCab van" widths={[432, 864]} sizes="(min-width: 1024px) 400px, 100vw" class="aspect-[432/241] w-full object-cover" /></div>
+        <p class="mt-5 text-[0.9375rem] text-ink/85">All transport bookings and payments will be handled directly with MaxiCab Ride. Any scheduling or service quality concerns should be addressed with the provider, as these matters are independent of Mindful Camp.</p>
+      </article>
+      <div class="grid gap-8">
+        <article class="rounded-[24px] bg-white p-7 text-ink">
+          <div class="flex items-center gap-4">
+            <Img src={`${P}parent-info_6.png`} alt="" widths={[101]} sizes="56px" class="size-14" />
+            <h3 class="h3">Shuttle Bus Pickup</h3>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-6">
+            <div>
+              <h4 class="font-heading font-bold">Shuttle Bus Point</h4>
+              <ul class="mt-2 space-y-1.5">{['Sixth Avenue', 'Newton', 'Great World City', 'Harbourfront', 'others'].map((t) => <li>{t}</li>)}</ul>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold">Price</h4>
+              <ul class="mt-2 space-y-1.5">{['$60 - $80/week', '$80/week', '$80/week', '$120/week'].map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </div>
+        </article>
+        <article class="rounded-[24px] bg-white p-7 text-ink">
+          <div class="flex items-center gap-4">
+            <Img src={`${P}parent-info_7.png`} alt="" widths={[106]} sizes="56px" class="size-14" />
+            <h3 class="h3">Direct Two way Home Pick Up</h3>
+          </div>
+          <p class="mt-4 font-heading text-xl font-bold text-blue">from $250 - $350/week</p>
+          <p class="mt-2">*contact <a href="tel:+6591275193" class="link font-bold">+65 9127 5193</a> before booking</p>
+        </article>
+        <div><Button href="https://maxicabridetmc.com/" variant="white">MaxiCab booking page</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="sand" id="lunch" labelledby="lunch-title">
+    <div class="grid items-center gap-10 md:grid-cols-[2fr_3fr]">
+      <div class="torn-frame mx-auto w-full max-w-sm">
+        <Img src={`${P}parent-info_8.jpg`} alt="A camper serving plates of food at the lunch table" widths={[400, 571, 1142]} sizes="(min-width: 768px) 380px, 90vw" class="aspect-[571/650] w-full object-cover" />
+      </div>
+      <div data-reveal>
+        <p class="eyebrow text-orange-dark">Lunch</p>
+        <h2 id="lunch-title" class="h2 mt-2">Lunch and Snacks</h2>
+        <p class="lead mt-5">Campers are served a packet of nutritious lunches daily. Snacks are provided twice a day. In addition, our caterer offers options for regular, vegetarian, gluten-free, egg & dairy-free and seafood-free options.</p>
+        <p class="mt-4">For Dulwich College (Singapore) food is catered by VICTUS Catering.</p>
+        <h3 class="h3 mt-8">Special Dietary Requirements</h3>
+        <p class="mt-3">Please let us know if your child has other special dietary requirements or allergies.</p>
+        <div class="mt-6"><Button href="https://drive.google.com/drive/folders/1vqW8ukZ10m4y6iQXF047-E-NBClK9pgV" variant="secondary">Read more: lunch menus</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="green" id="reviews" labelledby="reviews-title">
+    <div class="flex items-center justify-center gap-3">
+      <Img src="holiday-camps-singapore/oct-dec-camps_1.png" alt="" widths={[64, 128]} sizes="40px" class="size-10" />
+      <h2 id="reviews-title" class="h2">What Our Parents Say</h2>
+    </div>
+    <div class="mt-10"><Testimonials items={testimonials} /></div>
+    <p class="mt-8 text-center"><a href={site.googleReviewsUrl} target="_blank" rel="noopener" class="link font-bold text-yellow">Read more reviews on Google<span class="sr-only"> (opens in a new tab)</span></a></p>
+  </Section>
+
+  <Section tone="light" id="faq" labelledby="faq-title">
+    <div class="grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div class="min-w-0">
+        <h2 id="faq-title" class="h2">Frequently Asked Questions</h2>
+        <p class="lead mt-4 text-ink/80">Find answers to questions we always receive. If your query is not there, send us a message!</p>
+        <p class="mt-3 font-heading font-bold">We're here to help!</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href={pages.contact} variant="secondary">Send us a message</Button>
+          <Button href={site.whatsappUrl} variant="outline" class="text-blue">WhatsApp us</Button>
+        </div>
+      </div>
+      <div class="min-w-0 space-y-10">
+        <FAQAccordion faqs={parentFaqs} idPrefix="pfaq" numbered />
+        <div>
+          <h3 class="h3">More questions from parents</h3>
+          <div class="mt-4"><FAQAccordion faqs={extraFaqs} idPrefix="pfaq-more" /></div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="white" id="gallery" labelledby="gallery-title">
+    <h2 id="gallery-title" class="sr-only">Camp photos</h2>
+    <PhotoGallery images={gallery} title="Camp photos" square />
+  </Section>
+</Base>

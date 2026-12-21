@@ -8,7 +8,7 @@ const SRC = new URL('../images/', import.meta.url).pathname;
 const OUT = new URL('../src/assets/images/', import.meta.url).pathname;
 const MAX = 2560;
 // Logos exported with large transparent margins: trim them so they display at a sensible size.
-const TRIM = new Set(['homepage_5.png', 'resilient-child-camp_1.png', 'resilient-child-camp_2.png']);
+const TRIM = new Set(['homepage_5.png', 'resilient-child-camp_1.png', 'resilient-child-camp_2.png', 'contact_2.png', 'about-us_30.png', 'about-us_31.png', 'about-us_32.png', 'about-us_33.png']);
 let resized = 0, copied = 0, skipped = 0;
 
 for (const folder of readdirSync(SRC)) {
@@ -18,7 +18,7 @@ for (const folder of readdirSync(SRC)) {
     if (existsSync(to) && statSync(to).mtimeMs >= statSync(from).mtimeMs) { skipped++; continue; }
     const ext = extname(file).toLowerCase();
     if (ext === '.gif') { copyFileSync(from, to); copied++; continue; }
-    if (TRIM.has(file)) { await sharp(from).trim().png().toFile(to); resized++; continue; }
+    if (TRIM.has(file) || /^about-us_([7-9]|1\d|2[0-5])\.png$/.test(file)) { await sharp(from).trim().png().toFile(to); resized++; continue; }
     const img = sharp(from, { failOn: 'none' });
     const { width = 0, height = 0 } = await img.metadata();
     if (Math.max(width, height) <= MAX) { copyFileSync(from, to); copied++; continue; }

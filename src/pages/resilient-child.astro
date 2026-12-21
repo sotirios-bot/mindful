@@ -1,0 +1,142 @@
+---
+// The Resilient Child 10-week SEL programme (term time). Body copy word for word from content/page_08_resilient-child.md.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import TileGrid from '../components/TileGrid.astro';
+import EnrolmentBand from '../components/EnrolmentBand.astro';
+import { selTiles } from '../content/shared';
+import { ORG_ID, breadcrumbs, webPage } from '../lib/schema';
+import { SITE_URL, locations, pages, site } from '../data/site';
+
+const REGISTER = 'https://themindfulcamp-1.classcard.app/en/event/1404400';
+const I = 'resilient-child/';
+// NEW
+const meta = {
+  title: 'The Resilient Child: 10-Week SEL Programme, Ages 7–12',
+  description:
+    'A 10-week Saturday social-emotional learning (SEL) and brain-training programme for ages 7–12 at Swiss Club, Singapore. 10 sessions for $750.',
+};
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Resilient Child Program', path: pages.resilientChild },
+];
+// NEW
+const answer = {
+  text: 'The Resilient Child is a 10-week social-emotional learning (SEL) programme for children aged 7–12, held on Saturday mornings (9:00–10:30 am) at Swiss Club, Singapore. It combines SEL skills with brain-training exercises, and costs $750 for 10 sessions.',
+  facts: [
+    { label: 'Ages', value: '7 - 12' },
+    { label: 'When', value: 'Saturdays, 9.00 am - 10.30 am' },
+    { label: 'Length', value: '10 sessions' },
+    { label: 'Fee', value: '$750' },
+    { label: 'Location', value: '36 Swiss Club Road, Singapore' },
+  ],
+};
+const tiles = [selTiles.socialAwareness, selTiles.relationshipSkills, selTiles.decisionMaking, selTiles.selfManagement, selTiles.selfAwareness];
+const loc = locations['swiss-club'];
+const course = {
+  '@type': 'Course',
+  '@id': `${SITE_URL}${pages.resilientChild}#course`,
+  name: 'The Resilient Child 10-week Programme',
+  description: answer.text,
+  url: `${SITE_URL}${pages.resilientChild}`,
+  provider: { '@id': ORG_ID },
+  audience: { '@type': 'PeopleAudience', suggestedMinAge: 7, suggestedMaxAge: 12 },
+  offers: { '@type': 'Offer', category: '10 sessions', price: 750, priceCurrency: 'SGD', url: REGISTER },
+  hasCourseInstance: {
+    '@type': 'CourseInstance',
+    courseMode: 'Onsite',
+    courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1W', byDay: 'https://schema.org/Saturday', startTime: '09:00', endTime: '10:30', repeatCount: 10 },
+    location: { '@type': 'Place', name: loc.name, address: { '@type': 'PostalAddress', streetAddress: loc.street, postalCode: loc.postalCode, addressCountry: 'SG', addressLocality: 'Singapore' } },
+  },
+};
+const schema = [webPage({ path: pages.resilientChild, name: meta.title, description: meta.description }), breadcrumbs(crumbs), course];
+---
+<Base title={meta.title} description={meta.description} ogImage={`${I}sel-resilient-child_1.png`} ogImageAlt="Three children sitting together on a bench" schema={schema}>
+  <PageHero
+    variant="split"
+    frame={false}
+    breadcrumbs={crumbs}
+    image={`${I}sel-resilient-child_1.png`}
+    imageAlt="Three children sitting together on a bench, with the Brain Training badge"
+    title="The Resilient Child"
+    titleLine2="10-week Programme"
+    primary={{ label: 'Register now', href: REGISTER }}
+  />
+
+  <AnswerBlock text={answer.text} facts={answer.facts} />
+
+  <Section tone="white" id="what-is-sel" labelledby="sel-title">
+    <div class="grid items-center gap-10 md:grid-cols-[3fr_2fr]">
+      <div data-reveal>
+        <h2 id="sel-title" class="h2">What is SEL and why does it matter?</h2>
+        <div class="prose-body mt-6">
+          <p>Think of a young person you care about.</p>
+          <p class="font-bold">What qualities will help them grow into their best self and build a meaningful, capable life?</p>
+          <p>Most likely, you’re thinking of skills like managing emotions, staying motivated, communicating effectively, forming strong, healthy relationships and solving problems with others.</p>
+          <p>These are the heart of Social and Emotional Learning (SEL) - the everyday skills that shape how we think, act, show up and relate to others.</p>
+          <p>There isn’t a one-size-fits-all approach or a quick fix.</p>
+          <p>SEL works best when schools, families, and communities work together.</p>
+        </div>
+        <div class="mt-8"><Button href={REGISTER}>Register now</Button></div>
+      </div>
+      <div class="torn-frame mx-auto w-full max-w-sm">
+        <Img src={`${I}sel-resilient-child_2.png`} alt="A girl concentrating on a drawing, with the Social Emotion badge" widths={[394, 788]} sizes="(min-width: 768px) 380px, 90vw" class="h-auto w-full" />
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="blue" id="intake" labelledby="intake-title">
+    <div class="mx-auto max-w-4xl">
+      <h2 id="intake-title" class="h2 text-center">Upcoming Intake 2026</h2>
+      <p class="lead mt-3 text-center font-heading font-bold text-yellow">March - May 2026 (Saturdays) · 10 sessions for $750</p>
+      <div class="mt-10 grid gap-8 rounded-[28px] bg-white p-6 text-ink sm:p-10 md:grid-cols-2">
+        <div>
+          <h3 class="h3 flex items-center gap-2"><Icon name="calendar" class="size-6 text-orange-dark" />Dates</h3>
+          <ul class="mt-4 space-y-1.5">
+            <li>March 28</li>
+            <li>April 11, 18, 25</li>
+            <li class="text-sm text-ink/75">(4th Good Friday Weekend no session)</li>
+            <li>May 2, 9, 16, 23, 30</li>
+            <li>June 6</li>
+          </ul>
+        </div>
+        <dl class="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-3">
+          <dt class="font-heading font-bold">Ages:</dt><dd>7 - 12</dd>
+          <dt class="font-heading font-bold">Time:</dt><dd>9.00 am - 10.30 am</dd>
+          <dt class="font-heading font-bold">Location:</dt><dd>36 Swiss Club, Singapore.</dd>
+        </dl>
+        <p class="rounded-xl bg-yellow/40 p-4 text-[0.9375rem] md:col-span-2">
+          <!-- NEW: the listed dates have passed -->
+          These dates have passed. For the next intake, <a href={site.whatsappUrl} class="link font-bold text-blue" target="_blank" rel="noopener">WhatsApp us<span class="sr-only"> (opens in a new tab)</span></a> or <a href={pages.contact} class="link font-bold text-blue">send us a message</a>.
+        </p>
+      </div>
+      <div class="mt-8 text-center"><Button href={REGISTER}>Register now</Button></div>
+    </div>
+  </Section>
+
+  <Section tone="sand" id="brain-training" labelledby="brain-title">
+    <div class="grid items-center gap-10 md:grid-cols-[2fr_3fr]">
+      <div class="torn-frame mx-auto w-full max-w-sm">
+        <Img src={`${I}sel-resilient-child_3.png`} alt="A girl balancing on one leg on a wobble board during brain training" widths={[474, 948]} sizes="(min-width: 768px) 380px, 90vw" class="h-auto w-full" />
+      </div>
+      <div data-reveal>
+        <h2 id="brain-title" class="h2">Brain Training</h2>
+        <p class="prose-body mt-6">We need a well-developed brain to effectively execute SEL skills. That's where the brain enhancing exercise approach comes in. We strengthen brain connectivity through a combination of physical and cognitive activities. By enhancing the brain's efficiency, children can better apply their SEL skills in everyday life.</p>
+        <div class="mt-8"><Button href={REGISTER}>Register now</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="light" id="what-makes-it-different" labelledby="diff-title">
+    <h2 id="diff-title" class="h2 text-center">What makes this programme different?</h2>
+    <div class="mt-12"><TileGrid tiles={tiles} /></div>
+    <p class="mt-10 text-center">Prefer a holiday option? Try the 5-day <a href={pages.resilientChildCamp} class="link font-bold text-blue">Resilient Child Camp</a>.</p>
+  </Section>
+
+  <EnrolmentBand decoration="resilient-child-camp/resilient-child-camp_14.png" />
+</Base>
