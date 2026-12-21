@@ -4,11 +4,15 @@ import type { Camp } from './camps';
 import { BOOKING_URL, site, pages } from './site';
 import { campsFor, locationsFor } from '../i18n/data';
 import { lp, type Lang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { formatSGD } from './camps';
 import type { LineIcon } from './icons';
 
 export interface MenuItem {
   title: string;
   description?: string;
+  /** Small facts line under the description (camps: age · days · from price). */
+  meta?: string;
   href: string;
   icon: LineIcon;
   badge?: string;
@@ -119,7 +123,8 @@ const T = {
 
 const campItem = (c: Camp, lang: Lang): MenuItem => ({
   title: c.name,
-  description: `${c.menuBlurb} · ${c.menuMeta}`,
+  description: c.menuBlurb,
+  meta: `${ui[lang].campAges(c.ages.min, c.ages.max)} · ${ui[lang].campDaysFrom(c.days, formatSGD(c.price))}`,
   href: lp(c.href, lang),
   icon: c.icon,
   badge: c.badge,

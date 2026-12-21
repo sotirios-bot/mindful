@@ -59,7 +59,10 @@ const en = {
   bookCamp: (name: string) => `Book ${name}`,
   campAt: (name: string, place: string) => `${name} at ${place}`,
   waAboutCamp: (name: string) => `Hi! I'd like to know more about ${name}.`,
-  compare: { camp: 'Camp', ages: 'Ages', focus: 'Focus', price: 'Price (5 days)', location: 'Location', from: 'From ' },
+  // Same camp facts, same format everywhere (cards, menu, finder, comparison).
+  campAges: (min: number, max: number) => `Ages ${min}–${max}`,
+  campDaysFrom: (days: number, price: string) => `${days} days · from ${price}`,
+  compare: { camp: 'Camp', ages: 'Ages', focus: 'Focus', price: 'Price (5 days)', location: 'Location', from: 'From ', fromPrice: (p: string) => `From ${p}` },
   and: ' & ',
   // Camp finder (Home)
   finder: {
@@ -137,7 +140,9 @@ const zh: UI = {
   bookCamp: (name: string) => `预订${name}`,
   campAt: (name: string, place: string) => `${name}（${place}）`,
   waAboutCamp: (name: string) => `您好！我想了解更多关于${name}的信息。`,
-  compare: { camp: '营地', ages: '年龄', focus: '重点', price: '费用（5天）', location: '地点', from: '起价 ' },
+  campAges: (min: number, max: number) => `${min}–${max}岁`,
+  campDaysFrom: (days: number, price: string) => `${days}天 · ${price}起`,
+  compare: { camp: '营地', ages: '年龄', focus: '重点', price: '费用（5天）', location: '地点', from: '起价 ', fromPrice: (p: string) => `${p}起` },
   and: '、',
   finder: {
     title: '找到合适的营地',

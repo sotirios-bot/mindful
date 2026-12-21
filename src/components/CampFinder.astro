@@ -71,7 +71,7 @@ const ages = Array.from({ length: 14 - 4 + 1 }, (_, i) => 4 + i);
               class="flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 aria-selected:bg-sand data-[active]:bg-sand"
             >
               <span class="font-heading font-bold text-ink">{c.name}</span>
-              <span class="shrink-0 text-sm text-muted">{f.agesShort(c.ages.min, c.ages.max)}</span>
+              <span class="shrink-0 text-sm text-muted">{t.campAges(c.ages.min, c.ages.max)}</span>
             </li>
           ))}
         </ul>
@@ -89,9 +89,9 @@ const ages = Array.from({ length: 14 - 4 + 1 }, (_, i) => 4 + i);
         {camps.map((c) => (
           <li class="flex flex-col rounded-2xl border border-line bg-sand/60 p-4" data-result={c.id} data-min={c.ages.min} data-max={c.ages.max}>
             <p class="font-heading text-lg font-bold text-ink">{c.name}{c.badge && <span class="ml-2 inline-block translate-y-[-2px] rounded-full bg-orange-dark px-2 py-0.5 align-middle text-[0.625rem] tracking-wider text-white uppercase">{c.badge}</span>}</p>
-            <p class="mt-0.5 text-sm font-bold text-orange-dark">{c.ageLabel}</p>
-            <p class="mt-1 text-sm text-ink/80">{c.focus}</p>
-            <p class="mt-1 text-sm text-ink/80">{c.priceFrom ? t.compare.from : ''}{formatSGD(c.price)} · {c.locations.map((l) => locations[l].shortName).join(lang === 'zh' ? '、' : ' · ')}</p>
+            <p class="mt-0.5 text-sm font-bold text-orange-dark">{t.campAges(c.ages.min, c.ages.max)}</p>
+            <p class="mt-1 text-sm text-ink/80">{c.menuBlurb}</p>
+            <p class="mt-1 text-sm text-ink/80">{t.campDaysFrom(c.days, formatSGD(c.price))} · {c.locations.map((l) => locations[l].shortName).join(lang === 'zh' ? '、' : ' · ')}</p>
             <div class="mt-auto flex flex-wrap gap-2 pt-4">
               <a href={lp(c.href, lang)} class="btn btn-sm btn-outline text-blue" aria-label={`${f.details}: ${c.name}`}>{f.details}</a>
               <a href={c.bookingUrl} target="_blank" rel="noopener" class="btn btn-sm btn-primary" aria-label={`${f.book}: ${c.name}${t.newTab}`}>{f.book}</a>

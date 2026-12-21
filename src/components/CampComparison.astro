@@ -30,7 +30,7 @@ const rows = [...camps].sort((a, b) => a.ages.min - b.ages.min || a.ages.max - b
           </th>
           <td class="px-4 py-3 whitespace-nowrap">{c.ages.min}–{c.ages.max}</td>
           <td class="px-4 py-3 text-ink/85">{c.focus}</td>
-          <td class="px-4 py-3 whitespace-nowrap">{c.priceFrom ? t.from : ''}{formatSGD(c.price)}</td>
+          <td class="px-4 py-3 whitespace-nowrap">{t.fromPrice(formatSGD(c.price))}</td>
           <td class="px-4 py-3">
             {c.locations.map((l, i) => (
               <>{i > 0 && (lang === 'zh' ? '、' : ', ')}<a href={lp(locations[l].page, lang)} class="link">{locations[l].shortName}</a></>

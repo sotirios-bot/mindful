@@ -191,3 +191,5 @@ Wording to check in particular:
 - **"Olympia" → "Camp Olympia"** on its Home card.
 - **Home "Enrolment dates" section removed.** The same band is still on Holiday Camps, Swiss Club and Dulwich.
 - **Mega menu icons** are blue instead of orange on beige.
+- **Camp facts in one format everywhere** (Home cards, Camps menu, camp finder, comparison table), built from `camps.ts`: **age** ("Ages 4–6" / "4–6岁"), **short description**, **days and "from" price** ("5 days · from $750" / "5天 · $750起"). Cards show title, age, description, days · price, locations, then Book now / WhatsApp. The old per-card price lines ("5 days with sleepover: $780", "5 days: From $780") are replaced by the single "from" price; the sleepover price is still on the camp pages. The short menu descriptions are NEW copy (`menuBlurb` in `camps.ts` / `camps.zh.ts`).
+- Ages come from `camps.ts`: Football 5–12, Olympia 10–12, Adventure & Overnight 8–12. The Sports page says Football 4–12 and Olympia 6–12, and the Adventure card text says 7–14: please confirm the right ranges.

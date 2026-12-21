@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     '',
     '## Camps',
     '',
-    ...camps.map((c) => `- [${c.name}](${u(c.href)}): ages ${c.ages.min}–${c.ages.max}, ${c.priceFrom ? 'from ' : ''}${formatSGD(c.price)} for 5 days, ${c.locations.map((l) => locations[l].name).join(' and ')}. ${c.description}`),
+    ...camps.map((c) => `- [${c.name}](${u(c.href)}): ages ${c.ages.min}–${c.ages.max}, ${c.days} days from ${formatSGD(c.price)}, ${c.locations.map((l) => locations[l].name).join(' and ')}. ${c.description}`),
     '',
     '## Pages',
     '',

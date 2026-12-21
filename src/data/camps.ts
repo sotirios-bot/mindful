@@ -28,17 +28,15 @@ export interface Camp {
   group: 'multi-activity' | 'sports';
   /** Where the camp sits in the Camps mega menu. */
   menuGroup: 'age' | 'programme';
+  /** Short description, shown with age, days and price in the menu, finder and cards (NEW, see CHANGES.md). */
   menuBlurb: string;
-  menuMeta: string;
   badge?: string;
   icon: LineIcon;
   ages: { min: number; max: number };
-  ageLabel: string;
-  /** Lowest 5-day fee in SGD. */
+  /** Camp length in days. Shown everywhere as "5 days · from $750" (see i18n/ui.ts campDaysFrom). */
+  days: number;
+  /** Lowest fee in SGD ("from" price). */
   price: number;
-  priceFrom: boolean;
-  /** Price lines shown on the card (word for word, typos fixed and logged in CHANGES.md). */
-  priceLines: string[];
   /** Home page card description (word for word). */
   description: string;
   /** One line for comparison tables and schema. New copy: see CHANGES.md. */
@@ -65,14 +63,11 @@ export const camps: Camp[] = [
     cardTitle: 'Camp River',
     group: 'multi-activity',
     menuGroup: 'age',
-    menuBlurb: 'Ages 4–6. Theme-based, joyful first-camp experience',
-    menuMeta: '$750 / 5 days',
+    menuBlurb: 'Theme-based, joyful first-camp experience',
     icon: 'waves',
     ages: { min: 4, max: 6 },
-    ageLabel: 'Ages 4 to 6 years old',
     price: 750,
-    priceFrom: false,
-    priceLines: ['5 days: $750'],
+    days: 5,
     description:
       'Joyful & Magical, this theme-based camp is where young campers explore, play, and make their first camp friendships.',
     focus: 'Theme-based play, stories, art and first friendships',
@@ -90,14 +85,11 @@ export const camps: Camp[] = [
     cardTitle: 'Camp Mountain',
     group: 'multi-activity',
     menuGroup: 'age',
-    menuBlurb: 'Ages 7–9. New skills and confidence; sleepover option',
-    menuMeta: 'from $750',
+    menuBlurb: 'New skills and confidence; sleepover option',
     icon: 'mountain',
     ages: { min: 7, max: 9 },
-    ageLabel: 'Ages 7 to 9 years old',
     price: 750,
-    priceFrom: true,
-    priceLines: ['5 days: $750', '5 days with sleepover: $780'],
+    days: 5,
     description:
       'A camp where campers discover new skills, enjoy age-appropriate activities, and build confidence through shared experiences.',
     focus: 'New skills, teamwork and confidence; sleepover option',
@@ -115,14 +107,11 @@ export const camps: Camp[] = [
     cardTitle: 'Camp Falcon',
     group: 'multi-activity',
     menuGroup: 'age',
-    menuBlurb: 'Ages 10–14. Leadership, independence, peer connection',
-    menuMeta: '$750',
+    menuBlurb: 'Leadership, independence, peer connection',
     icon: 'bird',
     ages: { min: 10, max: 14 },
-    ageLabel: 'Ages 10 to 14 years old',
     price: 750,
-    priceFrom: false,
-    priceLines: ['5 days: $750'],
+    days: 5,
     description:
       'Designed for older campers, Camp Falcon focused on leadership, independence, and meaningful peer connections.',
     focus: 'Leadership, independence and peer connection',
@@ -141,13 +130,10 @@ export const camps: Camp[] = [
     group: 'multi-activity',
     menuGroup: 'age',
     menuBlurb: 'Girls Camp, Sleepover, 3D2N Adventure',
-    menuMeta: 'from $780',
     icon: 'tent',
     ages: { min: 8, max: 12 },
-    ageLabel: 'Ages 8 to 12 years old',
     price: 780,
-    priceFrom: true,
-    priceLines: ['5 days: From $780'],
+    days: 5,
     description:
       'Explore our seasonal Girls Camp, Sleepover Camp, and 3D2N Adventure Camp - designed to support deeper peer connections, independence, and a sense of adventure for older campers aged 7-14.',
     focus: 'Girls Camp, Sleepover and 3D2N Adventure: independence and adventure',
@@ -166,13 +152,10 @@ export const camps: Camp[] = [
     group: 'multi-activity',
     menuGroup: 'programme',
     menuBlurb: 'Math/Chinese mornings + camp afternoons',
-    menuMeta: 'from $880',
     icon: 'book-open',
     ages: { min: 8, max: 12 },
-    ageLabel: 'Ages 8 to 12 years old',
     price: 880,
-    priceFrom: true,
-    priceLines: ['5 days: From $880'],
+    days: 5,
     description:
       'A balanced holiday programme combining focused academic learning (Math/Chinese) in the morning with fun camp experiences in the afternoon.',
     focus: 'Math or Chinese lessons in the morning, camp in the afternoon',
@@ -190,14 +173,11 @@ export const camps: Camp[] = [
     cardTitle: 'Resilient Child Camp',
     group: 'multi-activity',
     menuGroup: 'programme',
-    menuBlurb: 'Social-emotional learning, ages 7–12',
-    menuMeta: '$750',
+    menuBlurb: 'Social-emotional learning (SEL)',
     icon: 'heart-handshake',
     ages: { min: 7, max: 12 },
-    ageLabel: 'Ages 7 to 12 years old',
     price: 750,
-    priceFrom: false,
-    priceLines: ['5 days: $750'],
+    days: 5,
     description:
       'A social-emotional learning camp that helps children build emotional awareness, resilience, and healthy relationships.',
     focus: 'Social-emotional learning: awareness, resilience, relationships',
@@ -216,13 +196,10 @@ export const camps: Camp[] = [
     group: 'sports',
     menuGroup: 'programme',
     menuBlurb: 'Football mornings + camp afternoons',
-    menuMeta: '$880',
     icon: 'football',
     ages: { min: 5, max: 12 },
-    ageLabel: 'Ages 5 to 12 years old',
     price: 880,
-    priceFrom: false,
-    priceLines: ['5 days: $880'],
+    days: 5,
     description:
       'In partnership with Foundation Football Club, enjoy a fun football morning followed by camp activities in the afternoon.',
     focus: 'Football coaching mornings with Foundation Football Club, camp afternoons',
@@ -241,14 +218,11 @@ export const camps: Camp[] = [
     cardSubtitle: '(Swimming + Tennis) x The Mindful Camp',
     group: 'sports',
     menuGroup: 'programme',
-    menuBlurb: 'Swim + tennis, ages 10–12',
-    menuMeta: '$960',
+    menuBlurb: 'Swimming + tennis mornings, camp afternoons',
     icon: 'trophy',
     ages: { min: 10, max: 12 },
-    ageLabel: 'Ages 10 to 12 years old',
     price: 960,
-    priceFrom: false,
-    priceLines: ['5 days: $960'],
+    days: 5,
     description:
       'In partnership with Aquaducks & 40XV, enjoy daily morning swimming and tennis and an afternoon of camp fun!',
     focus: 'Swimming and tennis mornings with Aquaducks and 40XV, camp afternoons',
@@ -266,14 +240,11 @@ export const camps: Camp[] = [
     cardTitle: 'Swim Camp x The Mindful Camp',
     group: 'sports',
     menuGroup: 'programme',
-    menuBlurb: 'Competitive swim skills, ages 7–14',
-    menuMeta: '$880',
+    menuBlurb: 'Competitive swim skills and mindset',
     icon: 'medal',
     ages: { min: 7, max: 14 },
-    ageLabel: 'Ages 7 to 14 years old',
     price: 880,
-    priceFrom: false,
-    priceLines: ['5 days: $880'],
+    days: 5,
     description:
       'For swimmers to upgrade all aspects of competitive swimming through skills acquisition, mindset, and dry land training',
     focus: 'Competitive swimming technique, mindset and dry-land training',

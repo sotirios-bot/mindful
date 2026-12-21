@@ -30,6 +30,7 @@ const newTab = ui[getLang(Astro.url)].newTab;
       )}
     </span>
     {item.description && <span class="mt-0.5 block text-[0.8125rem] leading-snug text-muted">{item.description}</span>}
+    {item.meta && <span class="mt-0.5 block text-[0.8125rem] leading-snug font-bold text-blue">{item.meta}</span>}
     {external && <span class="sr-only">{newTab}</span>}
   </span>
 </a>
