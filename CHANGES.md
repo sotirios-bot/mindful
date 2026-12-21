@@ -59,7 +59,7 @@ All 11 page slugs are unchanged, including `/新加坡儿童夏令营-7月至8�
 
 ## 5. Questions for the client and missing items
 
-1. **Social profile URLs.** The live site footer could not be read from the build environment. `src/data/site.ts` holds best-guess Instagram / Facebook / LinkedIn / YouTube URLs. **Confirm before launch**: they also feed the `sameAs` schema.
+1. ~~Social profile URLs~~: resolved. Instagram, Facebook, LinkedIn and YouTube URLs are taken from the live site footer (`src/data/site.ts`).
 2. **Enrolment dates poster** (`homepage_27`, `oct-dec-camps_27`). The image file only contains the "Camp Dates" colour key; there are no dates in it. The Home page shows the key and links to the holiday camps page. Please send the dates (or the full poster). With dates in `camps.ts`, each camp week also gets `Event` schema.
 3. **FAQ answers.** The content files list the FAQ questions (Holiday Camps, Parent Info) but not the answers. They are needed for those pages and for the `FAQPage` schema.
 4. **Conflicting camp facts on the live site.** The Home page values are used for now:

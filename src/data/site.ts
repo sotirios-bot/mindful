@@ -17,12 +17,11 @@ export const site = {
   googleReviewsUrl: 'https://share.google/McrI8ZBVKz0ODGOoV',
   openingHours: { days: 'Monday - Friday', hours: '9:00 am – 4:30 pm', opens: '09:00', closes: '16:30' },
   ages: { min: 4, max: 14 },
-  // TODO(client): confirm profile URLs. The live site footer could not be read from the build environment,
-  // so these are best-guess handles and are flagged in CHANGES.md.
+  // Profile URLs taken from the live site footer.
   social: [
     { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/themindfulcamp/' },
     { name: 'Facebook', icon: 'facebook', url: 'https://www.facebook.com/themindfulcamp/' },
-    { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/company/the-mindful-camp/' },
+    { name: 'LinkedIn', icon: 'linkedin', url: 'https://www.linkedin.com/company/the-mindful-camp' },
     { name: 'YouTube', icon: 'youtube', url: 'https://www.youtube.com/@themindfulcamp' },
   ],
 } as const;
