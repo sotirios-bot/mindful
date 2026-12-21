@@ -19,7 +19,9 @@ const logo = await getImage('homepage/homepage_1.png');
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => decodeURI(href.split('#')[0]) === decodeURI(current);
 // Panels near the left edge open to the right, later ones open leftwards so they stay on screen.
-const align: Record<string, string> = { camps: 'left-0', locations: 'left-0', sel: '-left-24', parents: '-left-40', about: 'right-0' };
+// Wide two-column panels anchor to the right edge of the whole nav (so they never run off-screen);
+// narrow ones anchor to their own menu item.
+const align: Record<string, string> = { camps: 'right-0', locations: 'right-0', sel: 'right-0 xl:right-auto xl:-left-24', parents: 'right-0 xl:right-auto xl:-left-40', about: 'right-0', contact: 'right-0' };
 ---
 <header id="site-header" class="sticky top-0 z-50 bg-white transition-shadow duration-200" data-header>
   <div class="container-content flex h-[72px] items-center gap-4 lg:h-[84px]">
@@ -28,11 +30,11 @@ const align: Record<string, string> = { camps: 'left-0', locations: 'left-0', se
     </a>
 
     <!-- Desktop -->
-    <nav aria-label={t.mainNav} class="ml-auto hidden lg:block" data-desktop-nav>
+    <nav aria-label={t.mainNav} class="relative ml-auto hidden lg:block" data-desktop-nav>
       <ul class="flex items-center gap-0.5 xl:gap-1">
         {mainNav.map((entry) =>
           isMega(entry) ? (
-            <li class="relative" data-menu>
+            <li class:list={[entry.groups.length > 1 ? '' : 'relative']} data-menu>
               <button
                 type="button"
                 class="flex min-h-11 items-center gap-1 rounded-full px-2.5 whitespace-nowrap xl:px-3 font-heading text-[0.9375rem] font-bold text-ink transition-colors hover:text-blue aria-expanded:text-blue"
@@ -98,16 +100,6 @@ const align: Record<string, string> = { camps: 'left-0', locations: 'left-0', se
     </nav>
 
     <div class="ml-auto flex items-center gap-1 lg:ml-2">
-      <a
-        href={site.whatsappUrl}
-        target="_blank"
-        rel="noopener"
-        class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-2 font-heading text-[0.9375rem] font-bold text-[#167a43] transition-colors hover:bg-[#e8f6ee] xl:px-3"
-        aria-label={`${t.whatsappLabel(site.phoneDisplay)}${t.newTab}`}
-      >
-        <Icon name="whatsapp" brand size={22} />
-        <span class="hidden 2xl:inline" aria-hidden="true">{site.phoneDisplay}</span>
-      </a>
       <a
         href={otherHref}
         lang={htmlLang[other]}
@@ -191,14 +183,9 @@ const align: Record<string, string> = { camps: 'left-0', locations: 'left-0', se
       </ul>
     </nav>
     <div class="shrink-0 space-y-3 border-t border-line bg-white p-4">
-      <div class="grid grid-cols-2 gap-3">
-        <a href={site.whatsappUrl} target="_blank" rel="noopener" class="btn btn-sm border-2 border-[#1f8f4e] text-[#167a43]">
-          <Icon name="whatsapp" brand size={20} />{t.whatsapp}<span class="sr-only">: {site.phoneDisplay}{t.newTab}</span>
-        </a>
-        <a href={otherHref} lang={htmlLang[other]} hreflang={htmlLang[other]} class="btn btn-sm border-2 border-line text-ink">
-          <Icon name="globe" size={18} />{t.langSwitch}<span class="sr-only"> – {t.langSwitchLabel}</span>
-        </a>
-      </div>
+      <a href={otherHref} lang={htmlLang[other]} hreflang={htmlLang[other]} class="btn btn-sm w-full border-2 border-line text-ink">
+        <Icon name="globe" size={18} />{t.langSwitch}<span class="sr-only"> – {t.langSwitchLabel}</span>
+      </a>
       <a href={registerCta.href} target="_blank" rel="noopener" class="btn btn-primary w-full">
         {registerCta.label}<span class="sr-only">{t.newTab}</span>
       </a>

@@ -78,7 +78,6 @@ export const campsZh: Record<string, CampText> = {
     cardTitle: 'Foundation Football x The Mindful Camp',
     menuBlurb: '上午足球 + 下午营地活动',
     menuMeta: '$880',
-    badge: '新',
     ageLabel: '5至12岁',
     priceLines: ['5天：$880'],
     description: '与 Foundation Football Club 合作，上午享受有趣的足球训练，下午参加营地活动。',

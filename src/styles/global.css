@@ -105,6 +105,9 @@
   .btn-secondary:hover { background: #973800; }
   .btn-white { background: #fff; color: var(--color-blue); }
   .btn-outline { background: transparent; color: currentColor; box-shadow: inset 0 0 0 2px currentColor; }
+  /* WhatsApp green (white text passes AA at 5.4:1). Header button, mobile menu and floating button. */
+  .btn-wa { background: #167a43; color: #fff; }
+  .btn-wa:hover { background: #0f5f33; }
   .btn-sm { min-height: 40px; padding: 0.55rem 1.1rem; font-size: 0.75rem; }
 
   /* Hand-drawn torn frame: wrap any image or card. Frame sits above the content, slightly outside it. */

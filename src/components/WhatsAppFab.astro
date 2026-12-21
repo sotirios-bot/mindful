@@ -20,9 +20,9 @@ const t = ui[getLang(Astro.url)];
     href={site.whatsappUrl}
     target="_blank"
     rel="noopener"
-    class="fab grid size-14 place-items-center rounded-full bg-[#1f8f4e] text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#177a41]"
-    aria-label={`${t.fabWhatsappLabel(site.phoneDisplay)}${t.newTab}`}
+    class="fab btn-wa inline-flex h-14 items-center gap-2 rounded-full pr-5 pl-4 font-heading text-[0.9375rem] font-bold shadow-lg transition hover:-translate-y-0.5"
   >
-    <Icon name="whatsapp" brand size={28} />
+    <Icon name="whatsapp" brand size={24} />
+    <span>{t.whatsapp}</span><span class="sr-only">: {site.phoneDisplay}{t.newTab}</span>
   </a>
 </div>

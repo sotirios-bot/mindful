@@ -217,7 +217,6 @@ export const camps: Camp[] = [
     menuGroup: 'programme',
     menuBlurb: 'Football mornings + camp afternoons',
     menuMeta: '$880',
-    badge: 'New',
     icon: 'football',
     ages: { min: 5, max: 12 },
     ageLabel: 'Ages 5 to 12 years old',

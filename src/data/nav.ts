@@ -66,6 +66,11 @@ const T = {
     join: 'Join us', joinDesc: 'Work with us at camp', csr: 'CSR', csrDesc: 'Cambodia Project, Sponsor-An-Iftar',
     partners: 'Partners', partnersDesc: 'Our valued partners',
     contact: 'Contact',
+    contactGroup: 'Get in touch',
+    wa: 'WhatsApp', waDesc: `Chat with us on ${site.phoneDisplay}`,
+    email: 'Email', emailDesc: site.email,
+    book: 'Book directly', bookDesc: 'Choose your camp and dates on ClassCard',
+    contactStrip: { title: 'Contact page', text: 'Opening hours, campus maps and our message form', linkLabel: 'Go to Contact' },
     register: 'Register now',
     f: {
       camps: 'Camps', holiday: 'Holiday Camps (Oct–Dec)', sports: 'Sports camps', multi: 'Multi-Sports Camps',
@@ -97,6 +102,11 @@ const T = {
     join: '加入我们', joinDesc: '和我们一起在营地工作', csr: '社会责任', csrDesc: '柬埔寨项目、Sponsor-An-Iftar',
     partners: '合作伙伴', partnersDesc: '我们重要的合作伙伴',
     contact: '联系我们',
+    contactGroup: '联系方式',
+    wa: 'WhatsApp', waDesc: `WhatsApp 联系我们：${site.phoneDisplay}`,
+    email: '电子邮件', emailDesc: site.email,
+    book: '直接预订', bookDesc: '在 ClassCard 选择营地和日期',
+    contactStrip: { title: '联系我们页面', text: '营业时间、校区地图和留言表单', linkLabel: '前往联系页面' },
     register: '立即报名',
     f: {
       camps: '营地', holiday: '假期营（10–12月）', sports: '运动营', multi: '多项运动营',
@@ -209,7 +219,21 @@ export function navFor(lang: Lang) {
         },
       ],
     },
-    { id: 'contact', label: t.contact, href: L(pages.contact) },
+    {
+      id: 'contact',
+      label: t.contact,
+      groups: [
+        {
+          label: t.contactGroup,
+          items: [
+            { title: t.wa, description: t.waDesc, href: site.whatsappUrl, icon: 'message-circle', external: true },
+            { title: t.email, description: t.emailDesc, href: `mailto:${site.email}`, icon: 'mail' },
+            { title: t.book, description: t.bookDesc, href: BOOKING_URL, icon: 'calendar-check', external: true },
+          ],
+        },
+      ],
+      strip: { ...t.contactStrip, href: L(pages.contact) },
+    },
   ];
 
   const f = t.f;

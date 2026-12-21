@@ -1,9 +1,12 @@
 ---
 import Icon from './Icon.astro';
 import type { MenuItem } from '../data/nav';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
 interface Props { item: MenuItem; compact?: boolean }
 const { item, compact = false } = Astro.props;
 const external = item.external ?? /^https?:\/\//.test(item.href);
+const newTab = ui[getLang(Astro.url)].newTab;
 ---
 <a
   href={item.href}
@@ -27,5 +30,6 @@ const external = item.external ?? /^https?:\/\//.test(item.href);
       )}
     </span>
     {item.description && <span class="mt-0.5 block text-[0.8125rem] leading-snug text-muted">{item.description}</span>}
+    {external && <span class="sr-only">{newTab}</span>}
   </span>
 </a>
