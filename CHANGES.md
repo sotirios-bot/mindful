@@ -182,3 +182,4 @@ Wording to check in particular:
 - Contact form errors come from `/api/contact` in English. On `/zh` they are translated in the browser from a lookup table in `src/content/pages/contact.zh.ts`; if the API wording changes, update that table.
 - Privacy Policy and Terms are still placeholders, in both languages.
 - Swiss Club / Dulwich: new Chinese names 多元运动营 (Multi Sports Camp), 女孩营, 高山过夜营 (Sleepover Camp Mountain), 戏剧英语营 English Thru Drama, 足球营; hero titles "瑞士俱乐部假期营" / "德威国际学校（新加坡）假期营". The images with English text baked in (fun facts, date poster) are unchanged; only their alt text is translated.
+- **Home hero (desktop):** headline and subheading are centred and wider. The subheading shows the key facts in bold yellow: "**Holiday Camps, Summer and Spring Break Camps** for kids **ages 4 to 14**!" (same words; Chinese: 为**4至14岁**孩子开设的**假期营、夏令营和春假营**！). Mobile keeps the left-aligned layout, with the same bold words.
