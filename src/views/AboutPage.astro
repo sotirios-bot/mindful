@@ -1,0 +1,128 @@
+---
+// About Us, shared by /about-us and /zh/about-us: the language comes from the URL.
+// Copy lives in content/pages/about-us.ts (en) and about-us.zh.ts (zh).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import TeamGrid from '../components/TeamGrid.astro';
+import { pages, site } from '../data/site';
+import { ORG_ID, breadcrumbs, webPage } from '../lib/schema';
+import { aboutUs as en } from '../content/pages/about-us';
+import { aboutUsZh as zh } from '../content/pages/about-us.zh';
+import { getLang, htmlLang, lp } from '../i18n';
+
+const lang = getLang(Astro.url);
+const c = lang === 'zh' ? zh : en;
+
+const A = 'about-us/';
+const crumbs = [
+  { name: c.crumbs.home, path: lp('/', lang) },
+  { name: c.crumbs.page, path: lp(pages.aboutUs, lang) },
+];
+const trust = c.trust.items.map((label, i) => ({ label, icon: `${A}about-us_${3 + i}.png` }));
+const team = c.team.members.map((m, i) => ({ ...m, image: `${A}about-us_${7 + i}.png` }));
+const partners = c.partners.alts.map((alt, i) => ({ src: `${A}about-us_${30 + i}.png`, alt }));
+const aboutPage = {
+  ...webPage({ path: lp(pages.aboutUs, lang), name: c.meta.title, description: c.meta.description, lang: htmlLang[lang] }),
+  '@type': 'AboutPage',
+  mainEntity: { '@id': ORG_ID },
+};
+const schema = [aboutPage, breadcrumbs(crumbs)];
+---
+<Base title={c.meta.title} description={c.meta.description} ogImage={`${A}about-us_1.jpg`} ogImageAlt={c.ogImageAlt} schema={schema}>
+  <PageHero
+    breadcrumbs={crumbs}
+    image={`${A}about-us_1.jpg`}
+    imageAlt={c.hero.imageAlt}
+    title={c.hero.title}
+    lead={c.hero.lead}
+  />
+
+  <AnswerBlock text={c.answer.text} facts={c.answer.facts} />
+
+  <Section tone="white" id="story" labelledby="why-title">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div class="torn-frame mx-auto w-full max-w-lg">
+        <Img src={`${A}about-us_2.jpg`} alt={c.story.imageAlt} widths={[530, 1060]} sizes="(min-width: 768px) 500px, 100vw" class="aspect-[530/376] w-full object-cover" />
+      </div>
+      <div data-reveal>
+        <h2 id="why-title" class="h2">{c.story.title}</h2>
+        <h3 class="h3 mt-6">{c.story.backgroundTitle}</h3>
+        <p class="mt-3">{c.story.background}</p>
+        <h3 class="h3 mt-6">{c.story.whyTitle}</h3>
+        <div class="prose-body mt-3">
+          <p>{c.story.why[0]}</p>
+          <p>{c.story.why[1]}</p>
+          <p class="font-bold">{c.story.whyBold}</p>
+          <p>{c.story.whyAfter}</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="sand" id="trained-to-care" labelledby="trust-title">
+    <SectionHeading id="trust-title" title={c.trust.title} line2={c.trust.line2} intro={c.trust.intro} />
+    <ul class="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
+      {trust.map((t, i) => (
+        <li class="flex flex-col items-center text-center" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <Img src={t.icon} alt="" widths={[123, 246]} sizes="96px" class="size-24" />
+          <p class="mt-4 font-heading text-lg font-bold">{t.label}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section tone="light" id="team" labelledby="team-title">
+    <SectionHeading id="team-title" title={c.team.title} intro={c.team.intro} />
+    <div class="mt-12"><TeamGrid members={team} /></div>
+  </Section>
+
+  <Section tone="blue" id="join-us" labelledby="join-title">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div class="grid grid-cols-2 gap-4">
+        <div class="torn-frame torn-frame-thin"><Img src={`${A}about-us_26.jpg`} alt={c.join.imageAlts[0]} widths={[425, 850]} sizes="(min-width: 768px) 260px, 45vw" class="aspect-[425/346] w-full object-cover" /></div>
+        <div class="torn-frame torn-frame-thin mt-10"><Img src={`${A}about-us_27.jpg`} alt={c.join.imageAlts[1]} widths={[425, 850]} sizes="(min-width: 768px) 260px, 45vw" class="aspect-[425/346] w-full object-cover" /></div>
+      </div>
+      <div data-reveal>
+        <h2 id="join-title" class="h2">{c.join.title}</h2>
+        <div class="prose-body mt-6 text-white">
+          <p>{c.join.body[0]}</p>
+          <p>{c.join.body[1]}</p>
+        </div>
+        <div class="mt-8"><Button href={`mailto:${site.email}?subject=BE%20PART%20OF%20THE%20FAMILY`}>{c.join.button}</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="white" id="csr" labelledby="csr-title">
+    <SectionHeading id="csr-title" title={c.csr.title} />
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      <article class="rounded-[24px] bg-sand p-6" data-reveal>
+        <div class="torn-frame torn-frame-thin"><Img src={`${A}about-us_28.jpg`} alt={c.csr.cambodia.imageAlt} widths={[418, 836]} sizes="(min-width: 768px) 480px, 100vw" class="aspect-[418/244] w-full object-cover" /></div>
+        <h3 class="h3 mt-5">{c.csr.cambodia.title}</h3>
+        <p class="mt-3">{c.csr.cambodia.body[0]}</p>
+        <p class="mt-3">{c.csr.cambodia.body[1]}</p>
+      </article>
+      <article class="rounded-[24px] bg-sand p-6" data-reveal style="--reveal-delay:80ms">
+        <div class="torn-frame torn-frame-thin"><Img src={`${A}about-us_29.jpg`} alt={c.csr.iftar.imageAlt} widths={[438, 876]} sizes="(min-width: 768px) 480px, 100vw" class="aspect-[418/244] w-full object-cover" /></div>
+        <h3 class="h3 mt-5">{c.csr.iftar.title} <span class="block text-base font-normal">{c.csr.iftar.subtitle}</span></h3>
+        <p class="mt-3">{c.csr.iftar.body}</p>
+      </article>
+    </div>
+  </Section>
+
+  <Section tone="light" id="partners" labelledby="partners-title">
+    <SectionHeading id="partners-title" title={c.partners.title} />
+    <ul class="mt-10 grid grid-cols-2 items-center gap-8 md:grid-cols-4" aria-label={c.partners.listLabel}>
+      {partners.map((l) => (
+        <li class="flex h-36 items-center justify-center rounded-[22px] bg-white p-6">
+          <Img src={l.src} alt={l.alt} widths={[200, 400]} sizes="200px" class="max-h-24 w-auto max-w-full object-contain" />
+        </li>
+      ))}
+    </ul>
+  </Section>
+</Base>

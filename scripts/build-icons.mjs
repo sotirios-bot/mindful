@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const LUCIDE = ['waves','mountain','bird','tent','football','trophy','book-open','heart-handshake','map-pin','bus','map','brain',
  'info','wallet','utensils','circle-help','star','users','briefcase','globe','handshake','sparkles','arrow-right','chevron-down',
- 'menu','x','mail','phone','leaf','calendar','message-circle','clock','shield-check','smile','medal','compass','heart','award','flag','check','send','loader-circle','circle-alert','circle-check'];
+ 'menu','x','mail','phone','leaf','calendar','message-circle','clock','shield-check','smile','medal','compass','heart','award','flag','check','send','loader-circle','circle-alert','circle-check','search','calendar-check'];
 const BRANDS = ['instagram','facebook','youtube','whatsapp'];
 const inner = s => s.replace(/<!--.*?-->/gs,'').replace(/^[\s\S]*?<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'').replace(/\s+/g,' ').trim();
 const out = {};

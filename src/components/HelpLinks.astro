@@ -2,19 +2,16 @@
 // Small "still have questions?" strip linking Parent Info and Contact (internal links on every page).
 import Icon from './Icon.astro';
 import { pages, site } from '../data/site';
-interface Props { lang?: string; text?: string; parentLabel?: string; contactLabel?: string }
-const {
-  lang,
-  text = 'Still have questions?',
-  parentLabel = 'Read Parent Info: rates, transport, lunch and FAQs',
-  contactLabel = 'Contact us',
-} = Astro.props;
+import { getLang, lp } from '../i18n';
+import { ui } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = ui[lang];
 ---
-<aside class="border-t border-line bg-white" aria-label="Help and contact" lang={lang}>
+<aside class="border-t border-line bg-white" aria-label={t.helpAria}>
   <div class="container-content flex flex-col gap-3 py-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
-    <p class="font-heading font-bold text-ink">{text}</p>
-    <a href={pages.parentInfo} class="link inline-flex items-center gap-2 text-blue"><Icon name="info" class="size-5" />{parentLabel}</a>
-    <a href={pages.contact} class="link inline-flex items-center gap-2 text-blue"><Icon name="mail" class="size-5" />{contactLabel}</a>
-    <a href={site.whatsappUrl} target="_blank" rel="noopener" class="link inline-flex items-center gap-2 text-blue"><Icon name="whatsapp" brand class="size-5" />{site.phoneDisplay} (WhatsApp)<span class="sr-only"> (opens in a new tab)</span></a>
+    <p class="font-heading font-bold text-ink">{t.helpText}</p>
+    <a href={lp(pages.parentInfo, lang)} class="link inline-flex items-center gap-2 text-blue"><Icon name="info" class="size-5" />{t.helpParent}</a>
+    <a href={lp(pages.contact, lang)} class="link inline-flex items-center gap-2 text-blue"><Icon name="mail" class="size-5" />{t.helpContact}</a>
+    <a href={site.whatsappUrl} target="_blank" rel="noopener" class="link inline-flex items-center gap-2 text-blue"><Icon name="whatsapp" brand class="size-5" />{site.phoneDisplay} (WhatsApp)<span class="sr-only">{t.newTab}</span></a>
   </div>
 </aside>

@@ -1,4 +1,6 @@
 ---
+import { getLang, lp } from '../i18n';
+import { ui } from '../i18n/ui';
 interface Props {
   href: string;
   variant?: 'primary' | 'secondary' | 'white' | 'outline';
@@ -8,9 +10,13 @@ interface Props {
   external?: boolean;
   ariaLabel?: string;
 }
-const { href, variant = 'primary', size = 'md', class: cls, external, ariaLabel } = Astro.props;
+const { href: rawHref, variant = 'primary', size = 'md', class: cls, external, ariaLabel } = Astro.props;
+const lang = getLang(Astro.url);
+const t = ui[lang];
+// Internal page links follow the page language automatically.
+const href = lp(rawHref, lang);
 const isExternal = external ?? /^https?:\/\//.test(href);
-const label = ariaLabel && isExternal ? `${ariaLabel} (opens in a new tab)` : ariaLabel;
+const label = ariaLabel && isExternal ? `${ariaLabel}${t.newTab}` : ariaLabel;
 ---
 <a
   href={href}
@@ -19,5 +25,5 @@ const label = ariaLabel && isExternal ? `${ariaLabel} (opens in a new tab)` : ar
   rel={isExternal ? 'noopener' : undefined}
   aria-label={label}
 >
-  <slot />{isExternal && <span class="sr-only"> (opens in a new tab)</span>}
+  <slot />{isExternal && <span class="sr-only">{t.newTab}</span>}
 </a>

@@ -47,32 +47,33 @@ export function pillars(lang: 'en' | 'zh' = 'en', variant: 'standard' | 'dulwich
     lang === 'en'
       ? ['Mindfulness', 'Dress-Up Day', 'Master Cooking', 'Creative Crafts', 'Field Trip', 'Swimming', 'Water Play', 'Carnival Day']
       : ['正念', '角色扮演', '烹饪', '创意手工', '校外教学', '游泳', '玩水', '嘉年华'];
+  const a = (en: string, zh: string) => (lang === 'en' ? en : zh);
   const names = lang === 'en' ? ['Mindfulness', 'Arts', 'Nature', 'Play'] : ['正念 Mindfulness', '艺术 Arts', '自然 Nature', '玩耍 Play'];
   const nature =
     variant === 'dulwich'
       ? [
-          { src: 'dulwich-holiday-camps/dulwich_10.jpg', alt: 'Campers on a nature field trip', caption: c[4] },
-          { src: 'dulwich-holiday-camps/dulwich_11.png', alt: 'Campers smiling in the pool at Dulwich College', caption: c[5] },
+          { src: 'dulwich-holiday-camps/dulwich_10.jpg', alt: a('Campers on a nature field trip', '在大自然中参加校外教学的营员'), caption: c[4] },
+          { src: 'dulwich-holiday-camps/dulwich_11.png', alt: a('Campers smiling in the pool at Dulwich College', '在德威国际学校泳池里微笑的营员'), caption: c[5] },
         ]
       : [
-          { src: `${P}oct-dec-camps_22.jpg`, alt: 'Camper cycling on a field trip', caption: c[4] },
-          { src: `${P}oct-dec-camps_23.jpg`, alt: 'Young campers playing in the pool', caption: c[5] },
+          { src: `${P}oct-dec-camps_22.jpg`, alt: a('Camper cycling on a field trip', '校外教学中骑自行车的营员'), caption: c[4] },
+          { src: `${P}oct-dec-camps_23.jpg`, alt: a('Young campers playing in the pool', '在泳池里玩耍的小营员'), caption: c[5] },
         ];
   return [
     {
       name: names[0],
       icon: `${P}oct-dec-camps_15.png`,
       photos: [
-        { src: `${P}oct-dec-camps_16.jpg`, alt: 'Campers sitting cross-legged in a mindfulness circle', caption: c[0] },
-        { src: `${P}oct-dec-camps_17.jpg`, alt: 'Children in costumes on Dress-Up Day', caption: c[1] },
+        { src: `${P}oct-dec-camps_16.jpg`, alt: a('Campers sitting cross-legged in a mindfulness circle', '营员们围成一圈盘腿而坐，进行正念练习'), caption: c[0] },
+        { src: `${P}oct-dec-camps_17.jpg`, alt: a('Children in costumes on Dress-Up Day', '角色扮演日穿着戏服的孩子们'), caption: c[1] },
       ],
     },
     {
       name: names[1],
       icon: `${P}oct-dec-camps_18.png`,
       photos: [
-        { src: `${P}oct-dec-camps_19.jpg`, alt: 'Campers preparing food in a cooking class', caption: c[2] },
-        { src: `${P}oct-dec-camps_20.png`, alt: 'Young campers painting a craft project', caption: c[3] },
+        { src: `${P}oct-dec-camps_19.jpg`, alt: a('Campers preparing food in a cooking class', '在烹饪课上准备食物的营员'), caption: c[2] },
+        { src: `${P}oct-dec-camps_20.png`, alt: a('Young campers painting a craft project', '正在为手工作品上色的小营员'), caption: c[3] },
       ],
     },
     { name: names[2], icon: `${P}oct-dec-camps_21.png`, photos: nature },
@@ -80,8 +81,8 @@ export function pillars(lang: 'en' | 'zh' = 'en', variant: 'standard' | 'dulwich
       name: names[3],
       icon: `${P}oct-dec-camps_24.png`,
       photos: [
-        { src: `${P}oct-dec-camps_25.png`, alt: 'Children playing with a rainbow water sprinkler', caption: c[6] },
-        { src: `${P}oct-dec-camps_26.jpg`, alt: 'Campers watching a show on Carnival Day', caption: c[7] },
+        { src: `${P}oct-dec-camps_25.png`, alt: a('Children playing with a rainbow water sprinkler', '在彩虹喷水器旁玩水的孩子们'), caption: c[6] },
+        { src: `${P}oct-dec-camps_26.jpg`, alt: a('Campers watching a show on Carnival Day', '嘉年华当天观看表演的营员'), caption: c[7] },
       ],
     },
   ];

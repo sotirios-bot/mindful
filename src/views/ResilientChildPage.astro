@@ -1,0 +1,137 @@
+---
+// The Resilient Child 10-week SEL programme (term time). Shared by /resilient-child and /zh/resilient-child:
+// the language comes from the URL. Copy lives in content/pages/resilient-child(.zh).ts.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import TileGrid from '../components/TileGrid.astro';
+import EnrolmentBand from '../components/EnrolmentBand.astro';
+import * as sharedEn from '../content/shared';
+import * as sharedZh from '../content/shared.zh';
+import { resilientChild as en } from '../content/pages/resilient-child';
+import { resilientChildZh as zh } from '../content/pages/resilient-child.zh';
+import { ORG_ID, breadcrumbs, webPage } from '../lib/schema';
+import { SITE_URL, locations, pages, site } from '../data/site';
+import { getLang, htmlLang, lp } from '../i18n';
+import { ui } from '../i18n/ui';
+
+const lang = getLang(Astro.url);
+const c = lang === 'zh' ? zh : en;
+const s = lang === 'zh' ? sharedZh : sharedEn;
+const t = ui[lang];
+const L = (href: string) => lp(href, lang);
+
+const REGISTER = 'https://themindfulcamp-1.classcard.app/en/event/1404400';
+const I = 'resilient-child/';
+const crumbs = [
+  { name: c.crumbs.home, path: '/' },
+  { name: c.crumbs.page, path: pages.resilientChild },
+];
+const { selTiles } = s;
+const tiles = [selTiles.socialAwareness, selTiles.relationshipSkills, selTiles.decisionMaking, selTiles.selfManagement, selTiles.selfAwareness];
+const loc = locations['swiss-club'];
+// Course node stays in English (same as the camp Course nodes).
+const course = {
+  '@type': 'Course',
+  '@id': `${SITE_URL}${pages.resilientChild}#course`,
+  name: 'The Resilient Child 10-week Programme',
+  description: en.answer.text,
+  url: `${SITE_URL}${pages.resilientChild}`,
+  provider: { '@id': ORG_ID },
+  audience: { '@type': 'PeopleAudience', suggestedMinAge: 7, suggestedMaxAge: 12 },
+  offers: { '@type': 'Offer', category: '10 sessions', price: 750, priceCurrency: 'SGD', url: REGISTER },
+  hasCourseInstance: {
+    '@type': 'CourseInstance',
+    courseMode: 'Onsite',
+    courseSchedule: { '@type': 'Schedule', repeatFrequency: 'P1W', byDay: 'https://schema.org/Saturday', startTime: '09:00', endTime: '10:30', repeatCount: 10 },
+    location: { '@type': 'Place', name: loc.name, address: { '@type': 'PostalAddress', streetAddress: loc.street, postalCode: loc.postalCode, addressCountry: 'SG', addressLocality: 'Singapore' } },
+  },
+};
+const schema = [
+  webPage({ path: L(pages.resilientChild), name: c.meta.title, description: c.meta.description, lang: htmlLang[lang] }),
+  breadcrumbs(crumbs.map((cr) => ({ ...cr, path: L(cr.path) }))),
+  course,
+];
+---
+<Base title={c.meta.title} description={c.meta.description} ogImage={`${I}sel-resilient-child_1.png`} ogImageAlt={c.ogImageAlt} schema={schema}>
+  <PageHero
+    variant="split"
+    frame={false}
+    breadcrumbs={crumbs}
+    image={`${I}sel-resilient-child_1.png`}
+    imageAlt={c.hero.imageAlt}
+    title={c.hero.title}
+    titleLine2={c.hero.titleLine2}
+    primary={{ label: c.hero.register, href: REGISTER }}
+  />
+
+  <AnswerBlock text={c.answer.text} facts={c.answer.facts} />
+
+  <Section tone="white" id="what-is-sel" labelledby="sel-title">
+    <div class="grid items-center gap-10 md:grid-cols-[3fr_2fr]">
+      <div data-reveal>
+        <h2 id="sel-title" class="h2">{c.sel.title}</h2>
+        <div class="prose-body mt-6">
+          <p>{c.sel.intro}</p>
+          <p class="font-bold">{c.sel.question}</p>
+          {c.sel.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="mt-8"><Button href={REGISTER}>{c.sel.register}</Button></div>
+      </div>
+      <div class="torn-frame mx-auto w-full max-w-sm">
+        <Img src={`${I}sel-resilient-child_2.png`} alt={c.sel.imageAlt} widths={[394, 788]} sizes="(min-width: 768px) 380px, 90vw" class="h-auto w-full" />
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="blue" id="intake" labelledby="intake-title">
+    <div class="mx-auto max-w-4xl">
+      <h2 id="intake-title" class="h2 text-center">{c.intake.title}</h2>
+      <p class="lead mt-3 text-center font-heading font-bold text-yellow">{c.intake.subtitle}</p>
+      <div class="mt-10 grid gap-8 rounded-[28px] bg-white p-6 text-ink sm:p-10 md:grid-cols-2">
+        <div>
+          <h3 class="h3 flex items-center gap-2"><Icon name="calendar" class="size-6 text-orange-dark" />{c.intake.datesTitle}</h3>
+          <ul class="mt-4 space-y-1.5">
+            {c.intake.dates.map((d) => <li>{d}</li>)}
+            <li class="text-sm text-ink/75">{c.intake.datesNote}</li>
+            {c.intake.datesAfter.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
+        <dl class="grid grid-cols-[auto_1fr] content-start gap-x-6 gap-y-3">
+          {c.intake.details.map((d) => (
+            <><dt class="font-heading font-bold">{d.term}</dt><dd>{d.value}</dd></>
+          ))}
+        </dl>
+        <p class="rounded-xl bg-yellow/40 p-4 text-[0.9375rem] md:col-span-2">
+          {c.intake.passed.before}<a href={site.whatsappUrl} class="link font-bold text-blue" target="_blank" rel="noopener">{c.intake.passed.whatsapp}<span class="sr-only">{t.newTab}</span></a>{c.intake.passed.or}<a href={L(pages.contact)} class="link font-bold text-blue">{c.intake.passed.contact}</a>{c.intake.passed.after}
+        </p>
+      </div>
+      <div class="mt-8 text-center"><Button href={REGISTER}>{c.intake.register}</Button></div>
+    </div>
+  </Section>
+
+  <Section tone="sand" id="brain-training" labelledby="brain-title">
+    <div class="grid items-center gap-10 md:grid-cols-[2fr_3fr]">
+      <div class="torn-frame mx-auto w-full max-w-sm">
+        <Img src={`${I}sel-resilient-child_3.png`} alt={c.brain.imageAlt} widths={[474, 948]} sizes="(min-width: 768px) 380px, 90vw" class="h-auto w-full" />
+      </div>
+      <div data-reveal>
+        <h2 id="brain-title" class="h2">{c.brain.title}</h2>
+        <p class="prose-body mt-6">{c.brain.text}</p>
+        <div class="mt-8"><Button href={REGISTER}>{c.brain.register}</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="light" id="what-makes-it-different" labelledby="diff-title">
+    <h2 id="diff-title" class="h2 text-center">{c.different.title}</h2>
+    <div class="mt-12"><TileGrid tiles={tiles} /></div>
+    <p class="mt-10 text-center">{c.different.note.before}<a href={L(pages.resilientChildCamp)} class="link font-bold text-blue">{c.different.note.link}</a>{c.different.note.after}</p>
+  </Section>
+
+  <EnrolmentBand decoration="resilient-child-camp/resilient-child-camp_14.png" />
+</Base>

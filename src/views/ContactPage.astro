@@ -1,0 +1,242 @@
+---
+// Contact, shared by /contact and /zh/contact: the language comes from the URL.
+// Copy lives in content/pages/contact.ts (en) and contact.zh.ts (zh), including the form script's messages,
+// which reach the browser as JSON in the form's data-i18n attribute.
+// The form posts JSON to /api/contact (serverless), which forwards it to Zapier. No third-party scripts.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { BOOKING_URL, pages, site } from '../data/site';
+import { breadcrumbs, campusBusinesses, webPage } from '../lib/schema';
+import { contact as en } from '../content/pages/contact';
+import { contactZh as zh } from '../content/pages/contact.zh';
+import { getLang, htmlLang, lp } from '../i18n';
+import { locationsFor } from '../i18n/data';
+
+const lang = getLang(Astro.url);
+const c = lang === 'zh' ? zh : en;
+const locations = locationsFor(lang);
+
+const C = 'contact/';
+const crumbs = [
+  { name: c.crumbs.home, path: lp('/', lang) },
+  { name: c.crumbs.page, path: lp(pages.contact, lang) },
+];
+const contactPage = {
+  ...webPage({ path: lp(pages.contact, lang), name: c.meta.title, description: c.meta.description, lang: htmlLang[lang] }),
+  '@type': 'ContactPage',
+};
+const schema = [contactPage, breadcrumbs(crumbs), ...campusBusinesses()];
+const L = c.form.labels;
+const H = c.form.hints;
+const fields = [
+  { id: 'name', label: L.name, type: 'text', autocomplete: 'name', max: 100 },
+  { id: 'email', label: L.email, type: 'email', autocomplete: 'email', max: 200 },
+  { id: 'whatsapp', label: L.whatsapp, type: 'tel', autocomplete: 'tel', max: 30, hint: H.whatsapp },
+  { id: 'childAge', label: L.childAge, type: 'text', autocomplete: 'off', max: 20, hint: H.childAge },
+] as const;
+---
+<Base title={c.meta.title} description={c.meta.description} ogImage={`${C}contact_1.jpg`} ogImageAlt={c.ogImageAlt} schema={schema} helpLinks={false}>
+  <PageHero
+    breadcrumbs={crumbs}
+    image={`${C}contact_1.jpg`}
+    imageAlt={c.hero.imageAlt}
+    title={c.hero.title}
+    lead={c.hero.lead}
+  />
+
+  <AnswerBlock text={c.answer.text} facts={c.answer.facts} />
+
+  <Section tone="sand" id="send-message" labelledby="form-title">
+    <div class="grid items-start gap-10 lg:grid-cols-[3fr_2fr]">
+      <div class="rounded-[28px] bg-white p-6 shadow-panel sm:p-10">
+        <h2 id="form-title" class="h2 !text-[clamp(1.5rem,1.2rem+1.2vw,2.1rem)]">{c.form.title}</h2>
+        <p class="mt-2 text-ink/80">{c.form.required}</p>
+        <noscript>
+          <p class="mt-4 rounded-xl bg-yellow/50 p-4">{c.form.noscriptBefore}<a href={site.whatsappUrl} class="link font-bold">{c.form.noscriptWhatsapp(site.phoneDisplay)}</a>{c.form.noscriptMiddle}<a href={`mailto:${site.email}`} class="link font-bold">{site.email}</a>{c.form.noscriptAfter}</p>
+        </noscript>
+
+        <form id="contact-form" class="mt-6 grid gap-5 sm:grid-cols-2" action="/api/contact" method="post" novalidate data-contact-form data-i18n={JSON.stringify(c.script)}>
+          {fields.map((f) => (
+            <div>
+              <label for={f.id} class="block font-heading text-sm font-bold">{f.label}</label>
+              <input
+                id={f.id}
+                name={f.id}
+                type={f.type}
+                autocomplete={f.autocomplete}
+                maxlength={f.max}
+                required
+                aria-describedby={['hint' in f ? `${f.id}-hint` : '', `${f.id}-error`].filter(Boolean).join(' ')}
+                class="mt-1.5 w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-base outline-none transition focus:border-blue aria-[invalid=true]:border-[#c0261b]"
+              />
+              {'hint' in f && <p id={`${f.id}-hint`} class="mt-1 text-xs text-muted">{f.hint}</p>}
+              <p id={`${f.id}-error`} class="mt-1 hidden text-sm font-bold text-[#c0261b]" data-error></p>
+            </div>
+          ))}
+          <div class="sm:col-span-2">
+            <label for="message" class="block font-heading text-sm font-bold">{c.form.labels.message}</label>
+            <textarea id="message" name="message" rows="5" maxlength="3000" required aria-describedby="message-error" class="mt-1.5 w-full rounded-xl border-2 border-line bg-white px-4 py-3 text-base outline-none transition focus:border-blue aria-[invalid=true]:border-[#c0261b]"></textarea>
+            <p id="message-error" class="mt-1 hidden text-sm font-bold text-[#c0261b]" data-error></p>
+          </div>
+          <!-- Spam traps: a hidden field people never fill in, and the time the form was opened. -->
+          <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+            <label for="company">{c.form.honeypot}</label>
+            <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="startedAt" value="" />
+          <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
+            <button type="submit" class="btn btn-primary" data-submit>
+              <Icon name="send" size={18} class="size-[18px]" /><span data-submit-label>{c.form.submit}</span>
+            </button>
+            <p class="text-sm text-ink/70">{c.form.replyHours}</p>
+          </div>
+          <div class="sm:col-span-2" role="status" aria-live="polite" data-status></div>
+        </form>
+      </div>
+
+      <aside class="space-y-6" aria-label={c.aside.label}>
+        <div class="rounded-[28px] bg-blue p-7 text-white">
+          <h2 class="font-heading text-lg font-bold text-yellow">{c.aside.hoursTitle}</h2>
+          <p class="mt-2 flex items-center gap-2"><Icon name="clock" class="size-5" />{c.aside.days}</p>
+          <p class="ml-7">{c.aside.hours}</p>
+          <h2 class="mt-6 font-heading text-lg font-bold text-yellow">{c.aside.contactTitle}</h2>
+          <p class="mt-2"><a href={site.whatsappUrl} target="_blank" rel="noopener" class="link inline-flex items-center gap-2"><Icon name="whatsapp" brand class="size-5" />{c.aside.whatsapp}<span class="sr-only">{c.aside.newTab}</span></a></p>
+          <p class="mt-2"><a href={`mailto:${site.email}`} class="link inline-flex items-center gap-2"><Icon name="mail" class="size-5" />{site.email}</a></p>
+        </div>
+        <div class="flex items-end gap-4 rounded-[28px] bg-white p-7">
+          <div>
+            <h2 class="font-heading text-lg font-bold">{c.aside.bookTitle}</h2>
+            <div class="mt-4"><Button href={BOOKING_URL}>{c.aside.book}</Button></div>
+            <p class="mt-4 text-sm"><a href={lp(pages.parentInfo, lang)} class="link text-blue">{c.aside.parentInfo}</a></p>
+          </div>
+          <Img src={`${C}contact_2.png`} alt="" widths={[243, 486]} sizes="120px" class="hidden h-auto w-28 sm:block" />
+        </div>
+      </aside>
+    </div>
+  </Section>
+
+  <Section tone="white" id="location" labelledby="location-title">
+    <SectionHeading id="location-title" title={c.location.title} />
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      {c.location.sites.map((s) => (
+        <article class="overflow-hidden rounded-[24px] border border-line bg-offwhite">
+          <div class="relative aspect-[4/3] bg-sand" data-map={locations[s.id].mapsEmbed} data-map-title={c.location.mapTitle(s.name)}>
+            <div class="absolute inset-0 grid place-items-center p-6 text-center">
+              <div>
+                <Icon name="map-pin" class="mx-auto size-10 text-orange-dark" />
+                <button type="button" class="btn btn-secondary btn-sm mt-4" data-map-load>{c.location.showMap}</button>
+                <p class="mt-3 text-xs text-ink/70">{c.location.mapNote}</p>
+              </div>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="h3">{s.name}</h3>
+            <address class="mt-2 not-italic">{s.lines.map((l) => <span class="block">{l}</span>)}</address>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <Button href={locations[s.id].mapsUrl} variant="outline" size="sm" class="text-blue" ariaLabel={c.location.directionsLabel(s.name)}>{c.location.directions}</Button>
+              <Button href={locations[s.id].page} variant="outline" size="sm" class="text-blue" ariaLabel={c.location.campsHereLabel(s.name)}>{c.location.campsHere}</Button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+</Base>
+
+<script>
+  import { site } from '../data/site';
+  import type { ContactScriptText } from '../content/pages/contact';
+
+  // Click-to-load maps: no Google requests until the visitor asks.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-map-load]')) {
+    btn.addEventListener('click', () => {
+      const box = btn.closest<HTMLElement>('[data-map]')!;
+      const iframe = document.createElement('iframe');
+      iframe.src = box.dataset.map!;
+      iframe.title = box.dataset.mapTitle!;
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.className = 'absolute inset-0 h-full w-full border-0';
+      box.replaceChildren(iframe);
+      iframe.focus();
+    });
+  }
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const started = form.elements.namedItem('startedAt') as HTMLInputElement;
+    started.value = String(Date.now());
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const fieldNames = ['name', 'email', 'whatsapp', 'childAge', 'message'];
+    // Messages in the page language (content/pages/contact.ts / contact.zh.ts).
+    const t = JSON.parse(form.dataset.i18n!) as ContactScriptText;
+    const messages: Record<string, string> = t.messages;
+    // /api/contact answers in English: show its messages in the page language where a translation exists.
+    const tr = (msg: string) => {
+      if (t.server[msg]) return t.server[msg];
+      const limit = /^Please keep this under (\d+) characters\.$/.exec(msg);
+      return limit && t.serverLimit ? t.serverLimit.replace('{n}', limit[1]) : msg;
+    };
+    const wa = `<a class="link font-bold" href="${site.whatsappUrl}" target="_blank" rel="noopener">${t.waLink}<span class="sr-only">${t.newTab}</span></a>`;
+
+    const setError = (name: string, msg: string) => {
+      const input = form.elements.namedItem(name) as HTMLInputElement;
+      const err = document.getElementById(`${name}-error`)!;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      err.textContent = msg;
+      err.classList.toggle('hidden', !msg);
+    };
+    const showStatus = (kind: 'ok' | 'error', html: string) => {
+      status.className = `sm:col-span-2 rounded-xl p-4 ${kind === 'ok' ? 'bg-[#e3f5ec] text-[#0b5c3d]' : 'bg-[#fdecea] text-[#8a1c13]'}`;
+      status.innerHTML = html;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'sm:col-span-2';
+      status.textContent = '';
+      let firstBad: HTMLElement | null = null;
+      for (const n of fieldNames) {
+        const input = form.elements.namedItem(n) as HTMLInputElement;
+        const bad = !input.value.trim() || !input.checkValidity() || (n === 'whatsapp' && !/^\+?[\d\s()-]{7,20}$/.test(input.value.trim()));
+        setError(n, bad ? messages[n] : '');
+        if (bad && !firstBad) firstBad = input;
+      }
+      if (firstBad) { firstBad.focus(); return; }
+
+      submit.disabled = true;
+      label.textContent = t.sending;
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), page: location.pathname }),
+        });
+        const data = await res.json().catch(() => ({ ok: false, message: t.failed }));
+        if (res.ok && data.ok) {
+          form.reset();
+          started.value = String(Date.now());
+          showStatus('ok', `<strong>${tr(data.message)}</strong>`);
+          status.setAttribute('tabindex', '-1');
+          status.focus();
+        } else {
+          if (data.errors) for (const [k, v] of Object.entries<string>(data.errors)) setError(k, tr(v));
+          showStatus('error', `<strong>${tr(data.message ?? t.failed)}</strong>${data.errors ? '' : t.retry.replace('{wa}', wa)}`);
+        }
+      } catch {
+        showStatus('error', `<strong>${t.failed}</strong>${t.offline.replace('{wa}', wa)}`);
+      } finally {
+        submit.disabled = false;
+        label.textContent = t.send;
+      }
+    });
+  }
+</script>

@@ -1,15 +1,28 @@
 ---
+// Two floating buttons, bottom right: book on ClassCard and WhatsApp. Both open in a new tab.
 import Icon from './Icon.astro';
-import { site } from '../data/site';
-/** Set when the page language differs from this (English) component. */
-const { lang: chromeLang } = Astro.props as { lang?: string };
+import { BOOKING_URL, site } from '../data/site';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
+const t = ui[getLang(Astro.url)];
 ---
-<a lang={chromeLang}
-  href={site.whatsappUrl}
-  target="_blank"
-  rel="noopener"
-  class="fixed right-4 bottom-4 z-40 grid size-14 place-items-center rounded-full bg-[#1f8f4e] text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#177a41] md:right-6 md:bottom-6"
-  aria-label={`WhatsApp The Mindful Camp on ${site.phoneDisplay} (opens in a new tab)`}
->
-  <Icon name="whatsapp" brand size={28} />
-</a>
+<div class="fab-stack fixed right-4 bottom-4 z-40 flex flex-col items-end gap-3 md:right-6 md:bottom-6" data-fab>
+  <a
+    href={BOOKING_URL}
+    target="_blank"
+    rel="noopener"
+    class="fab group inline-flex h-14 items-center gap-2 rounded-full bg-orange-dark pr-5 pl-4 font-heading text-[0.9375rem] font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#8f3500]"
+  >
+    <Icon name="calendar-check" size={24} />
+    <span>{t.fabBook}</span><span class="sr-only">: ClassCard{t.newTab}</span>
+  </a>
+  <a
+    href={site.whatsappUrl}
+    target="_blank"
+    rel="noopener"
+    class="fab grid size-14 place-items-center rounded-full bg-[#1f8f4e] text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#177a41]"
+    aria-label={`${t.fabWhatsappLabel(site.phoneDisplay)}${t.newTab}`}
+  >
+    <Icon name="whatsapp" brand size={28} />
+  </a>
+</div>

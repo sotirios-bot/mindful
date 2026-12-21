@@ -4,15 +4,19 @@ import Img from './Img.astro';
 import Button from './Button.astro';
 import Icon from './Icon.astro';
 import { BOOKING_URL, pages } from '../data/site';
-interface Props { decoration: string; poster?: string; title?: string; bookLabel?: string; datesLink?: string; lang?: string }
+import { getLang, lp, basePath } from '../i18n';
+import { ui } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = ui[lang];
+interface Props { decoration: string; poster?: string; title?: string; bookLabel?: string; datesLink?: string }
 const {
   decoration,
   poster = 'holiday-camps-singapore/oct-dec-camps_27.png',
-  title = 'Enrolment dates',
-  bookLabel = 'Book now',
-  datesLink = 'See all holiday camp dates',
+  title = t.enrolTitle,
+  bookLabel = t.bookNow,
+  datesLink = t.seeDates,
 } = Astro.props;
-const posterAlt = 'Camp dates colour key: Camp River, Camp Mountain, Falcon Camp, English & Drama, Swimming at Dulwich, Girls Camp, Resilient Child Camp, Football at Swiss Club, Olympia, Academy';
+const posterAlt = t.posterAlt;
 ---
 <section class="bg-offwhite py-14 md:py-20" aria-labelledby="enrolment-title">
   <div class="container-content grid items-center gap-10 md:grid-cols-[1.15fr_1fr]">
@@ -25,8 +29,8 @@ const posterAlt = 'Camp dates colour key: Camp River, Camp Mountain, Falcon Camp
       </div>
       <div class="mt-8 flex flex-wrap items-center gap-4">
         <Button href={BOOKING_URL}>{bookLabel}</Button>
-        {Astro.url.pathname.replace(/\/$/, '') !== pages.holidayCamps && (
-          <a href={pages.holidayCamps} class="inline-flex items-center gap-1.5 font-heading font-bold text-blue hover:underline">
+        {basePath(Astro.url) !== pages.holidayCamps && (
+          <a href={lp(pages.holidayCamps, lang)} class="inline-flex items-center gap-1.5 font-heading font-bold text-blue hover:underline">
             {datesLink} <Icon name="arrow-right" size={18} />
           </a>
         )}

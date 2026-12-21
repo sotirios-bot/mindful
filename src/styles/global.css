@@ -21,8 +21,8 @@
   --color-line: #e7e7e3;
   --color-sand: #f6f5f1;
 
-  --font-heading: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'Raleway', ui-sans-serif, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-heading: 'Montserrat', ui-sans-serif, system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-body: 'Raleway', ui-sans-serif, system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 
   --radius-panel: 16px;
   --shadow-panel: 0 18px 48px -12px rgb(16 24 40 / 0.22), 0 4px 10px -4px rgb(16 24 40 / 0.08);

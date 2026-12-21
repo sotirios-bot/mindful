@@ -3,9 +3,14 @@
 import Img from './Img.astro';
 import Button from './Button.astro';
 import type { CampBlock } from '../content/shared';
-import { locations } from '../data/site';
+import { locationsFor } from '../i18n/data';
+import { getLang, lp } from '../i18n';
+import { ui } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const locations = locationsFor(lang);
 interface Props { camp: CampBlock; reverse?: boolean; bookLabel?: string; locationLabel?: string; feeLabel?: string }
-const { camp, reverse = false, bookLabel = 'Book now', locationLabel = 'Location', feeLabel = 'Fee' } = Astro.props;
+const { camp, reverse = false, bookLabel = t.bookNow, locationLabel = t.location, feeLabel = t.fee } = Astro.props;
 ---
 <article id={camp.id} class="scroll-mt-28 grid items-start gap-8 rounded-[28px] bg-white p-5 shadow-[0_18px_40px_-28px_rgb(0_0_0/0.45)] sm:p-8 md:grid-cols-2 md:gap-12 md:p-10" data-reveal>
   <div class:list={['relative', reverse && 'md:order-2']}>
@@ -43,7 +48,7 @@ const { camp, reverse = false, bookLabel = 'Book now', locationLabel = 'Location
           <dt class="font-heading font-bold">{locationLabel}</dt>
           <dd>
             {camp.locationText ?? camp.locationIds.map((l, i) => (
-              <>{i > 0 && ' & '}<a href={locations[l].page} class="link">{locations[l].name}</a></>
+              <>{i > 0 && t.and}<a href={lp(locations[l].page, lang)} class="link">{locations[l].name}</a></>
             ))}
           </dd>
         </>

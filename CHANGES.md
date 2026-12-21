@@ -88,7 +88,7 @@ Status: **all 11 pages built**, SEO/AI layer in place, QA run (see section 7). N
 | `/inquiry-services-page` | `/contact` |
 | `/service-page/*` | `/holiday-camps-singapore` |
 
-All 11 page slugs are unchanged, including `/新加坡儿童夏令营-7月至8月`. Confirm the redirects on the first Vercel preview deployment.
+All page slugs are unchanged except the Chinese summer-camp page, which was removed in round 2 and now 301-redirects to `/zh` (see section 8). Confirm the redirects on the first Vercel preview deployment.
 
 ## 5. Questions for the client and missing items
 
@@ -123,7 +123,7 @@ All 11 page slugs are unchanged, including `/新加坡儿童夏令营-7月至8�
 - **More trimmed images:** `resilient-child-camp_1/_2`, `contact_2`, partner logos `about-us_30–33` and team cut-outs `about-us_7–25` have their transparent margins trimmed so they display at a consistent size.
 - **Image output format:** every image is served as AVIF with a WebP fallback at the size it is shown. No full-size PNG/JPEG copies are built (they had pushed the build to 750 MB).
 - **`FAQPage` schema** is on Holiday Camps and Parent Info only (questions + answers exactly as shown). Holiday Camps and Parent Info carry a visible "Last updated" date and `dateModified`.
-- **Hreflang:** Home (en-SG) ↔ Chinese page (zh-Hans-SG), plus x-default. The Chinese page's header, footer and WhatsApp button are English and marked `lang="en-SG"`.
+- **Hreflang:** every page links its English (en-SG) and Chinese (zh-Hans-SG) version, plus x-default → English. See section 8.
 - **Contact form:** posts to `/api/contact` (the only serverless function). Honeypot field + at least 3 s to fill in; bots get a normal "sent" reply and nothing is forwarded. The form needs JavaScript; without it a message shows the WhatsApp number and email instead.
 
 ## 7. QA results (local production build, 21 Dec 2026)
@@ -151,3 +151,33 @@ Lighthouse 12, mobile, served with gzip from `dist/client`. Performance / Access
 - **Layout:** no horizontal scrolling at 375 and 768 px on any page; pages were reviewed in screenshots at 375 and 1280 px.
 - **Contact form:** tested end to end against a mock Zapier hook: empty and invalid fields show inline errors and move focus, a valid message reaches the hook with the expected JSON, and a failed send shows the error with the WhatsApp link. The webhook URL does not appear anywhere in the built site.
 - **Still to check on the Vercel preview:** redirects in `vercel.json`, the live Zapier hook, and Lighthouse on the real CDN.
+
+## 8. Round 2 (21 Dec 2026): Chinese site, floating buttons, camp finder
+
+Requested by the client: remove the Chinese page, add an English/中文 switch with every page in Chinese, add WhatsApp + ClassCard floating buttons, put WhatsApp in the header, and add an age + camp finder on the Home page.
+
+### What changed
+- **Chinese summer-camp page removed** (`/新加坡儿童夏令营-7月至8月`). It 301-redirects to the Chinese Home page `/zh` (`vercel.json`, both the raw and the percent-encoded form). Its menu and footer links are gone. Its Chinese wording (河流营, 高山营, 猎鹰营, 瑞士俱乐部, 德威国际 …) was reused for the new Chinese site.
+- **Every page now exists in Simplified Chinese** under `/zh` (e.g. `/zh/parent-info`). The header has an **EN / 中文** switch that goes to the same page in the other language (also in the mobile menu). Header, mega menu, footer, buttons, forms, image alt text, schema names and meta titles are all translated. Anchors (`#faq`, `#transport` …) are the same in both languages.
+- **SEO for the two languages:** `<html lang>` is `en-SG` / `zh-Hans-SG`; every page has `hreflang` links to both versions plus `x-default` (English); `og:locale` + `og:locale:alternate`; the sitemap lists both with alternates. Camp `Course`/`Event` schema and quoted reviews stay in English (the original wording).
+- **WhatsApp in the header**: the WhatsApp icon sits next to the language switch on every screen size (phone number shown on very wide screens), and in the mobile menu.
+- **Two floating buttons** (bottom right, every page): "Book a camp / 预订营地" → ClassCard (`https://themindfulcamp-1.classcard.app/en/?view=Grid`), and WhatsApp. Both open in a new tab.
+- **Camp finder on Home** ("Find the right camp / 找到合适的营地"), just under the hero: a child's-age dropdown (4–14) and a camp field you can type into (autocomplete; English or Chinese names both work) or open as a list. Matching camps appear with "Camp details" and "Book now". Keyboard and screen-reader accessible (ARIA combobox). Without JavaScript only the "Compare all camps" link shows.
+- **Header at 1024–1279 px:** the yellow "Register now" button is hidden at this width only (the menu did not fit); the floating "Book a camp" button covers booking there.
+- **404 page** shows English and Chinese on the same page.
+- `llms.txt` points to the Chinese site; `llms-full.txt` stays English only.
+
+### Chinese translation: needs a native-speaker review
+All Chinese copy is **NEW** (machine-assisted translation by us, not the client's wording, except where reused from the old Chinese page). Please have a native speaker review it before launch. Files: `src/content/pages/*.zh.ts`, `src/content/shared.zh.ts`, `src/data/camps.zh.ts`, `src/i18n/ui.ts`, `src/data/nav.ts` (zh block). Testimonials are translated and marked "以上评价原文为英文，由我们翻译成中文。"
+
+Wording to check in particular:
+- Camp and programme names: 河流营, 高山营, 猎鹰营, 探险与过夜营, Mindful 学术营, 成长营 Resilient Child Camp, 足球探险营, 奥林匹克营, 游泳营; the 10-week programme as "Resilient Child 十周课程".
+- Resilient Child Program: "(4th Good Friday Weekend no session)" was read as Saturday 4 April (4月4日为耶稣受难节周末，不上课); "We live it." → 我们每天都在实践它。
+- Holiday Camps: "Football x TMC 足球营", "英语营" (the old Chinese page said 英语提高营), "ASCENT 探险营", "女孩营 / 男孩营"; theme names 戏剧——舞台小明星, 城市小农夫, 玩转科学, 走进自然, 宠物疗愈; Changi Cove Hotel → 樟宜湾酒店; field-trip places (KIDSTOP 儿童科学馆, 滨海堤坝, 星耀樟宜 Canopy Park, 拉撒路岛, 铁路走廊; Enabling Village left in English).
+- SEL competencies: 自我觉察, 自我管理, 社会觉察, 人际关系技能, 负责任的决策.
+- The old Chinese page used 成长突破营 for the 5-day/1-night camp; the new site uses 成长营 for the Resilient Child Camp. Confirm both names.
+- About Us: roles 营地总监 / 营地经理 / 营地组长 / 资深营地导师 / 营地导师; "Our 'Why'" → 我们的"初心"; "Trained to Care, Committed to Excellence" → 用心关爱，追求卓越; Sponsor-An-Iftar → 开斋餐赞助.
+- Contact: the Chinese at-a-glance block reads "WhatsApp only" as "不接听电话" (no phone calls). Please confirm that is correct.
+- Contact form errors come from `/api/contact` in English. On `/zh` they are translated in the browser from a lookup table in `src/content/pages/contact.zh.ts`; if the API wording changes, update that table.
+- Privacy Policy and Terms are still placeholders, in both languages.
+- Swiss Club / Dulwich: new Chinese names 多元运动营 (Multi Sports Camp), 女孩营, 高山过夜营 (Sleepover Camp Mountain), 戏剧英语营 English Thru Drama, 足球营; hero titles "瑞士俱乐部假期营" / "德威国际学校（新加坡）假期营". The images with English text baked in (fun facts, date poster) are unchanged; only their alt text is translated.

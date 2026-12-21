@@ -198,4 +198,19 @@ export const holidayCamps = {
   },
   pillars: { title: 'A space for growth, connections', titleLine2: 'and play all year round', subtitle: 'Core Pillars' },
   galleryTitle: 'Camp moments', // NEW (visually hidden heading for the gallery)
+  // Interface strings used in the page markup.
+  ui: {
+    crumbs: { home: 'Home', page: 'Holiday Camps' },
+    glanceTable: 'Camps by age group and location',
+    register: 'Register now',
+    compare: {
+      title: 'Which camp is right for my child?',
+      intro: 'Compare all our camps by age, focus, price and location.',
+      caption: 'Camps compared by age, focus, price and location',
+    },
+    parentNote: { before: 'Full details on fees, transport and dietary needs are on ', link: 'Parent Info', after: '.' },
+    galleryLabel: 'Holiday camp photos',
+  },
 };
+
+export type HolidayCampsContent = Omit<typeof holidayCamps, 'camps'> & { camps: CampBlock[] };

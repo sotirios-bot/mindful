@@ -2,10 +2,15 @@
 import Img from './Img.astro';
 import Button from './Button.astro';
 import type { Camp } from '../data/camps';
-import { locations } from '../data/site';
+import { locationsFor } from '../i18n/data';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
 interface Props { camp: Camp; delay?: number }
 const { camp, delay = 0 } = Astro.props;
 const split = camp.images.length > 1;
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const locations = locationsFor(lang);
 ---
 <article class="flex h-full flex-col rounded-[22px] bg-blue p-4 text-white shadow-[0_16px_32px_-20px_rgb(10_59_157/0.7)] sm:p-5" data-reveal style={`--reveal-delay:${delay}ms`}>
   <div class="torn-frame torn-frame-thin overflow-visible">
@@ -26,14 +31,14 @@ const split = camp.images.length > 1;
     {camp.cardSubtitle && <p class="mt-1 font-heading text-sm text-white/85">{camp.cardSubtitle}</p>}
     <p class="mt-3 text-[0.9375rem] leading-relaxed text-white/90">{camp.description}</p>
     <dl class="mt-4 space-y-1 text-[0.9375rem]">
-      <div><dt class="sr-only">Ages</dt><dd class="font-heading font-bold text-yellow">{camp.ageLabel}</dd></div>
-      <div><dt class="sr-only">Fee</dt>{camp.priceLines.map((p) => <dd class="font-heading font-bold">{p}</dd>)}</div>
-      <div><dt class="sr-only">Location</dt><dd class="text-white/80">{camp.locations.map((l) => locations[l].shortName).join(' · ')}</dd></div>
+      <div><dt class="sr-only">{t.ages}</dt><dd class="font-heading font-bold text-yellow">{camp.ageLabel}</dd></div>
+      <div><dt class="sr-only">{t.fee}</dt>{camp.priceLines.map((p) => <dd class="font-heading font-bold">{p}</dd>)}</div>
+      <div><dt class="sr-only">{t.location}</dt><dd class="text-white/80">{camp.locations.map((l) => locations[l].shortName).join(' · ')}</dd></div>
     </dl>
     <div class="mt-auto flex flex-wrap gap-2 pt-6">
-      <Button href={camp.bookingUrl} size="sm" ariaLabel={`Book ${camp.name}`}>Book now</Button>
+      <Button href={camp.bookingUrl} size="sm" ariaLabel={t.bookCamp(camp.name)}>{t.bookNow}</Button>
       {camp.cardLinks.map((l) => (
-        <Button href={l.href} variant="white" size="sm" ariaLabel={`${camp.name} at ${l.label}`}>{l.label}</Button>
+        <Button href={l.href} variant="white" size="sm" ariaLabel={t.campAt(camp.name, l.label)}>{l.label}</Button>
       ))}
     </div>
   </div>

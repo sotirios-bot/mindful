@@ -1,0 +1,39 @@
+---
+// Privacy Policy, shared by /privacy-policy and /zh/privacy-policy: the language comes from the URL.
+// Chinese copy is a NEW translation awaiting native-speaker review (see CHANGES.md).
+import Simple from '../layouts/Simple.astro';
+import { site } from '../data/site';
+import { getLang } from '../i18n';
+
+const copy = {
+  en: {
+    title: 'Privacy Policy | The Mindful Camp',
+    description: 'How The Mindful Camp handles personal information shared through this website.',
+    heading: 'Privacy Policy',
+    body: [
+      'This page is a placeholder. Our full privacy policy is being prepared.',
+      'When you contact us through this website we use your details only to reply to your enquiry. We do not use tracking or advertising cookies.',
+    ],
+    questions: 'Questions? Email ',
+    end: '.',
+  },
+  zh: {
+    title: '隐私政策 | The Mindful Camp',
+    description: 'The Mindful Camp 如何处理您通过本网站提供的个人信息。',
+    heading: '隐私政策',
+    body: [
+      '本页面为临时页面，我们的完整隐私政策正在准备中。',
+      '当您通过本网站联系我们时，我们只会使用您的资料来回复您的咨询。我们不使用任何追踪或广告 Cookie。',
+    ],
+    questions: '如有疑问，请发送电子邮件至 ',
+    end: '。',
+  },
+};
+const c = copy[getLang(Astro.url)];
+---
+<Simple title={c.title} description={c.description} heading={c.heading} noindex>
+  <!-- PLACEHOLDER: replace with the client's approved privacy policy (see CHANGES.md). -->
+  <p>{c.body[0]}</p>
+  <p>{c.body[1]}</p>
+  <p>{c.questions}<a class="link text-blue" href={`mailto:${site.email}`}>{site.email}</a>{c.end}</p>
+</Simple>

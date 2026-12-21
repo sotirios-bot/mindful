@@ -33,7 +33,10 @@ export const GET: APIRoute = () => {
     `- [Parent Info](${u(pages.parentInfo)}): rates, MaxiCab transport, lunch and dietary needs, reviews and FAQs`,
     `- [About Us](${u(pages.aboutUs)}): story, values, team, CSR and partners`,
     `- [Contact](${u(pages.contact)}): WhatsApp, email, opening hours and campsite addresses`,
-    `- [夏令营 (Chinese)](${u(pages.chinese)}): July–August summer camps, in Simplified Chinese`,
+    '',
+    '## 中文 (Simplified Chinese)',
+    '',
+    `- Every page is also available in Simplified Chinese under ${u('/zh')} (for example ${u('/zh/parent-info')}).`,
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'content-type': 'text/plain; charset=utf-8' } });

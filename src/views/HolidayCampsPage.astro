@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import CampDetail from '../components/CampDetail.astro';
+import CampComparison from '../components/CampComparison.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import PillarGrid from '../components/PillarGrid.astro';
+import EnrolmentBand from '../components/EnrolmentBand.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import LastUpdated from '../components/LastUpdated.astro';
+import { holidayCamps as en } from '../content/pages/holiday-camps';
+import { holidayCampsZh as zh } from '../content/pages/holiday-camps.zh';
+import * as sharedEn from '../content/shared';
+import * as sharedZh from '../content/shared.zh';
+import { camps } from '../data/camps';
+import { BOOKING_URL, pages } from '../data/site';
+import { getLang, lp, htmlLang } from '../i18n';
+import { breadcrumbs, faqPage, campCourse, campEvents, campusBusinesses, webPage } from '../lib/schema';
+
+// Shared by /holiday-camps-singapore and /zh/holiday-camps-singapore: the language comes from the URL.
+const lang = getLang(Astro.url);
+const page = lang === 'zh' ? zh : en;
+const { pillarNote, holidayGallery, holidayFaqs, extraFaqs } = lang === 'zh' ? sharedZh : sharedEn;
+const pillarList = lang === 'zh' ? sharedZh.pillars() : sharedEn.pillars('en');
+
+const crumbs = [
+  { name: page.ui.crumbs.home, path: lp('/', lang) },
+  { name: page.ui.crumbs.page, path: lp(pages.holidayCamps, lang) },
+];
+const allFaqs = [...holidayFaqs, ...extraFaqs];
+const schema = [
+  webPage({ path: lp(pages.holidayCamps, lang), name: page.meta.title, description: page.meta.description, dateModified: page.lastUpdated, lang: htmlLang[lang] }),
+  breadcrumbs(crumbs),
+  faqPage(allFaqs),
+  ...campusBusinesses(),
+  ...camps.map(campCourse),
+  ...campEvents(),
+];
+---
+<Base title={page.meta.title} description={page.meta.description} ogImage={page.hero.image} ogImageAlt={page.hero.imageAlt} schema={schema}>
+  <PageHero variant="split" breadcrumbs={crumbs} {...page.hero} />
+
+  <AnswerBlock text={page.answer.text} facts={page.answer.facts} />
+  <div class="container-content -mt-6 pb-4"><LastUpdated date={page.lastUpdated} /></div>
+
+  <!-- Offerings at a glance -->
+  <Section tone="light" id="at-a-glance-camps" labelledby="glance-title">
+    <div class="grid items-center gap-10 lg:grid-cols-[1fr_300px]">
+      <div class="min-w-0">
+        <SectionHeading id="glance-title" title={page.glance.title} intro={page.glance.intro} align="left" />
+        <div class="mt-8 overflow-x-auto rounded-2xl border border-line bg-white" role="region" aria-label={page.ui.glanceTable} tabindex="0" data-reveal>
+          <table class="w-full min-w-[560px] border-collapse text-left">
+            <caption class="sr-only">{page.ui.glanceTable}</caption>
+            <thead class="bg-blue font-heading text-white">
+              <tr>{page.glance.columns.map((c) => <th scope="col" class="px-4 py-3">{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {page.glance.rows.map((r) => (
+                <tr class="border-t border-line align-top even:bg-sand/60">
+                  <th scope="row" class="px-4 py-3 font-heading text-blue">{r.age}</th>
+                  <td class="px-4 py-3"><ul class="space-y-1">{r.swiss.map((c) => <li>{c}</li>)}</ul></td>
+                  <td class="px-4 py-3"><ul class="space-y-1">{r.dulwich.map((c) => <li>{c}</li>)}</ul></td>
+                </tr>
+              ))}
+              <tr class="border-t border-line bg-yellow/50 align-top">
+                <th scope="row" class="px-4 py-3 font-heading text-blue">{page.glance.overnight.age}<span class="block text-sm font-normal text-ink">{page.glance.overnight.note}</span></th>
+                <td colspan="2" class="px-4 py-3">{page.glance.overnight.camps.join(' · ')}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-6"><Button href={BOOKING_URL}>{page.ui.register}</Button></div>
+      </div>
+      <Img src={page.glance.image} alt="" widths={[300, 600]} sizes="300px" class="mx-auto hidden h-auto w-full max-w-[300px] lg:block" />
+    </div>
+  </Section>
+
+  <!-- Camps -->
+  <Section tone="sand" id="camps" labelledby="camps-title">
+    <SectionHeading id="camps-title" title={page.campsTitle} intro={page.campsIntro} />
+    <div class="mt-12 space-y-10">
+      {page.camps.map((c, i) => (
+        <>
+          {c.id === 'camp-mountain' && <span id="camp-falcon" class="block scroll-mt-28" aria-hidden="true"></span>}
+          {c.id === 'ascent' && <span id="adventure-overnight" class="block scroll-mt-28" aria-hidden="true"></span>}
+          <CampDetail camp={c} reverse={i % 2 === 1} />
+        </>
+      ))}
+    </div>
+  </Section>
+
+  <!-- Comparison -->
+  <Section tone="white" id="compare" labelledby="compare-title">
+    <SectionHeading id="compare-title" title={page.ui.compare.title} intro={page.ui.compare.intro} align="left" />
+    <div class="mt-8" data-reveal><CampComparison caption={page.ui.compare.caption} /></div>
+  </Section>
+
+  <!-- Lunch & transport -->
+  <Section tone="blue" id="lunch-transport" labelledby="lunch-title">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div data-reveal>
+        <h2 id="lunch-title" class="h2">{page.lunch.title}<br /><span class="text-yellow">{page.lunch.titleLine2}</span></h2>
+        <p class="lead mt-5 font-heading font-bold text-yellow">{page.lunch.quote}</p>
+        <div class="prose-body mt-4 text-white">{page.lunch.body.map((p) => <p>{p}</p>)}</div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          {page.lunch.links.map((l) => <Button href={l.href} variant="white">{l.label}</Button>)}
+          <Button href={BOOKING_URL}>{page.ui.register}</Button>
+        </div>
+        <p class="mt-6 text-white">{page.ui.parentNote.before}<a href={lp(`${pages.parentInfo}#lunch`, lang)} class="link font-bold text-yellow">{page.ui.parentNote.link}</a>{page.ui.parentNote.after}</p>
+      </div>
+      <div class="mx-auto w-full max-w-md rounded-[28px] bg-white p-6">
+        <Img src={page.lunch.image} alt="" widths={[400, 700]} sizes="(min-width: 768px) 420px, 90vw" class="h-auto w-full" />
+      </div>
+    </div>
+  </Section>
+
+  <!-- FAQ -->
+  <Section tone="light" id="faq" labelledby="faq-title">
+    <div class="grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div class="min-w-0">
+        <h2 id="faq-title" class="h2">{page.faq.title}</h2>
+        <p class="lead mt-4 text-ink/80">{page.faq.intro}</p>
+        <Img src={page.faq.image} alt="" widths={[200, 400]} sizes="160px" class="mt-8 hidden h-auto w-40 lg:block" />
+      </div>
+      <div class="space-y-10">
+        <FAQAccordion faqs={holidayFaqs} idPrefix="faq" />
+        <div>
+          <h3 class="h3">{page.faq.moreTitle}</h3>
+          <div class="mt-4"><FAQAccordion faqs={extraFaqs} idPrefix="faq-more" /></div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Core pillars -->
+  <Section tone="sand" id="core-pillars" labelledby="pillars-title">
+    <SectionHeading id="pillars-title" title={page.pillars.title} line2={page.pillars.titleLine2} />
+    <h3 class="eyebrow mt-8 text-center text-orange-dark">{page.pillars.subtitle}</h3>
+    <div class="mt-10"><PillarGrid pillars={pillarList} note={pillarNote} /></div>
+  </Section>
+
+  <EnrolmentBand decoration="holiday-camps-singapore/oct-dec-camps_28.png" />
+
+  <Section tone="white" id="gallery" labelledby="gallery-title">
+    <h2 id="gallery-title" class="sr-only">{page.galleryTitle}</h2>
+    <PhotoGallery images={holidayGallery} title={page.ui.galleryLabel} />
+  </Section>
+</Base>

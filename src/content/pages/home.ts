@@ -150,4 +150,16 @@ export const home = {
     decoration: 'homepage/homepage_28.png',
     button: { label: 'Book now', href: BOOKING_URL },
   },
+  // Small interface lines in the page markup (NEW unless they were on the live site).
+  ui: {
+    learnMoreSr: ' about our holiday camps',
+    awardsLabel: 'Awards and accreditation',
+    exploreSports: 'Explore our multi-sports camps',
+    compareCaption: 'Camps compared by age, focus, price and location',
+    compareNote: { before: 'Fees, transport and lunch details are on', parentInfo: 'Parent Info', middle: '. Not sure which camp fits?', contact: 'Contact us', after: '.' },
+    seeDates: 'See all holiday camp dates',
+    reviewsNote: '',
+  },
 };
+
+export type HomeContent = typeof home;

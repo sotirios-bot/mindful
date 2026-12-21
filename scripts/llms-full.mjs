@@ -32,7 +32,8 @@ function pageText(html) {
   return { title, text };
 }
 
-const files = walk(ROOT).filter((f) => !SKIP.has(relative(ROOT, f)));
+// English pages only; the /zh mirror carries the same facts in Chinese.
+const files = walk(ROOT).filter((f) => !SKIP.has(relative(ROOT, f)) && !/^zh(\/|\.html$)/.test(relative(ROOT, f)));
 const order = ['index.html'];
 files.sort((a, b) => (order.includes(relative(ROOT, a)) ? -1 : order.includes(relative(ROOT, b)) ? 1 : a.localeCompare(b)));
 const out = [

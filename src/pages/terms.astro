@@ -1,10 +1,4 @@
 ---
-import Simple from '../layouts/Simple.astro';
-import { site } from '../data/site';
+import TermsPage from '../views/TermsPage.astro';
 ---
-<Simple title="Terms | The Mindful Camp" description="Terms of use for The Mindful Camp website and camp bookings." heading="Terms" noindex>
-  <!-- PLACEHOLDER: replace with the client's approved terms and conditions (see CHANGES.md). -->
-  <p>This page is a placeholder. Our full terms and conditions are being prepared.</p>
-  <p>Camp bookings are made through our booking partner, ClassCard, and are subject to the terms shown at checkout.</p>
-  <p>Questions? Email <a class="link text-blue" href={`mailto:${site.email}`}>{site.email}</a>.</p>
-</Simple>
+<TermsPage />

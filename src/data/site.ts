@@ -78,7 +78,6 @@ export const pages = {
   swissClub: '/swiss-club-holiday-camps',
   dulwich: '/dulwich-holiday-camps',
   multiSports: '/multi-sports-camp',
-  chinese: '/新加坡儿童夏令营-7月至8月',
   resilientChild: '/resilient-child',
   parentInfo: '/parent-info',
   aboutUs: '/about-us',

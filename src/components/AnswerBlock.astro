@@ -1,11 +1,13 @@
 ---
 // Answer-first summary (what, who, where, when, how much) plus a short fact table, for search and AI answers.
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
 interface Props {
   text: string;
   facts?: { label: string; value: string }[];
   title?: string;
 }
-const { text, facts = [], title = 'At a glance' } = Astro.props;
+const { text, facts = [], title = ui[getLang(Astro.url)].atAGlance } = Astro.props;
 ---
 <section class="bg-white" aria-labelledby="at-a-glance">
   <div class="container-content grid gap-8 py-12 md:grid-cols-[1.1fr_1fr] md:items-start md:py-14">

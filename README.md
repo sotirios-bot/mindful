@@ -31,9 +31,12 @@ To try the contact form locally, copy `.env.example` to `.env` and set `ZAPIER_W
 |---|---|
 | `src/data/site.ts` | Business facts: name, phone, email, WhatsApp, addresses, opening hours, social links, booking URL. Header, footer, Contact page and schema all read from here |
 | `src/data/camps.ts` | **Every camp**: name, ages, price, locations, booking link, images, menu text, dates |
-| `src/data/nav.ts` | Mega menu, mobile menu and footer link lists |
-| `src/content/pages/*.ts`, `src/pages/*.astro` | Page copy. Home and Holiday Camps keep it in `src/content/pages/`; the other pages keep it at the top of their `.astro` file (`meta`, `answer`, camp blocks) |
-| `src/content/shared.ts` | Copy used on several pages: FAQs, core pillars, schedules, SEL tiles, galleries |
+| `src/data/nav.ts` | Mega menu, mobile menu and footer link lists (English and Chinese labels) |
+| `src/content/pages/<page>.ts` + `<page>.zh.ts` | **Page copy**, English and Chinese, same shape. Edit both when copy changes |
+| `src/views/*.astro` | Page layouts, shared by the English route (`src/pages/<page>.astro`) and the Chinese route (`src/pages/zh/<page>.astro`) |
+| `src/i18n/` | Language helpers (`getLang`, `lp` for links), interface strings (`ui.ts`), Chinese camps/locations (`data.ts`) |
+| `src/data/camps.zh.ts` | Chinese camp names and descriptions (prices and links come from `camps.ts`) |
+| `src/content/shared.ts` + `shared.zh.ts` | Copy used on several pages: FAQs, core pillars, schedules, SEL tiles, galleries |
 | `src/data/image-names.json` | Descriptive file names for images (generated from alt text, see `npm run names`) |
 | `public/files/`, `public/media/` | Camp PDFs, and the sports video |
 | `src/components/` | Header (mega menu + mobile drawer), Footer, CampCard, Hero, etc. |
