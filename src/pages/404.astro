@@ -1,0 +1,31 @@
+---
+// One 404 page for both languages (Vercel serves it for every unknown URL), so it carries both.
+import Simple from '../layouts/Simple.astro';
+import { pages } from '../data/site';
+import { lp } from '../i18n';
+const links = [
+  { label: 'Holiday camps', href: pages.holidayCamps },
+  { label: 'Parent info', href: pages.parentInfo },
+  { label: 'Contact us', href: pages.contact },
+];
+const zhLinks = [
+  { label: '首页', href: '/' },
+  { label: '假期营', href: pages.holidayCamps },
+  { label: '家长须知', href: pages.parentInfo },
+  { label: '联系我们', href: pages.contact },
+];
+---
+<Simple title="Page not found | The Mindful Camp" description="This page could not be found." heading="Oops! This page went on a field trip." noindex>
+  <p>We couldn't find the page you were looking for. Try one of these instead:</p>
+  <ul class="flex flex-wrap gap-3 pt-2">
+    <li><a href="/" class="btn btn-primary">Home</a></li>
+    {links.map((l) => <li><a href={l.href} class="btn btn-outline text-blue">{l.label}</a></li>)}
+  </ul>
+  <div lang="zh-Hans-SG" class="mt-10 space-y-4 border-t border-line pt-8">
+    <p class="font-heading text-xl font-bold">哎呀！这个页面去校外教学了。</p>
+    <p>找不到您要的页面。请试试以下链接：</p>
+    <ul class="flex flex-wrap gap-3 pt-2">
+      {zhLinks.map((l, i) => <li><a href={lp(l.href, 'zh')} class:list={['btn', i === 0 ? 'btn-primary' : 'btn-outline text-blue']}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</Simple>

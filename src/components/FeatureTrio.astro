@@ -1,0 +1,25 @@
+---
+import Img from './Img.astro';
+interface Feature { title: string; image: string; imageAlt: string; body: string[]; list?: { heading: string; items: string[] } }
+interface Props { features: Feature[] }
+const { features } = Astro.props;
+---
+<ul class="grid gap-14 md:grid-cols-3 md:gap-10">
+  {features.map((f, i) => (
+    <li class="flex flex-col" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+      <div class="torn-frame">
+        <Img src={f.image} alt={f.imageAlt} widths={[360, 720]} sizes="(min-width: 768px) 340px, 100vw" class="aspect-square w-full object-cover" />
+      </div>
+      <h3 class="h3 mt-8">{f.title}</h3>
+      <div class="prose-body mt-3 text-ink/85">
+        {f.body.map((p) => <p>{p}</p>)}
+      </div>
+      {f.list && (
+        <div class="mt-4 rounded-xl bg-orange-tint p-4">
+          <p class="font-heading font-bold text-orange-dark">{f.list.heading}</p>
+          <ul class="mt-1 text-ink/90">{f.list.items.map((it) => <li>{it}</li>)}</ul>
+        </div>
+      )}
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,170 @@
+@import '@fontsource/montserrat/latin-700.css';
+@import '@fontsource/raleway/latin-400.css';
+@import '@fontsource/raleway/latin-500.css';
+@import 'tailwindcss';
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --color-green: #0a9562;
+  --color-green-alt: #1c9764;
+  --color-blue: #0a3b9d;
+  --color-blue-dark: #072b74;
+  --color-yellow: #ffe344;
+  --color-orange: #d04c00;
+  /* AA-safe shades for text and small-text backgrounds (brand #D04C00 / #0A9562 measure 4.45:1 / 3.8:1 with white). */
+  --color-orange-dark: #b34200;
+  --color-green-dark: #08855a;
+  --color-orange-tint: #fdeee5;
+  --color-offwhite: #fffffe;
+  --color-ink: #282828;
+  --color-muted: #5f6368;
+  --color-line: #e7e7e3;
+  --color-sand: #f6f5f1;
+
+  --font-heading: 'Montserrat', ui-sans-serif, system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+  --font-body: 'Raleway', ui-sans-serif, system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+
+  --radius-panel: 16px;
+  --shadow-panel: 0 18px 48px -12px rgb(16 24 40 / 0.22), 0 4px 10px -4px rgb(16 24 40 / 0.08);
+  --container-content: 1100px;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-offwhite font-body text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(zh-Hans) h3 { line-height: 1.3; }
+  :focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .bg-blue :focus-visible, .bg-green :focus-visible, .bg-green-dark :focus-visible, .bg-blue-dark :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* ---------- Components ---------- */
+@layer components {
+  .container-content {
+    width: 100%;
+    max-width: var(--container-content);
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) { .container-content { padding-inline: 2rem; } }
+
+  .h1 { font-size: clamp(2.125rem, 1.4rem + 3vw, 3.75rem); }
+  .h2 { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.8125rem); }
+  .h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5625rem); }
+  .lead { font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); }
+
+  /* Pill buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    text-align: center;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    box-shadow: 0 2px 0 rgb(0 0 0 / 0.12);
+  }
+  @media (min-width: 768px) { .btn { font-size: 0.875rem; } }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px -8px rgb(0 0 0 / 0.35); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: var(--color-yellow); color: var(--color-ink); }
+  .btn-primary:hover { background: #ffd900; }
+  /* White on #B34200 = 5.6:1. */
+  .btn-secondary { background: var(--color-orange-dark); color: #fff; }
+  .btn-secondary:hover { background: #973800; }
+  .btn-white { background: #fff; color: var(--color-blue); }
+  .btn-outline { background: transparent; color: currentColor; box-shadow: inset 0 0 0 2px currentColor; }
+  /* WhatsApp green (white text passes AA at 5.4:1). Header button, mobile menu and floating button. */
+  .btn-wa { background: #167a43; color: #fff; }
+  .btn-wa:hover { background: #0f5f33; }
+  .btn-sm { min-height: 40px; padding: 0.55rem 1.1rem; font-size: 0.75rem; }
+
+  /* Hand-drawn torn frame: wrap any image or card. Frame sits above the content, slightly outside it. */
+  .torn-frame { position: relative; isolation: isolate; }
+  .torn-frame::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border: 16px solid transparent;
+    border-image: url('../assets/torn-frame.svg') 24 round;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .torn-frame-thin::after { inset: -5px; border-width: 11px; }
+
+  .eyebrow {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .prose-body p + p { margin-top: 1em; }
+
+  /* Underline that grows on hover, for inline text links. */
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  }
+  .link:hover { text-decoration-color: currentColor; }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    background: var(--color-yellow);
+    color: var(--color-ink);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .skip-link:focus { top: 1rem; }
+}
+
+/* ---------- Scroll reveal ---------- */
+/* Content is visible by default; the .js class (set inline in <head>) opts into the animation,
+   so nothing is hidden for crawlers or when JS is off. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .js [data-reveal].is-visible { opacity: 1; transform: none; }
+}

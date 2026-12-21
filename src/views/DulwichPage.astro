@@ -1,0 +1,111 @@
+---
+// Camps at Dulwich College (Singapore), shared by /dulwich-holiday-camps and /zh/dulwich-holiday-camps (language from the URL).
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Img from '../components/Img.astro';
+import CampDetail from '../components/CampDetail.astro';
+import ScheduleTable from '../components/ScheduleTable.astro';
+import PillarGrid from '../components/PillarGrid.astro';
+import ThemeCards from '../components/ThemeCards.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import { pillars } from '../content/shared';
+import * as sharedEn from '../content/shared';
+import * as sharedZh from '../content/shared.zh';
+import { dulwich as en } from '../content/pages/dulwich';
+import { dulwichZh as zh } from '../content/pages/dulwich.zh';
+import { camps } from '../data/camps';
+import { locations, pages, site } from '../data/site';
+import { getLang, htmlLang, lp } from '../i18n';
+import { ui } from '../i18n/ui';
+import { breadcrumbs, campCourse, campusBusinesses, webPage } from '../lib/schema';
+
+const lang = getLang(Astro.url);
+const c = lang === 'zh' ? zh : en;
+const shared = lang === 'zh' ? sharedZh : sharedEn;
+const t = ui[lang];
+const D = 'dulwich-holiday-camps/';
+const loc = locations.dulwich;
+const crumbs = [
+  { name: c.crumbs.home, path: lp('/', lang) },
+  { name: c.crumbs.page, path: lp(pages.dulwich, lang) },
+];
+const dulwichCampsData = camps.filter((x) => x.locations.includes('dulwich'));
+const schema = [
+  webPage({ path: lp(pages.dulwich, lang), name: c.meta.title, description: c.meta.description, lang: htmlLang[lang] }),
+  breadcrumbs(crumbs),
+  ...campusBusinesses().filter((b) => b.url.endsWith(pages.dulwich)),
+  ...dulwichCampsData.map(campCourse),
+];
+---
+<Base title={c.meta.title} description={c.meta.description} ogImage={`${D}dulwich_1.jpg`} ogImageAlt={c.ogImageAlt} schema={schema}>
+  <PageHero
+    breadcrumbs={crumbs}
+    image={c.hero.image}
+    imageAlt={c.hero.imageAlt}
+    title={c.hero.title}
+    titleLine2={c.hero.titleLine2}
+    lead={c.hero.lead}
+    primary={c.hero.primary}
+    secondary={c.hero.secondary}
+  >
+    {c.hero.zhLine && <p lang="zh-Hans" class="mt-3 font-heading text-lg font-bold">{c.hero.zhLine}</p>}
+  </PageHero>
+
+  <AnswerBlock text={c.answer.text} facts={c.answer.facts} />
+
+  <Section tone="sand" id="welcome" labelledby="welcome-title">
+    <div class="grid items-center gap-10 md:grid-cols-[3fr_2fr]">
+      <div data-reveal>
+        <h2 id="welcome-title" class="h2">{c.welcome.title}</h2>
+        <dl class="mt-6 grid max-w-md grid-cols-[auto_1fr] gap-x-6 gap-y-2 font-heading">
+          <dt class="font-bold">{c.welcome.details[0].term}</dt><dd>{c.welcome.details[0].value}</dd>
+          <dt class="font-bold">{c.welcome.details[1].term}</dt><dd>{c.welcome.details[1].value}</dd>
+          <dt class="font-bold">{c.welcome.details[2].term}</dt><dd>{c.welcome.details[2].value}</dd>
+        </dl>
+        <ul class="mt-4 space-y-1 text-ink/85">
+          <li>{c.welcome.halfDay.before}<a href={`mailto:${site.email}`} class="link text-blue">{c.welcome.halfDay.link}</a>{c.welcome.halfDay.after}</li>
+          <li>{c.welcome.transport.before}<a href={lp(`${pages.parentInfo}#transport`, lang)} class="link text-blue">{c.welcome.transport.link}</a></li>
+        </ul>
+        <p class="lead mt-6">{c.welcome.lead}</p>
+        <p class="mt-6 text-ink/85">{loc.street}, Singapore {loc.postalCode} · <a href={loc.mapsUrl} class="link text-blue" target="_blank" rel="noopener">{c.welcome.maps}<span class="sr-only">{t.newTab}</span></a></p>
+      </div>
+      <Img src="swiss-club-holiday-camps/swiss-club_2.png" alt={c.welcome.funFactAlt} widths={[300, 382, 764]} sizes="(min-width: 768px) 340px, 70vw" class="mx-auto h-auto w-full max-w-xs" />
+    </div>
+  </Section>
+
+  <Section tone="light" id="camps" labelledby="camps-title">
+    <SectionHeading id="camps-title" title={c.camps.title} intro={c.camps.intro} />
+    <div class="mt-12 space-y-10">
+      {c.camps.items.map((x, i) => <CampDetail camp={x} reverse={i % 2 === 1} />)}
+    </div>
+    <div class="mt-10 flex justify-center">
+      <Img src={`${D}dulwich_6.png`} alt="" widths={[250, 500]} sizes="200px" class="h-auto w-48" />
+    </div>
+    <p class="mt-6 text-center">{c.camps.seeAll.before}<a href={lp(pages.holidayCamps, lang)} class="link font-bold text-blue">{c.camps.seeAll.link}</a>{c.camps.seeAll.after}</p>
+  </Section>
+
+  <Section tone="white" id="themes" labelledby="themes-title">
+    <SectionHeading id="themes-title" title={c.themes.title} />
+    <div class="mt-10"><ThemeCards themes={c.themes.items} /></div>
+  </Section>
+
+  <Section tone="sand" id="highlights" labelledby="pillars-title">
+    <SectionHeading id="pillars-title" title={c.highlights.title} line2={c.highlights.line2} />
+    <h3 class="eyebrow mt-8 text-center text-orange-dark">{c.highlights.eyebrow}{c.highlights.eyebrowZh && <span lang="zh-Hans">{c.highlights.eyebrowZh}</span>}</h3>
+    <div class="mt-10"><PillarGrid pillars={pillars(lang, 'dulwich')} note={shared.pillarNote} /></div>
+  </Section>
+
+  <Section tone="white" id="schedule" labelledby="schedule-title">
+    <SectionHeading id="schedule-title" title={c.schedule.title} />
+    <div class="mt-10"><ScheduleTable schedule={c.schedule.table} caption={c.schedule.caption} /></div>
+  </Section>
+
+
+  <Section tone="light" id="gallery" labelledby="gallery-title">
+    <h2 id="gallery-title" class="sr-only">{c.gallery.heading}</h2>
+    <PhotoGallery images={shared.dulwichGallery} title={c.gallery.title} />
+  </Section>
+</Base>

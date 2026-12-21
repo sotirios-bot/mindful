@@ -1,0 +1,29 @@
+---
+import { getLang, lp } from '../i18n';
+import { ui } from '../i18n/ui';
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'white' | 'outline';
+  size?: 'md' | 'sm';
+  class?: string;
+  /** Force new tab. Booking (ClassCard), WhatsApp and other off-site links open in a new tab automatically. */
+  external?: boolean;
+  ariaLabel?: string;
+}
+const { href: rawHref, variant = 'primary', size = 'md', class: cls, external, ariaLabel } = Astro.props;
+const lang = getLang(Astro.url);
+const t = ui[lang];
+// Internal page links follow the page language automatically.
+const href = lp(rawHref, lang);
+const isExternal = external ?? /^https?:\/\//.test(href);
+const label = ariaLabel && isExternal ? `${ariaLabel}${t.newTab}` : ariaLabel;
+---
+<a
+  href={href}
+  class:list={['btn', `btn-${variant}`, size === 'sm' && 'btn-sm', cls]}
+  target={isExternal ? '_blank' : undefined}
+  rel={isExternal ? 'noopener' : undefined}
+  aria-label={label}
+>
+  <slot />{isExternal && <span class="sr-only">{t.newTab}</span>}
+</a>

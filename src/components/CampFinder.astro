@@ -1,0 +1,253 @@
+---
+// Home page camp finder: pick the child's age (dropdown) and a camp (type to filter, or open the list).
+// Matching camps appear below with "Camp details" and "Book now". The camp field is an ARIA 1.2 combobox
+// with a listbox popup (arrow keys, Enter, Escape). Without JavaScript only the comparison link shows.
+import Icon from './Icon.astro';
+import { formatSGD } from '../data/camps';
+import { campsFor, locationsFor } from '../i18n/data';
+import { getLang, lp } from '../i18n';
+import { ui } from '../i18n/ui';
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const f = t.finder;
+const locations = locationsFor(lang);
+const camps = [...campsFor(lang)].sort((a, b) => a.ages.min - b.ages.min || a.ages.max - b.ages.max);
+// English names are searchable on the Chinese page too (and vice versa), so "river" finds 河流营.
+const otherNames = Object.fromEntries(campsFor(lang === 'en' ? 'zh' : 'en').map((c) => [c.id, c.name]));
+const ages = Array.from({ length: 14 - 4 + 1 }, (_, i) => 4 + i);
+---
+<section class="relative z-10 bg-offwhite px-4 pt-6 md:-mt-14 md:bg-transparent md:pt-0" aria-labelledby="finder-title">
+  <div class="mx-auto max-w-[1040px] rounded-[24px] bg-white p-5 shadow-[0_24px_50px_-28px_rgb(10_59_157/0.55)] ring-1 ring-black/5 md:p-6" data-finder data-i18n={JSON.stringify({ one: f.results(1), many: f.results(999), zero: f.results(0) })}>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <h2 id="finder-title" class="font-heading text-xl font-bold text-blue md:text-2xl">{f.title}</h2>
+      <p class="text-[0.9375rem] text-muted finder-js-only">{f.intro}</p>
+    </div>
+
+    <form class="finder-js-only mt-4 grid gap-3 md:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto] md:items-end" role="search" aria-labelledby="finder-title" data-finder-form>
+      <div>
+        <label for="finder-age" class="mb-1.5 block font-heading text-sm font-bold text-ink">{f.age}</label>
+        <div class="relative">
+          <select id="finder-age" class="finder-field appearance-none pr-10" data-finder-age>
+            <option value="">{f.agePlaceholder}</option>
+            {ages.map((n) => <option value={n}>{f.ageOption(n)}</option>)}
+          </select>
+          <Icon name="chevron-down" size={18} class="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-muted" />
+        </div>
+      </div>
+
+      <div class="relative">
+        <label for="finder-camp" id="finder-camp-label" class="mb-1.5 block font-heading text-sm font-bold text-ink">{f.camp}</label>
+        <div class="relative">
+          <input
+            id="finder-camp"
+            type="text"
+            role="combobox"
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="finder-listbox"
+            placeholder={f.campPlaceholder}
+            class="finder-field pr-20"
+            data-finder-input
+          />
+          <button type="button" class="absolute top-1/2 right-10 hidden size-9 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-sand hover:text-ink" data-finder-clear>
+            <Icon name="x" size={16} /><span class="sr-only">{f.clear}</span>
+          </button>
+          <button type="button" tabindex="-1" aria-label={f.showAll} aria-controls="finder-listbox" aria-expanded="false" class="absolute top-1/2 right-1 grid size-10 -translate-y-1/2 place-items-center rounded-full text-muted hover:bg-sand hover:text-ink" data-finder-toggle>
+            <Icon name="chevron-down" size={18} />
+          </button>
+        </div>
+        <ul id="finder-listbox" role="listbox" aria-labelledby="finder-camp-label" class="absolute inset-x-0 top-[calc(100%+6px)] z-20 hidden max-h-72 overflow-y-auto rounded-2xl bg-white p-1.5 shadow-[var(--shadow-panel)] ring-1 ring-black/10" data-finder-listbox>
+          {camps.map((c) => (
+            <li
+              id={`finder-opt-${c.id}`}
+              role="option"
+              aria-selected="false"
+              data-id={c.id}
+              data-min={c.ages.min}
+              data-max={c.ages.max}
+              data-search={`${c.name} ${otherNames[c.id]} ${c.cardTitle}`.toLowerCase()}
+              class="flex cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 aria-selected:bg-sand data-[active]:bg-sand"
+            >
+              <span class="font-heading font-bold text-ink">{c.name}</span>
+              <span class="shrink-0 text-sm text-muted">{t.campAges(c.ages.min, c.ages.max)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <button type="submit" class="btn btn-primary min-h-12 md:self-end">
+        <Icon name="search" size={18} />{f.find}
+      </button>
+    </form>
+
+    <p class="sr-only" aria-live="polite" data-finder-status></p>
+
+    <div class="mt-5 hidden" data-finder-results>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {camps.map((c) => (
+          <li class="flex flex-col rounded-2xl border border-line bg-sand/60 p-4" data-result={c.id} data-min={c.ages.min} data-max={c.ages.max}>
+            <p class="font-heading text-lg font-bold text-ink">{c.name}{c.badge && <span class="ml-2 inline-block translate-y-[-2px] rounded-full bg-orange-dark px-2 py-0.5 align-middle text-[0.625rem] tracking-wider text-white uppercase">{c.badge}</span>}</p>
+            <p class="mt-0.5 text-sm font-bold text-orange-dark">{t.campAges(c.ages.min, c.ages.max)}</p>
+            <p class="mt-1 text-sm text-ink/80">{c.menuBlurb}</p>
+            <p class="mt-1 text-sm text-ink/80">{t.campDaysFrom(c.days, formatSGD(c.price))} · {c.locations.map((l) => locations[l].shortName).join(lang === 'zh' ? '、' : ' · ')}</p>
+            <div class="mt-auto flex flex-wrap gap-2 pt-4">
+              <a href={lp(c.href, lang)} class="btn btn-sm btn-outline text-blue" aria-label={`${f.details}: ${c.name}`}>{f.details}</a>
+              <a href={c.bookingUrl} target="_blank" rel="noopener" class="btn btn-sm btn-primary" aria-label={`${f.book}: ${c.name}${t.newTab}`}>{f.book}</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4 hidden rounded-xl bg-orange-tint p-4 text-[0.9375rem] text-ink" data-finder-empty>{f.noMatch}</p>
+    </div>
+
+    <p class="mt-4 text-[0.9375rem]">
+      <a href="#compare" class="link inline-flex items-center gap-1.5 font-heading font-bold text-blue">{f.fallback} <Icon name="arrow-right" size={16} /></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .finder-field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.875rem;
+    border: 2px solid var(--color-line);
+    background: #fff;
+    padding: 0.625rem 0.875rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+  }
+  .finder-field:focus-visible { border-color: var(--color-blue); outline: 3px solid var(--color-orange); outline-offset: 1px; }
+  :global(html:not(.js)) .finder-js-only { display: none; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-finder]');
+  if (root) {
+    const i18n = JSON.parse(root.dataset.i18n || '{}');
+    const age = root.querySelector<HTMLSelectElement>('[data-finder-age]')!;
+    const input = root.querySelector<HTMLInputElement>('[data-finder-input]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-finder-toggle]')!;
+    const clear = root.querySelector<HTMLButtonElement>('[data-finder-clear]')!;
+    const listbox = root.querySelector<HTMLUListElement>('[data-finder-listbox]')!;
+    const options = [...listbox.querySelectorAll<HTMLLIElement>('[role=option]')];
+    const results = root.querySelector<HTMLElement>('[data-finder-results]')!;
+    const cards = [...results.querySelectorAll<HTMLElement>('[data-result]')];
+    const empty = root.querySelector<HTMLElement>('[data-finder-empty]')!;
+    const status = root.querySelector<HTMLElement>('[data-finder-status]')!;
+    const form = root.querySelector<HTMLFormElement>('[data-finder-form]')!;
+
+    let selectedId = '';
+    let active = -1;
+
+    const fitsAge = (el: HTMLElement) => {
+      const a = Number(age.value);
+      return !a || (a >= Number(el.dataset.min) && a <= Number(el.dataset.max));
+    };
+    const visibleOptions = () => options.filter((o) => !o.hidden);
+
+    function filterOptions() {
+      const q = input.value.trim().toLowerCase();
+      const typed = q && !(selectedId && options.find((o) => o.dataset.id === selectedId)?.querySelector('span')?.textContent?.toLowerCase() === q);
+      options.forEach((o) => { o.hidden = !fitsAge(o) || Boolean(typed && !o.dataset.search!.includes(q)); });
+    }
+
+    function setActive(i: number) {
+      const vis = visibleOptions();
+      options.forEach((o) => o.removeAttribute('data-active'));
+      active = vis.length ? (i + vis.length) % vis.length : -1;
+      if (active === -1) { input.removeAttribute('aria-activedescendant'); return; }
+      const o = vis[active];
+      o.setAttribute('data-active', '');
+      input.setAttribute('aria-activedescendant', o.id);
+      o.scrollIntoView({ block: 'nearest' });
+    }
+
+    function openList() {
+      filterOptions();
+      listbox.classList.remove('hidden');
+      input.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+    function closeList() {
+      listbox.classList.add('hidden');
+      input.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      options.forEach((o) => o.removeAttribute('data-active'));
+      active = -1;
+    }
+
+    function choose(o: HTMLLIElement) {
+      selectedId = o.dataset.id!;
+      input.value = o.querySelector('span')!.textContent!;
+      options.forEach((x) => x.setAttribute('aria-selected', String(x === o)));
+      closeList();
+      showResults();
+    }
+
+    function showResults() {
+      const q = input.value.trim().toLowerCase();
+      let n = 0;
+      cards.forEach((c) => {
+        const opt = options.find((o) => o.dataset.id === c.dataset.result)!;
+        const byName = selectedId ? c.dataset.result === selectedId : !q || opt.dataset.search!.includes(q);
+        const show = fitsAge(c) && byName;
+        c.hidden = !show;
+        if (show) n++;
+      });
+      results.classList.remove('hidden');
+      empty.classList.toggle('hidden', n > 0);
+      status.textContent = n === 0 ? i18n.zero : n === 1 ? i18n.one : i18n.many.replace('999', String(n));
+      clear.classList.toggle('hidden', !input.value);
+      clear.classList.toggle('grid', Boolean(input.value));
+    }
+
+    input.addEventListener('input', () => {
+      selectedId = '';
+      options.forEach((x) => x.setAttribute('aria-selected', 'false'));
+      openList();
+      setActive(-1);
+      clear.classList.toggle('hidden', !input.value);
+      clear.classList.toggle('grid', Boolean(input.value));
+    });
+    input.addEventListener('click', openList);
+    input.addEventListener('keydown', (e) => {
+      const open = !listbox.classList.contains('hidden');
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (!open) openList(); setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (!open) openList(); setActive(active < 0 ? -1 : active - 1); }
+      else if (e.key === 'Enter') {
+        if (open && active >= 0) { e.preventDefault(); choose(visibleOptions()[active]); }
+        else if (open) { e.preventDefault(); const vis = visibleOptions(); if (vis.length === 1) choose(vis[0]); else { closeList(); showResults(); } }
+      } else if (e.key === 'Escape') {
+        if (open) { e.preventDefault(); closeList(); }
+        else if (input.value) { e.preventDefault(); input.value = ''; selectedId = ''; showResults(); }
+      } else if (e.key === 'Tab') closeList();
+    });
+    toggle.addEventListener('click', () => {
+      if (listbox.classList.contains('hidden')) { openList(); input.focus(); } else closeList();
+    });
+    listbox.addEventListener('mousedown', (e) => e.preventDefault()); // keep focus in the input
+    listbox.addEventListener('click', (e) => {
+      const o = (e.target as HTMLElement).closest<HTMLLIElement>('[role=option]');
+      if (o) choose(o);
+    });
+    clear.addEventListener('click', () => {
+      input.value = ''; selectedId = '';
+      options.forEach((x) => x.setAttribute('aria-selected', 'false'));
+      showResults(); input.focus();
+    });
+    age.addEventListener('change', () => {
+      // Drop a chosen camp that does not take children of the new age.
+      const o = options.find((x) => x.dataset.id === selectedId);
+      if (o && !fitsAge(o)) { selectedId = ''; input.value = ''; o.setAttribute('aria-selected', 'false'); }
+      filterOptions();
+      showResults();
+    });
+    form.addEventListener('submit', (e) => { e.preventDefault(); closeList(); showResults(); });
+    document.addEventListener('click', (e) => { if (!root.contains(e.target as Node)) closeList(); });
+  }
+</script>

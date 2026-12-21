@@ -1,0 +1,13 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; description: string; heading: string; noindex?: boolean }
+const { title, description, heading, noindex } = Astro.props;
+---
+<Base title={title} description={description} noindex={noindex} ctaBand={false}>
+  <section class="bg-offwhite py-16 md:py-24">
+    <div class="container-content max-w-3xl">
+      <h1 id="page-title" class="h1">{heading}</h1>
+      <div class="prose-body mt-8 space-y-4 text-lg"><slot /></div>
+    </div>
+  </section>
+</Base>

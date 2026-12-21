@@ -1,0 +1,47 @@
+---
+import Img from './Img.astro';
+import Button from './Button.astro';
+import { formatSGD, type Camp } from '../data/camps';
+import { locationsFor } from '../i18n/data';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { lp } from '../i18n';
+import { site } from '../data/site';
+interface Props { camp: Camp; delay?: number }
+const { camp, delay = 0 } = Astro.props;
+const split = camp.images.length > 1;
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const locations = locationsFor(lang);
+// WhatsApp opens with the camp name already typed in.
+const waHref = `${site.whatsappUrl}?text=${encodeURIComponent(t.waAboutCamp(camp.name))}`;
+---
+<article class="flex h-full flex-col rounded-[22px] bg-blue p-4 text-white shadow-[0_16px_32px_-20px_rgb(10_59_157/0.7)] sm:p-5" data-reveal style={`--reveal-delay:${delay}ms`}>
+  <div class="torn-frame torn-frame-thin overflow-visible">
+    {split ? (
+      <div class="grid aspect-[16/10] grid-cols-[1.9fr_1fr] gap-1 bg-white">
+        <Img src={camp.images[0]} alt={camp.imageAlt} widths={[400, 700]} sizes="(min-width: 1024px) 220px, 60vw" class="h-full w-full object-cover" pictureClass="block h-full" />
+        <Img src={camp.images[1]} alt="" widths={[240, 400]} sizes="(min-width: 1024px) 120px, 35vw" class="h-full w-full object-cover" pictureClass="block h-full" />
+      </div>
+    ) : (
+      <Img src={camp.images[0]} alt={camp.imageAlt} widths={[400, 700]} sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" class="aspect-[16/10] w-full object-cover" />
+    )}
+  </div>
+  <div class="mt-6 flex flex-1 flex-col px-1">
+    <h3 class="font-heading text-[1.25rem] leading-tight md:text-[1.4rem]">
+      <a href={lp(camp.href, lang)} class="underline-offset-4 hover:underline">{camp.cardTitle}</a>
+      {camp.badge && <span class="ml-1 inline-block translate-y-[-2px] rounded-full bg-orange-dark px-2 py-0.5 align-middle text-[0.625rem] tracking-wider uppercase">{camp.badge}</span>}
+    </h3>
+    {camp.cardSubtitle && <p class="mt-1 font-heading text-sm text-white/85">{camp.cardSubtitle}</p>}
+    <p class="mt-2 font-heading font-bold text-yellow"><span class="sr-only">{t.ages}: </span>{t.campAges(camp.ages.min, camp.ages.max)}</p>
+    <p class="mt-3 text-[0.9375rem] leading-relaxed text-white/90">{camp.description}</p>
+    <dl class="mt-4 space-y-1 text-[0.9375rem]">
+      <div><dt class="sr-only">{t.fee}</dt><dd class="font-heading font-bold">{t.campDaysFrom(camp.days, formatSGD(camp.price))}</dd></div>
+      <div><dt class="sr-only">{t.location}</dt><dd class="text-white/80">{camp.locations.map((l) => locations[l].shortName).join(' · ')}</dd></div>
+    </dl>
+    <div class="mt-auto flex flex-wrap gap-2 pt-6">
+      <Button href={camp.bookingUrl} size="sm" ariaLabel={`${t.bookNow}: ${camp.name}`}>{t.bookNow}</Button>
+      <Button href={waHref} variant="white" size="sm" ariaLabel={`${t.whatsapp}: ${camp.name}`}>{t.whatsapp}</Button>
+    </div>
+  </div>
+</article>

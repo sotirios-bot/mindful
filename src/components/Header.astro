@@ -1,0 +1,340 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import MenuItemLink from './MenuItemLink.astro';
+import { navFor, isMega } from '../data/nav';
+import { getImage } from '../lib/images';
+import { site } from '../data/site';
+import { getLang, switchPath, htmlLang, lp } from '../i18n';
+import { ui } from '../i18n/ui';
+
+const lang = getLang(Astro.url);
+const t = ui[lang];
+const { mainNav, registerCta } = navFor(lang);
+const other = lang === 'en' ? 'zh' : 'en';
+const otherHref = switchPath(Astro.url, other);
+const homeHref = lp('/', lang);
+
+const logo = await getImage('homepage/homepage_1.png');
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => decodeURI(href.split('#')[0]) === decodeURI(current);
+// Panels near the left edge open to the right, later ones open leftwards so they stay on screen.
+// Wide two-column panels anchor to the right edge of the whole nav (so they never run off-screen);
+// narrow ones anchor to their own menu item.
+const align: Record<string, string> = { camps: 'right-0', locations: 'right-0', sel: 'right-0 xl:right-auto xl:-left-24', parents: 'right-0 xl:right-auto xl:-left-40', about: 'right-0', contact: 'right-0' };
+---
+<header id="site-header" class="sticky top-0 z-50 bg-white transition-shadow duration-200" data-header>
+  <div class="container-content flex h-[72px] items-center gap-4 lg:h-[84px]">
+    <a href={homeHref} class="shrink-0 rounded-md" aria-label={t.homeLink}>
+      <Image src={logo} alt={site.name} width={92} height={Math.round((92 * logo.height) / logo.width)} widths={[92, 184]} sizes="92px" loading="eager" class="h-auto w-[78px] lg:w-[92px]" />
+    </a>
+
+    <!-- Desktop -->
+    <nav aria-label={t.mainNav} class="relative ml-auto hidden lg:block" data-desktop-nav>
+      <ul class="flex items-center gap-0.5 xl:gap-1">
+        {mainNav.map((entry) =>
+          isMega(entry) ? (
+            <li class:list={[entry.groups.length > 1 ? '' : 'relative']} data-menu>
+              <button
+                type="button"
+                class="flex min-h-11 items-center gap-1 rounded-full px-2.5 whitespace-nowrap xl:px-3 font-heading text-[0.9375rem] font-bold text-ink transition-colors hover:text-blue aria-expanded:text-blue"
+                aria-expanded="false"
+                aria-controls={`menu-${entry.id}`}
+                data-menu-trigger
+              >
+                {entry.label}
+                <Icon name="chevron-down" size={16} class="transition-transform duration-200 [[aria-expanded=true]>&]:rotate-180" />
+              </button>
+              <div
+                id={`menu-${entry.id}`}
+                data-menu-panel
+                class:list={[
+                  'mega-panel absolute top-[calc(100%+12px)] overflow-hidden rounded-[var(--radius-panel)] bg-white shadow-[var(--shadow-panel)] ring-1 ring-black/5',
+                  entry.groups.length > 1 ? 'w-[720px]' : 'w-[400px]',
+                  align[entry.id] ?? 'left-0',
+                ]}
+              >
+                <div class:list={['grid gap-x-4 p-4', entry.groups.length > 1 && 'grid-cols-2']}>
+                  {entry.groups.map((g) => (
+                    <div>
+                      <p class="px-3 pt-1 pb-2 text-[0.6875rem] font-bold tracking-[0.12em] text-muted uppercase">{g.label}</p>
+                      <ul class="space-y-0.5">
+                        {g.items.map((item) => <li><MenuItemLink item={item} /></li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                {entry.strip && (
+                  <div class="flex items-center justify-between gap-4 bg-sand px-7 py-4">
+                    <p class="text-sm leading-snug text-muted">
+                      <strong class="block font-heading text-ink">{entry.strip.title}</strong>
+                      {entry.strip.text}
+                    </p>
+                    <a
+                      href={entry.strip.href}
+                      data-menu-link
+                      target={entry.strip.external ? '_blank' : undefined}
+                      rel={entry.strip.external ? 'noopener' : undefined}
+                      class="inline-flex shrink-0 items-center gap-1.5 font-heading text-sm font-bold text-orange-dark hover:underline"
+                    >
+                      {entry.strip.linkLabel} <Icon name="arrow-right" size={16} />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a
+                href={entry.href}
+               
+                aria-current={isCurrent(entry.href) ? 'page' : undefined}
+                class="flex min-h-11 items-center rounded-full px-2.5 whitespace-nowrap xl:px-3 font-heading text-[0.9375rem] font-bold text-ink hover:text-blue aria-[current=page]:text-blue"
+              >
+                {entry.label}
+              </a>
+            </li>
+          ),
+        )}
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-1 lg:ml-2">
+      <a
+        href={otherHref}
+        lang={htmlLang[other]}
+        hreflang={htmlLang[other]}
+        class="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full border border-line px-3 font-heading text-sm font-bold whitespace-nowrap text-ink transition-colors hover:border-blue hover:text-blue"
+        data-lang-switch
+      >
+        <Icon name="globe" size={16} />{t.langSwitch}<span class="sr-only"> – {t.langSwitchLabel}</span>
+      </a>
+    </div>
+
+    <a href={registerCta.href} target="_blank" rel="noopener" class="btn btn-primary btn-sm ml-2 hidden whitespace-nowrap sm:inline-flex lg:hidden xl:inline-flex">
+      {registerCta.label}<span class="sr-only">{t.newTab}</span>
+    </a>
+
+    <button
+      type="button"
+      class="ml-1 grid size-11 place-items-center rounded-full text-ink hover:bg-sand lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      data-drawer-open
+    >
+      <Icon name="menu" size={26} />
+      <span class="sr-only">{t.openMenu}</span>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div id="mobile-nav" class="mobile-drawer fixed inset-0 z-[60] flex flex-col bg-white lg:hidden" role="dialog" aria-modal="true" aria-label={t.menu} data-drawer>
+    <div class="flex h-[72px] shrink-0 items-center justify-between border-b border-line px-5">
+      <a href={homeHref} aria-label={t.homeLink}>
+        <Image src={logo} alt={site.name} width={78} height={Math.round((78 * logo.height) / logo.width)} widths={[78, 156]} sizes="78px" class="h-auto w-[78px]" />
+      </a>
+      <button type="button" class="grid size-11 place-items-center rounded-full hover:bg-sand" data-drawer-close>
+        <Icon name="x" size={26} /><span class="sr-only">{t.closeMenu}</span>
+      </button>
+    </div>
+    <nav aria-label={t.mainNavMobile} class="flex-1 overflow-y-auto px-3 pt-2 pb-6">
+      <ul class="divide-y divide-line">
+        {mainNav.map((entry) =>
+          isMega(entry) ? (
+            <li>
+              <button
+                type="button"
+                class="flex min-h-14 w-full items-center justify-between px-3 text-left font-heading text-lg font-bold"
+                aria-expanded="false"
+                aria-controls={`m-menu-${entry.id}`}
+                data-accordion
+              >
+                {entry.label}
+                <Icon name="chevron-down" size={20} class="transition-transform duration-200 [[aria-expanded=true]>&]:rotate-180" />
+              </button>
+              <div id={`m-menu-${entry.id}`} class="accordion-panel pb-3">
+                {entry.groups.map((g) => (
+                  <div class="mb-2">
+                    <p class="px-3 pt-1 pb-1.5 text-[0.6875rem] font-bold tracking-[0.12em] text-muted uppercase">{g.label}</p>
+                    <ul>
+                      {g.items.map((item) => <li><MenuItemLink item={item} compact /></li>)}
+                    </ul>
+                  </div>
+                ))}
+                {entry.strip && (
+                  <a
+                    href={entry.strip.href}
+                    target={entry.strip.external ? '_blank' : undefined}
+                    rel={entry.strip.external ? 'noopener' : undefined}
+                    class="mx-1 mt-1 flex items-center justify-between gap-3 rounded-xl bg-sand px-4 py-3 text-sm"
+                  >
+                    <span><strong class="block font-heading">{entry.strip.title}</strong><span class="text-muted">{entry.strip.text}</span></span>
+                    <Icon name="arrow-right" size={18} class="shrink-0 text-orange-dark" />
+                  </a>
+                )}
+              </div>
+            </li>
+          ) : (
+            <li>
+              <a href={entry.href} class="flex min-h-14 items-center px-3 font-heading text-lg font-bold">{entry.label}</a>
+            </li>
+          ),
+        )}
+      </ul>
+    </nav>
+    <div class="shrink-0 space-y-3 border-t border-line bg-white p-4">
+      <a href={otherHref} lang={htmlLang[other]} hreflang={htmlLang[other]} class="btn btn-sm w-full border-2 border-line text-ink">
+        <Icon name="globe" size={18} />{t.langSwitch}<span class="sr-only"> – {t.langSwitchLabel}</span>
+      </a>
+      <a href={registerCta.href} target="_blank" rel="noopener" class="btn btn-primary w-full">
+        {registerCta.label}<span class="sr-only">{t.newTab}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* Desktop panels: hidden until opened. Without JS, hover/focus-within still opens them. */
+  .mega-panel {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+  }
+  [data-menu].is-open > .mega-panel,
+  :global(html:not(.js)) [data-menu]:hover > .mega-panel,
+  :global(html:not(.js)) [data-menu]:focus-within > .mega-panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
+  }
+  .mega-panel::before { /* hover bridge between trigger and panel */
+    content: '';
+    position: absolute;
+    inset: -14px 0 auto 0;
+    height: 14px;
+  }
+  [data-header].is-scrolled { box-shadow: 0 6px 20px -10px rgb(0 0 0 / 0.25); }
+
+  /* Mobile drawer + accordions: shown in full without JS, collapsed once JS is running. */
+  :global(html.js) .mobile-drawer { display: none; }
+  :global(html.js) .mobile-drawer.is-open { display: flex; }
+  :global(html:not(.js)) .mobile-drawer { position: static; }
+  :global(html:not(.js)) [data-drawer-open], :global(html:not(.js)) [data-drawer-close] { display: none; }
+  :global(html.js) .accordion-panel { display: none; }
+  :global(html.js) .accordion-panel.is-open { display: block; }
+</style>
+
+<script>
+  const HOVER_DELAY = 150;
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const menus = [...document.querySelectorAll<HTMLElement>('[data-menu]')];
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  // Sticky header shadow once the page scrolls.
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const trigger = (m: HTMLElement) => m.querySelector<HTMLButtonElement>('[data-menu-trigger]')!;
+  const links = (m: HTMLElement) => [...m.querySelectorAll<HTMLAnchorElement>('[data-menu-link]')];
+
+  function open(m: HTMLElement) {
+    menus.forEach((o) => o !== m && close(o));
+    m.classList.add('is-open');
+    trigger(m).setAttribute('aria-expanded', 'true');
+  }
+  function close(m: HTMLElement, refocus = false) {
+    if (!m.classList.contains('is-open')) return;
+    m.classList.remove('is-open');
+    trigger(m).setAttribute('aria-expanded', 'false');
+    if (refocus) trigger(m).focus();
+  }
+
+  menus.forEach((m) => {
+    let timer: number | undefined;
+    const btn = trigger(m);
+
+    btn.addEventListener('click', () => (m.classList.contains('is-open') ? close(m) : open(m)));
+    m.addEventListener('mouseenter', () => {
+      if (!finePointer.matches) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => open(m), HOVER_DELAY);
+    });
+    m.addEventListener('mouseleave', () => {
+      if (!finePointer.matches) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => close(m), HOVER_DELAY);
+    });
+    m.addEventListener('focusout', (e) => {
+      if (!m.contains(e.relatedTarget as Node)) close(m);
+    });
+
+    m.addEventListener('keydown', (e) => {
+      const items = links(m);
+      const idx = items.indexOf(document.activeElement as HTMLAnchorElement);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(m, true);
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        if (document.activeElement === btn && e.key === 'ArrowRight') return;
+        e.preventDefault();
+        if (!m.classList.contains('is-open')) open(m);
+        items[(idx + 1) % items.length]?.focus();
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        if (idx === -1) return;
+        e.preventDefault();
+        if (idx === 0) btn.focus();
+        else items[idx - 1].focus();
+      } else if (e.key === 'Home' && idx !== -1) {
+        e.preventDefault();
+        items[0].focus();
+      } else if (e.key === 'End' && idx !== -1) {
+        e.preventDefault();
+        items[items.length - 1].focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    menus.forEach((m) => !m.contains(e.target as Node) && close(m));
+  });
+
+  // Mobile drawer
+  const drawer = document.querySelector<HTMLElement>('[data-drawer]')!;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-drawer-open]')!;
+  const closeBtn = drawer.querySelector<HTMLButtonElement>('[data-drawer-close]')!;
+
+  function setDrawer(isOpen: boolean) {
+    drawer.classList.toggle('is-open', isOpen);
+    openBtn.setAttribute('aria-expanded', String(isOpen));
+    document.documentElement.style.overflow = isOpen ? 'hidden' : '';
+    if (isOpen) closeBtn.focus();
+    else openBtn.focus();
+  }
+  openBtn.addEventListener('click', () => setDrawer(true));
+  closeBtn.addEventListener('click', () => setDrawer(false));
+  drawer.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setDrawer(false);
+    if (e.key !== 'Tab') return;
+    const f = [...drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  // Close the drawer when an in-page anchor is followed.
+  drawer.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setDrawer(false);
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && drawer.classList.contains('is-open') && setDrawer(false));
+
+  drawer.querySelectorAll<HTMLButtonElement>('[data-accordion]').forEach((btn) => {
+    const panel = document.getElementById(btn.getAttribute('aria-controls')!)!;
+    btn.addEventListener('click', () => {
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!isOpen));
+      panel.classList.toggle('is-open', !isOpen);
+    });
+  });
+</script>

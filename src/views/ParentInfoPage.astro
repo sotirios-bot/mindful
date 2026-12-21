@@ -1,0 +1,187 @@
+---
+// Parents' Information. Shared by /parent-info and /zh/parent-info: the language comes from the URL;
+// copy lives in content/pages/parent-info(.zh).ts, FAQs in content/shared(.zh).ts.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import LocationCard from '../components/LocationCard.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import PhotoGallery from '../components/PhotoGallery.astro';
+import LastUpdated from '../components/LastUpdated.astro';
+import * as sharedEn from '../content/shared';
+import * as sharedZh from '../content/shared.zh';
+import { parentInfo as en, P, LAST_UPDATED } from '../content/pages/parent-info';
+import { parentInfoZh as zh } from '../content/pages/parent-info.zh';
+import { BOOKING_URL, pages, site } from '../data/site';
+import { getLang, lp, htmlLang } from '../i18n';
+import { ui } from '../i18n/ui';
+import { breadcrumbs, faqPage, webPage } from '../lib/schema';
+
+const lang = getLang(Astro.url);
+const c = lang === 'zh' ? zh : en;
+const L = (href: string) => lp(href, lang);
+const newTab = ui[lang].newTab;
+const { parentFaqs, extraFaqs } = lang === 'zh' ? sharedZh : sharedEn;
+const { meta, crumbs, answer } = c;
+const schema = [
+  webPage({ path: L(pages.parentInfo), name: meta.title, description: meta.description, dateModified: LAST_UPDATED, lang: htmlLang[lang] }),
+  breadcrumbs(crumbs.map((b) => ({ ...b, path: L(b.path) }))),
+  faqPage([...parentFaqs, ...extraFaqs]),
+];
+---
+<Base title={meta.title} description={meta.description} ogImage={`${P}parent-info_1.jpg`} ogImageAlt={c.ogImageAlt} schema={schema}>
+  <PageHero
+    breadcrumbs={crumbs}
+    image={`${P}parent-info_1.jpg`}
+    imageAlt={c.hero.imageAlt}
+    title={c.hero.title}
+    lead={c.hero.lead}
+    primary={c.hero.primary}
+    secondary={c.hero.secondary}
+  />
+
+  <AnswerBlock text={answer.text} facts={answer.facts} />
+  <div class="container-content -mt-6 pb-4"><LastUpdated date={LAST_UPDATED} /></div>
+
+  <nav aria-label={c.onThisPage.label} class="container-content pb-6">
+    <ul class="flex flex-wrap gap-2">
+      {c.onThisPage.links.map(([h, l]) => (
+        <li><a href={h} class="inline-block rounded-full border-2 border-blue px-4 py-1.5 font-heading text-sm font-bold text-blue hover:bg-blue hover:text-white">{l}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <Section tone="sand" id="locations" labelledby="loc-title">
+    <SectionHeading id="loc-title" title={c.locations.title} />
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      <LocationCard id="swiss-club" title={c.locations.swiss.title} image="homepage/homepage_8.jpg" imageAlt={c.locations.swiss.imageAlt} button={c.locations.swiss.button} />
+      <LocationCard id="dulwich" title={c.locations.dulwich.title} image="homepage/homepage_9.jpg" imageAlt={c.locations.dulwich.imageAlt} button={c.locations.dulwich.button} />
+    </div>
+  </Section>
+
+  <Section tone="white" id="rates" labelledby="rates-title">
+    <SectionHeading id="rates-title" title={c.rates.title} />
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      <article class="rounded-[24px] bg-sand p-7" data-reveal>
+        <div class="flex items-center gap-4">
+          <Img src={`${P}parent-info_2.png`} alt="" widths={[145]} sizes="64px" class="size-16" />
+          <h3 class="h3">{c.rates.signature.title}</h3>
+        </div>
+        <table class="mt-6 w-full text-left">
+          <caption class="sr-only">{c.rates.signature.caption}</caption>
+          <tbody>
+            {c.rates.signature.rows.map(([n, h]) => (
+              <tr class="border-b border-line last:border-0"><th scope="row" class="py-2.5 font-heading"><a href={L(h)} class="link">{n}</a></th><td class="py-2.5 text-right font-heading font-bold">{c.rates.signature.price}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <div class="mt-6"><Button href={BOOKING_URL}>{c.rates.button}</Button></div>
+      </article>
+      <article class="rounded-[24px] bg-sand p-7" data-reveal style="--reveal-delay:80ms">
+        <div class="flex items-center gap-4">
+          <Img src={`${P}parent-info_3.png`} alt="" widths={[145]} sizes="64px" class="size-16" />
+          <h3 class="h3"><a href={L(pages.multiSports)} class="link">{c.rates.multi.title}</a></h3>
+        </div>
+        <p class="mt-6">{c.rates.multi.before}<a href={site.whatsappUrl} target="_blank" rel="noopener" class="link font-bold text-blue">{c.rates.multi.link}<span class="sr-only">{newTab}</span></a>{c.rates.multi.after}</p>
+        <div class="mt-6"><Button href={BOOKING_URL}>{c.rates.button}</Button></div>
+      </article>
+    </div>
+  </Section>
+
+  <Section tone="blue" id="transport" labelledby="transport-title">
+    <h2 id="transport-title" class="h2 text-center">{c.transport.title}</h2>
+    <div class="mt-10 grid items-start gap-8 lg:grid-cols-[2fr_3fr]">
+      <article class="rounded-[24px] bg-white p-7 text-ink">
+        <Img src={`${P}parent-info_4.png`} alt={c.transport.logoAlt} widths={[385, 770]} sizes="260px" class="h-auto w-56" />
+        <h3 class="h3 mt-5">{c.transport.partnerTitle}</h3>
+        <div class="torn-frame torn-frame-thin mt-5"><Img src={`${P}parent-info_5.jpg`} alt={c.transport.vanAlt} widths={[432, 864]} sizes="(min-width: 1024px) 400px, 100vw" class="aspect-[432/241] w-full object-cover" /></div>
+        <p class="mt-5 text-[0.9375rem] text-ink/85">{c.transport.partnerText}</p>
+      </article>
+      <div class="grid gap-8">
+        <article class="rounded-[24px] bg-white p-7 text-ink">
+          <div class="flex items-center gap-4">
+            <Img src={`${P}parent-info_6.png`} alt="" widths={[101]} sizes="56px" class="size-14" />
+            <h3 class="h3">{c.transport.shuttle.title}</h3>
+          </div>
+          <div class="mt-5 grid grid-cols-2 gap-6">
+            <div>
+              <h4 class="font-heading font-bold">{c.transport.shuttle.pointsTitle}</h4>
+              <ul class="mt-2 space-y-1.5">{c.transport.shuttle.points.map((t) => <li>{t}</li>)}</ul>
+            </div>
+            <div>
+              <h4 class="font-heading font-bold">{c.transport.shuttle.priceTitle}</h4>
+              <ul class="mt-2 space-y-1.5">{c.transport.shuttle.prices.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </div>
+        </article>
+        <article class="rounded-[24px] bg-white p-7 text-ink">
+          <div class="flex items-center gap-4">
+            <Img src={`${P}parent-info_7.png`} alt="" widths={[106]} sizes="56px" class="size-14" />
+            <h3 class="h3">{c.transport.home.title}</h3>
+          </div>
+          <p class="mt-4 font-heading text-xl font-bold text-blue">{c.transport.home.price}</p>
+          <p class="mt-2">{c.transport.home.before}<a href="tel:+6591275193" class="link font-bold">+65 9127 5193</a>{c.transport.home.after}</p>
+        </article>
+        <div><Button href="https://maxicabridetmc.com/" variant="white">{c.transport.button}</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="sand" id="lunch" labelledby="lunch-title">
+    <div class="grid items-center gap-10 md:grid-cols-[2fr_3fr]">
+      <div class="torn-frame mx-auto w-full max-w-sm">
+        <Img src={`${P}parent-info_8.jpg`} alt={c.lunch.imageAlt} widths={[400, 571, 1142]} sizes="(min-width: 768px) 380px, 90vw" class="aspect-[571/650] w-full object-cover" />
+      </div>
+      <div data-reveal>
+        <p class="eyebrow text-orange-dark">{c.lunch.eyebrow}</p>
+        <h2 id="lunch-title" class="h2 mt-2">{c.lunch.title}</h2>
+        <p class="lead mt-5">{c.lunch.lead}</p>
+        <p class="mt-4">{c.lunch.dulwich}</p>
+        <h3 class="h3 mt-8">{c.lunch.dietTitle}</h3>
+        <p class="mt-3">{c.lunch.dietText}</p>
+        <div class="mt-6"><Button href="https://drive.google.com/drive/folders/1vqW8ukZ10m4y6iQXF047-E-NBClK9pgV" variant="secondary">{c.lunch.button}</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="green" id="reviews" labelledby="reviews-title">
+    <div class="flex items-center justify-center gap-3">
+      <Img src="holiday-camps-singapore/oct-dec-camps_1.png" alt="" widths={[64, 128]} sizes="40px" class="size-10" />
+      <h2 id="reviews-title" class="h2">{c.reviews.title}</h2>
+    </div>
+    <div class="mt-10"><Testimonials items={c.reviews.items} /></div>
+    {c.reviews.note && <p class="mt-6 text-center text-sm text-white">{c.reviews.note}</p>}
+    <p class="mt-8 text-center"><a href={site.googleReviewsUrl} target="_blank" rel="noopener" class="link font-bold text-white">{c.reviews.more}<span class="sr-only">{newTab}</span></a></p>
+  </Section>
+
+  <Section tone="light" id="faq" labelledby="faq-title">
+    <div class="grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div class="min-w-0">
+        <h2 id="faq-title" class="h2">{c.faq.title}</h2>
+        <p class="lead mt-4 text-ink/80">{c.faq.lead}</p>
+        <p class="mt-3 font-heading font-bold">{c.faq.help}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href={pages.contact} variant="secondary">{c.faq.message}</Button>
+          <Button href={site.whatsappUrl} variant="outline" class="text-blue">{c.faq.whatsapp}</Button>
+        </div>
+      </div>
+      <div class="min-w-0 space-y-10">
+        <FAQAccordion faqs={parentFaqs} idPrefix="pfaq" numbered />
+        <div>
+          <h3 class="h3">{c.faq.moreTitle}</h3>
+          <div class="mt-4"><FAQAccordion faqs={extraFaqs} idPrefix="pfaq-more" /></div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="white" id="gallery" labelledby="gallery-title">
+    <h2 id="gallery-title" class="sr-only">{c.gallery.title}</h2>
+    <PhotoGallery images={c.gallery.images} title={c.gallery.title} square />
+  </Section>
+</Base>

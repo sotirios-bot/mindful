@@ -1,0 +1,19 @@
+---
+import Img from './Img.astro';
+import { getLang } from '../i18n';
+interface Props { members: { name: string; role: string; image: string }[] }
+const { members } = Astro.props;
+const zh = getLang(Astro.url) === 'zh';
+const alt = (m: { name: string; role: string }) => (zh ? `${m.name}，The Mindful Camp ${m.role}` : `${m.name}, ${m.role} at The Mindful Camp`);
+---
+<ul class="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+  {members.map((m, i) => (
+    <li class="text-center" data-reveal style={`--reveal-delay:${(i % 5) * 60}ms`}>
+      <div class="mx-auto aspect-[4/5] w-full overflow-hidden rounded-[22px] bg-gradient-to-b from-orange-tint to-[#fff7d1]">
+        <Img src={m.image} alt={alt(m)} widths={[240, 480]} sizes="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 45vw" class="h-full w-full object-contain object-bottom" />
+      </div>
+      <p class="mt-4 font-heading text-lg font-bold">{m.name}</p>
+      <p class="text-sm text-muted">{m.role}</p>
+    </li>
+  ))}
+</ul>

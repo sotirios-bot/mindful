@@ -1,0 +1,139 @@
+---
+// The Resilient Child Camp (ages 7–12). Shared by /resilient-child-camp and /zh/resilient-child-camp:
+// the language comes from the URL. Copy lives in content/pages/resilient-child-camp(.zh).ts.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import AnswerBlock from '../components/AnswerBlock.astro';
+import Section from '../components/Section.astro';
+import Img from '../components/Img.astro';
+import Button from '../components/Button.astro';
+import TileGrid from '../components/TileGrid.astro';
+import * as sharedEn from '../content/shared';
+import * as sharedZh from '../content/shared.zh';
+import { resilientChildCamp as en } from '../content/pages/resilient-child-camp';
+import { resilientChildCampZh as zh } from '../content/pages/resilient-child-camp.zh';
+import { campById } from '../data/camps';
+import { pages } from '../data/site';
+import { getLang, htmlLang, lp } from '../i18n';
+import { breadcrumbs, campCourse, webPage } from '../lib/schema';
+
+const lang = getLang(Astro.url);
+const c = lang === 'zh' ? zh : en;
+const s = lang === 'zh' ? sharedZh : sharedEn;
+const L = (href: string) => lp(href, lang);
+
+const REGISTER = 'https://themindfulcamp-1.classcard.app/en/course/30297';
+const I = 'resilient-child-camp/';
+const crumbs = [
+  { name: c.crumbs.home, path: '/' },
+  { name: c.crumbs.holidayCamps, path: pages.holidayCamps },
+  { name: c.crumbs.page, path: pages.resilientChildCamp },
+];
+const { selTiles } = s;
+const tiles = [selTiles.socialAwareness, selTiles.selfManagement, selTiles.relationshipSkills, selTiles.decisionMaking, selTiles.selfAwareness, selTiles.campActivities];
+const camp = campById('resilient-child-camp')!;
+const schema = [
+  webPage({ path: L(pages.resilientChildCamp), name: c.meta.title, description: c.meta.description, lang: htmlLang[lang] }),
+  breadcrumbs(crumbs.map((cr) => ({ ...cr, path: L(cr.path) }))),
+  campCourse(camp),
+];
+---
+<Base title={c.meta.title} description={c.meta.description} ogImage={`${I}resilient-child-camp_8.jpg`} ogImageAlt={c.ogImageAlt} schema={schema}>
+  <PageHero
+    variant="split"
+    frame={false}
+    breadcrumbs={crumbs}
+    image={`${I}resilient-child-camp_1.png`}
+    imageAlt={c.hero.imageAlt}
+    title={c.hero.title}
+    titleLine2={c.hero.titleLine2}
+    lead={c.hero.lead}
+    primary={{ label: c.hero.register, href: REGISTER }}
+  />
+
+  <AnswerBlock text={c.answer.text} facts={c.answer.facts} />
+
+  <Section tone="white" id="what-is-sel" labelledby="sel-title">
+    <div class="grid items-center gap-10 md:grid-cols-[2fr_3fr]">
+      <Img src={`${I}resilient-child-camp_2.png`} alt={c.sel.imageAlt} widths={[400, 780]} sizes="(min-width: 768px) 400px, 90vw" class="mx-auto h-auto w-full max-w-sm" />
+      <div data-reveal>
+        <h2 id="sel-title" class="h2">{c.sel.title}</h2>
+        <div class="prose-body mt-6">
+          <p>{c.sel.intro}</p>
+          <p class="font-bold">{c.sel.question}</p>
+          {c.sel.paragraphs.map((p) => <p>{p}</p>)}
+          <p>{c.sel.liveIt.before}<strong>{c.sel.liveIt.strong}</strong>{c.sel.liveIt.after}</p>
+        </div>
+        <div class="mt-8"><Button href={REGISTER}>{c.sel.register}</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="sand" id="sel-skills" labelledby="skills-title">
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 id="skills-title" class="h2">{c.skills.title}</h2>
+      <p class="lead mt-4">{c.skills.leadLine1}<br />{c.skills.leadLine2}</p>
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
+      <article class="rounded-[24px] bg-white p-8 shadow-panel" data-reveal>
+        <Img src={`${I}resilient-child-camp_3.png`} alt="" widths={[121, 242]} sizes="96px" class="size-24" />
+        <h3 class="h3 mt-4">{c.skills.flexible.title}</h3>
+        <div class="prose-body mt-3">
+          {c.skills.flexible.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </article>
+      <article class="rounded-[24px] bg-white p-8 shadow-panel" data-reveal style="--reveal-delay:80ms">
+        <Img src={`${I}resilient-child-camp_4.png`} alt="" widths={[134, 268]} sizes="96px" class="size-24" />
+        <h3 class="h3 mt-4">{c.skills.social.title}</h3>
+        <div class="prose-body mt-3">
+          {c.skills.social.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+      </article>
+    </div>
+    <div class="mt-10 text-center">
+      <Button href="/files/resilient-child-camp-nov-dec-curriculum.pdf" variant="secondary" external>{c.skills.curriculum}</Button>
+    </div>
+  </Section>
+
+  <Section tone="white" id="about-the-camp" labelledby="about-title">
+    <div class="grid items-center gap-10 md:grid-cols-[3fr_2fr]">
+      <div data-reveal>
+        <h2 id="about-title" class="h2">{c.about.title}</h2>
+        <div class="prose-body mt-6">
+          {c.about.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <h3 class="h3 mt-8">{c.about.objectivesTitle}</h3>
+        <ul class="mt-4 space-y-2">
+          {c.about.objectives.map((t) => (
+            <li class="flex gap-3"><span class="mt-2 size-2 shrink-0 rounded-full bg-orange" aria-hidden="true"></span>{t}</li>
+          ))}
+        </ul>
+        <div class="mt-8"><Button href={REGISTER}>{c.about.register}</Button></div>
+      </div>
+      <Img src={`${I}resilient-child-camp_5.jpg`} alt={c.about.wheelAlt} widths={[461, 922]} sizes="(min-width: 768px) 420px, 90vw" class="mx-auto h-auto w-full max-w-md" />
+    </div>
+  </Section>
+
+  <Section tone="blue" id="mindfulness" labelledby="mindful-title">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div class="relative mx-auto w-full max-w-md">
+        <div class="torn-frame"><Img src={`${I}resilient-child-camp_6.jpg`} alt={c.mindful.imageAlt} widths={[400, 772]} sizes="(min-width: 768px) 420px, 90vw" class="aspect-[386/395] w-full object-cover" /></div>
+        <Img src={`${I}resilient-child-camp_7.png`} alt="" widths={[200, 310]} sizes="160px" class="absolute -right-4 -bottom-10 h-auto w-36 md:-right-10 md:w-44" />
+      </div>
+      <div data-reveal>
+        <h2 id="mindful-title" class="h2">{c.mindful.title}</h2>
+        <div class="prose-body mt-6 text-white">
+          {c.mindful.paragraphs.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="mt-8"><Button href={REGISTER}>{c.mindful.register}</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="light" id="what-makes-it-different" labelledby="diff-title">
+    <h2 id="diff-title" class="h2 text-center">{c.different.title}</h2>
+    <div class="mt-12"><TileGrid tiles={tiles} /></div>
+    <p class="mt-10 text-center">{c.different.note.before}<a href={L(pages.resilientChild)} class="link font-bold text-blue">{c.different.note.link}</a>{c.different.note.after}</p>
+  </Section>
+
+</Base>

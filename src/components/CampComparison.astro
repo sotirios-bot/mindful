@@ -1,0 +1,43 @@
+---
+import { formatSGD, type Camp } from '../data/camps';
+import { campsFor, locationsFor } from '../i18n/data';
+import { getLang, lp } from '../i18n';
+import { ui } from '../i18n/ui';
+const lang = getLang(Astro.url);
+const t = ui[lang].compare;
+const locations = locationsFor(lang);
+interface Props { camps?: Camp[]; caption: string }
+const { camps = campsFor(lang), caption } = Astro.props;
+const rows = [...camps].sort((a, b) => a.ages.min - b.ages.min || a.ages.max - b.ages.max);
+---
+<div class="overflow-x-auto rounded-2xl border border-line bg-white" role="region" aria-label={caption} tabindex="0">
+  <table class="w-full min-w-[720px] border-collapse text-left text-[0.9375rem]">
+    <caption class="sr-only">{caption}</caption>
+    <thead class="bg-blue font-heading text-sm text-white">
+      <tr>
+        <th scope="col" class="px-4 py-3">{t.camp}</th>
+        <th scope="col" class="px-4 py-3">{t.ages}</th>
+        <th scope="col" class="px-4 py-3">{t.focus}</th>
+        <th scope="col" class="px-4 py-3">{t.price}</th>
+        <th scope="col" class="px-4 py-3">{t.location}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((c) => (
+        <tr class="border-t border-line align-top odd:bg-white even:bg-sand/60">
+          <th scope="row" class="px-4 py-3 font-heading font-bold">
+            <a href={lp(c.href, lang)} class="link text-blue">{c.name}</a>
+          </th>
+          <td class="px-4 py-3 whitespace-nowrap">{c.ages.min}–{c.ages.max}</td>
+          <td class="px-4 py-3 text-ink/85">{c.focus}</td>
+          <td class="px-4 py-3 whitespace-nowrap">{t.fromPrice(formatSGD(c.price))}</td>
+          <td class="px-4 py-3">
+            {c.locations.map((l, i) => (
+              <>{i > 0 && (lang === 'zh' ? '、' : ', ')}<a href={lp(locations[l].page, lang)} class="link">{locations[l].shortName}</a></>
+            ))}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

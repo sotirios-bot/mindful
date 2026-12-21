@@ -1,0 +1,17 @@
+---
+// Image tile + title + one line (SEL competencies, programme highlights).
+import Img from './Img.astro';
+interface Props { tiles: { title: string; text: string; image: string; imageAlt: string }[]; cols?: 2 | 3 }
+const { tiles, cols = 3 } = Astro.props;
+---
+<ul class:list={['grid gap-8 sm:grid-cols-2', cols === 3 && 'lg:grid-cols-3']}>
+  {tiles.map((t, i) => (
+    <li class="flex flex-col rounded-[22px] bg-white p-4 shadow-[0_14px_30px_-22px_rgb(0_0_0/0.5)]" data-reveal style={`--reveal-delay:${(i % 3) * 80}ms`}>
+      <div class="torn-frame torn-frame-thin">
+        <Img src={t.image} alt={t.imageAlt} widths={[380, 760]} sizes="(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw" class="aspect-[19/12] w-full object-cover" />
+      </div>
+      <h3 class="h3 mt-6 px-1">{t.title}</h3>
+      <p class="mt-2 px-1 pb-2 text-ink/85">{t.text}</p>
+    </li>
+  ))}
+</ul>

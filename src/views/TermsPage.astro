@@ -1,0 +1,39 @@
+---
+// Terms, shared by /terms and /zh/terms: the language comes from the URL.
+// Chinese copy is a NEW translation awaiting native-speaker review (see CHANGES.md).
+import Simple from '../layouts/Simple.astro';
+import { site } from '../data/site';
+import { getLang } from '../i18n';
+
+const copy = {
+  en: {
+    title: 'Terms | The Mindful Camp',
+    description: 'Terms of use for The Mindful Camp website and camp bookings.',
+    heading: 'Terms',
+    body: [
+      'This page is a placeholder. Our full terms and conditions are being prepared.',
+      'Camp bookings are made through our booking partner, ClassCard, and are subject to the terms shown at checkout.',
+    ],
+    questions: 'Questions? Email ',
+    end: '.',
+  },
+  zh: {
+    title: '条款与条件 | The Mindful Camp',
+    description: 'The Mindful Camp 网站及营地报名的使用条款。',
+    heading: '条款与条件',
+    body: [
+      '本页面为临时页面，我们的完整条款与条件正在准备中。',
+      '营地报名通过我们的报名合作平台 ClassCard 完成，并受付款时显示的条款约束。',
+    ],
+    questions: '如有疑问，请发送电子邮件至 ',
+    end: '。',
+  },
+};
+const c = copy[getLang(Astro.url)];
+---
+<Simple title={c.title} description={c.description} heading={c.heading} noindex>
+  <!-- PLACEHOLDER: replace with the client's approved terms and conditions (see CHANGES.md). -->
+  <p>{c.body[0]}</p>
+  <p>{c.body[1]}</p>
+  <p>{c.questions}<a class="link text-blue" href={`mailto:${site.email}`}>{site.email}</a>{c.end}</p>
+</Simple>

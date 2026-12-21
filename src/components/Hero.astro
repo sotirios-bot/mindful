@@ -1,0 +1,48 @@
+---
+import Img from './Img.astro';
+import Button from './Button.astro';
+interface Props {
+  image: string;
+  imageAlt: string;
+  title: string;
+  text?: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  lang?: string;
+}
+const { image, imageAlt, title, text, primary, secondary } = Astro.props;
+// "**words**" in the subheading are shown bold (key facts: camp types, ages).
+const parts = (text ?? '').split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((p) => (p.startsWith('**') ? { b: true, t: p.slice(2, -2) } : { b: false, t: p }));
+---
+<section class="relative isolate overflow-hidden bg-blue text-white" aria-labelledby="page-title">
+  <div class="md:absolute md:inset-0 md:-z-10">
+    <Img
+      src={image}
+      alt={imageAlt}
+      priority
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      class="aspect-[16/10] h-full w-full object-cover md:aspect-auto"
+      pictureClass="block h-full"
+    />
+    <div class="absolute inset-0 hidden bg-[radial-gradient(ellipse_at_center,rgb(6_42_115/0.82)_0%,rgb(10_59_157/0.62)_55%,rgb(10_59_157/0.35)_100%)] md:block" aria-hidden="true"></div>
+  </div>
+  <div class="container-content py-10 md:flex md:min-h-[560px] md:items-center md:justify-center md:py-20 md:pb-28 lg:min-h-[620px]">
+    <div class="max-w-[34rem] md:mx-auto md:max-w-[58rem] md:text-center">
+      <slot name="eyebrow" />
+      <h1 id="page-title" class="h1 text-white md:text-balance">{title}</h1>
+      {text && (
+        <p class="mt-5 text-[1.125rem] leading-relaxed text-white md:mx-auto md:mt-6 md:max-w-[44rem] md:text-[1.5rem]">
+          {parts.map((p) => (p.b ? <strong class="font-bold whitespace-nowrap text-yellow">{p.t}</strong> : p.t))}
+        </p>
+      )}
+      <slot />
+      {(primary || secondary) && (
+        <div class="mt-8 flex flex-wrap gap-3 md:justify-center">
+          {primary && <Button href={primary.href}>{primary.label}</Button>}
+          {secondary && <Button href={secondary.href} variant="secondary">{secondary.label}</Button>}
+        </div>
+      )}
+    </div>
+  </div>
+</section>

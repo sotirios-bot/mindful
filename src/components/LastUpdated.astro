@@ -1,0 +1,9 @@
+---
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
+const t = ui[getLang(Astro.url)];
+interface Props { date: string; label?: string }
+const { date, label = t.lastUpdated } = Astro.props;
+const display = new Date(`${date}T00:00:00+08:00`).toLocaleDateString(t.dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Singapore' });
+---
+<p class="text-sm text-muted">{label}: <time datetime={date}>{display}</time></p>

@@ -1,0 +1,9 @@
+---
+interface Props { id: string; title: string; line2?: string; intro?: string | string[]; align?: 'center' | 'left'; tone?: 'dark' | 'light'; level?: 'h2' | 'h3' }
+const { id, title, line2, intro, align = 'center', tone = 'dark', level: H = 'h2' } = Astro.props;
+const paras = Array.isArray(intro) ? intro : intro ? [intro] : [];
+---
+<div class:list={[align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl']}>
+  <H id={id} class="h2">{title}{line2 && <><br /><span class={tone === 'dark' ? 'text-blue' : 'text-yellow'}>{line2}</span></>}</H>
+  {paras.map((p, i) => <p class:list={['lead', i === 0 ? 'mt-4' : 'mt-2', tone === 'dark' ? 'text-ink/80' : 'text-white']}>{p}</p>)}
+</div>
